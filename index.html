@@ -148,6 +148,8 @@ footer a{color:var(--muted)}
           <div class="field"><label for="boost">Turbo boost (psi)</label><input id="boost" type="number" inputmode="decimal" min="0" max="80" step="1"><div class="hint">0 for naturally aspirated</div></div>
           <div class="field"><label for="grip">Grip (garage stat)</label><input id="grip" type="number" inputmode="numeric" min="500" max="5000" step="10"></div>
           <div class="field"><label for="drive">Drivetrain</label><select id="drive"><option value="rwd">RWD / FWD</option><option value="awd">AWD</option></select></div>
+          <div class="field"><label for="nos">Nitrous (+HP)</label><input id="nos" type="number" inputmode="numeric" min="0" max="5000" step="1"><div class="hint">From the nitrous part, 0 for none</div></div>
+          <div class="field"><label for="nosAt">Hit nitrous</label><select id="nosAt"><option value="-99">Don't use</option><option value="-0.5">0.5 s before launch</option><option value="0">At launch</option><option value="0.5">0.5 s in</option><option value="1">1 s in</option><option value="2">2 s in</option></select><div class="hint">It kicks in 1 s after you press it, so hitting it early helps</div></div>
         </div>
         <div class="grid2" style="margin-top:10px">
           <div class="field"><label for="heat">Launch</label><select id="heat"><option value="1">Perfect burnout</option><option value="0.9">Good burnout</option><option value="0.333">No burnout</option></select><div class="hint">Warm tires launch much harder</div></div>
@@ -266,7 +268,7 @@ const STORE = 'pcr-gear-tuner-v3';
 
 /* ---------------- state ---------------- */
 const defaults = () => ({
-  car: { redline: 8200, peakHp: 450, weight: 2800, boost: 0, disp: 3.0, launch: 7900, grip: 1300, drive: 'rwd', heat: 1, shiftGap: 0.3 },
+  car: { redline: 8200, peakHp: 450, weight: 2800, boost: 0, disp: 3.0, launch: 7900, grip: 1300, drive: 'rwd', heat: 1, shiftGap: 0.3, nos: 0, nosAt: 0 },
   track: 'quarter', shiftMode: 'auto', shiftRpm: 8100, units: 'mph', chart: 'rpm', slot: 'A',
   slots: {
     A: { mode: 'ladder', ratios: P.DEFAULT_TUNE.ratios.slice(), fd: P.DEFAULT_TUNE.fd, ladderShift: 8100, ladderAfter: 6900 },
@@ -314,8 +316,8 @@ const paintMode = seg('modeSeg', () => slot().mode, (v) => { slot().mode = v; if
 const paintChart = seg('chartSeg', () => S.chart, (v) => { S.chart = v; draw(); save(); });
 
 /* ---------------- car inputs ---------------- */
-const carFields = { redline: 'redline', peakHp: 'peakHp', weight: 'weight', boost: 'boost', disp: 'disp', launch: 'launch', grip: 'grip' };
-const carSelects = { drive: 'drive', heat: 'heat', shiftGap: 'shiftGap' };
+const carFields = { redline: 'redline', peakHp: 'peakHp', weight: 'weight', boost: 'boost', disp: 'disp', launch: 'launch', grip: 'grip', nos: 'nos' };
+const carSelects = { drive: 'drive', heat: 'heat', shiftGap: 'shiftGap', nosAt: 'nosAt' };
 for (const [id, key] of Object.entries(carSelects)) $(id).addEventListener('change', () => { const v = $(id).value; S.car[key] = key === 'drive' ? v : parseFloat(v); update(); });
 for (const [id, key] of Object.entries(carFields)) {
   $(id).addEventListener('input', () => { const v = parseFloat($(id).value); if (Number.isFinite(v)) { S.car[key] = v; update(); } });
@@ -397,10 +399,10 @@ function applyLadder() {
 /* ---------------- model ---------------- */
 function car() {
   const c = S.car;
-  return P.makeCar({ redline: c.redline, peakHp: c.peakHp, weight: c.weight, displacement: c.disp, boostMax: c.boost, grip: c.grip, awd: c.drive === 'awd' });
+  return P.makeCar({ redline: c.redline, peakHp: c.peakHp, weight: c.weight, displacement: c.disp, boostMax: c.boost, grip: c.grip, awd: c.drive === 'awd', nos: c.nos || 0 });
 }
 const shiftOpt = () => S.shiftMode === 'auto' ? 'auto' : S.shiftRpm;
-const simOpts = () => ({ track: S.track, shift: shiftOpt(), launchRpm: S.car.launch, tireHeat: S.car.heat, minShiftGap: S.car.shiftGap });
+const simOpts = () => ({ track: S.track, shift: shiftOpt(), launchRpm: S.car.launch, tireHeat: S.car.heat, minShiftGap: S.car.shiftGap, nosAt: S.car.nosAt > -90 ? S.car.nosAt : null });
 function run(tune, opts = {}) {
   return P.simulate(car(), tune, { ...simOpts(), ...opts });
 }
@@ -631,7 +633,21 @@ $('exportBtn').addEventListener('click', () => {
   const { c, res, tune } = last;
   const L = [];
   L.push(`PCR Gear Tuner — Setup ${S.slot}`, new Date().toLocaleString(), '');
-  L.push('[Car]', `Rev limiter: ${f0(c.redline)} rpm`, `Peak HP: ${f0(S.car.peakHp)}  (model peak @ ${f0(c.peakHpRpm)} rpm)`, `Weight: ${f0(S.car.weight)} lbs`, `Boost: ${S.car.boost} psi`, '');
+  const cs = S.car, heatName = { 1: 'Perfect burnout', 0.9: 'Good burnout', 0.333: 'No burnout' }[cs.heat] || `tire heat ${cs.heat}`;
+  L.push('[Car]',
+    `Rev limiter: ${f0(cs.redline)} rpm`,
+    `Peak HP (dyno): ${f0(cs.peakHp)}  (model peak @ ${f0(c.peakHpRpm)} rpm)`,
+    `Weight: ${f0(cs.weight)} lbs`,
+    `Turbo boost: ${cs.boost} psi`,
+    `Grip: ${f0(cs.grip)}`,
+    `Drivetrain: ${cs.drive === 'awd' ? 'AWD' : 'RWD / FWD'}`,
+    `Nitrous: +${f0(cs.nos || 0)} hp, ${cs.nos ? (cs.nosAt > -90 ? `hit ${cs.nosAt === 0 ? 'at launch' : cs.nosAt < 0 ? -cs.nosAt + ' s before launch' : cs.nosAt + ' s in'}` : 'not used') : 'none'}`,
+    `Displacement: ${cs.disp} L`,
+    `Launch RPM: ${f0(cs.launch)}`,
+    `Launch: ${heatName}`,
+    `Shifting: ${cs.shiftGap ? 'min ' + cs.shiftGap + ' s per gear' : 'instant'}`,
+    '');
+  L.push('[Race settings]', `Track: ${P.TRACKS[S.track].label}`, `Shift at: ${S.shiftMode === 'auto' ? 'Best (model picks)' : f0(S.shiftRpm) + ' rpm'}`, `Tuner: v3 (${location.host || 'local'})`, '');
   L.push('[Gearing]');
   tune.ratios.forEach((r, i) => L.push(`${GEAR_NAMES[i].padEnd(4)} ${f2(r)}   max ${f0(spd(P.mphAt(c.redline, P.effectiveRatio(r, i, tune.fd))))} ${uLbl()}`));
   L.push(`Final drive  ${f2(tune.fd)}`, '');

@@ -94,10 +94,19 @@ Distance per frame is `xspeed × current_car_xpos × clamp(no_traction, 0, 1)`. 
 
 * `current_car_xpos` eases toward `wheel_spin` at `traction_update_speed = 1 − clamp(RPM/3500, 0, 1) + 0.05`.
 * `no_traction` recovers by +0.02 per frame.
-* **In 1st (or any gear on AWD):** if the car is AWD or 1st's effective ratio is under 2.5, `wheel_spin` +0.01, `no_traction` +0.0007 and `current_car_xpos` +0.005 each frame. Above 4,000 RPM in 1st (except AWD with 1st under 2.5), `wheel_spin` also gains `0.01 / (1 − RPM/10800)`.
-* **In 2nd and up (non-AWD):** `wheel_spin` +0.05 and `current_car_xpos` +0.01 each frame.
-* Above 180 mph, `wheel_spin` = 1.
-* The aero term (`wind_friction`) only applies once `current_car_xpos` reaches 1.
+* **2nd gear and up (non-AWD):** `wheel_spin` +0.05. While `current_car_xpos < 1`, it gains +0.01 and the car loses `run_brake/4` (0.125) of speed.
+* **Every gear, if AWD or 1st's effective ratio is under 2.5:** `wheel_spin` +0.01 and `no_traction` +0.0007. While `current_car_xpos < 1`, it gains +0.005 and the car loses another 0.125 of speed.
+* **1st gear above 4,000 RPM** (except AWD with 1st ≥ 2.5): `wheel_spin` +`0.01 / (1 − RPM/10800)`.
+* **Wheelspin scrub:** in 1st the car loses `0.5 × clamp(1 − 0.9·no_traction, 0.1, 0.9)` of speed per frame while `no_traction < 1`. Above 1st it loses the same with `current_car_xpos` in place of `no_traction`.
+* Above 180 mph, `wheel_spin` = 1. The aero term (`wind_friction`) only applies once `current_car_xpos` reaches 1.
+
+## Turbo spool
+
+Each frame on the throttle, `boost_set` gains `0.8 + clamp(RPM × 0.0001, 0, 1.5)` above 1,500 RPM, and gets another `0.8 + clamp(RPM × 0.0001, 0, 1)` in 1st or neutral above 2,500 RPM. It only bleeds off (−1 per frame) below 1,500 RPM. Every upshift multiplies `boost_set` by 0.1, so boost rebuilds over roughly half a second in 2nd gear and up.
+
+## Reaction time and the timer
+
+The race timer starts at the green light, so your reaction is part of the ET. The reaction readout counts whole frames from the green until you're in gear on the throttle. If that happens on the very first frame, the game shows a **random number between 0 and 0.033** instead. Anything shown under 0.034 means "instant". 0.067 means one frame late.
 
 ## Shifting
 
@@ -106,6 +115,15 @@ Distance per frame is `xspeed × current_car_xpos × clamp(no_traction, 0, 1)`. 
 * **Shift bog.** Right after a shift, the new gear's ratio is reduced by `clamp(1 − RPM × 0.00015, 0, 0.3)` and eases back at 50% per frame. Shifts above about 6,700 RPM have no bog.
 * **Limiter.** At `RPM ≥ REV_LIMIT` there's no drive and the needle bounces to −300.
 
+## Nitrous
+
+`nos_hp` is the nitrous part's +HP (`car_s[15]`). While the button is held:
+
+* `nos_boot` counts up to 30 frames (1 s) before anything happens.
+* Then `nos_hp` eases toward the shot (lerp 0.1 per frame) and the tank drains 1 per frame. The tank holds `clamp(round(shot × 0.75) + 90, 0, 300)` frames, so a 200 hp shot lasts 8 s.
+* It feeds the engine as `car_power += RPM/(REV_LIMIT − 100) × nos_hp`, and the drive force adds `½ × nos_hp` next to torque.
+* Released or empty, it eases back out (lerp 0.3).
+
 ## What the tuner leaves out
 
-Drafting, nitrous, engine damage and brake/burnout behavior before the launch are not modeled. Human shift timing is approximated with a minimum time in each gear (0.3 s by default).
+Drafting, engine damage and brake/burnout behavior before the launch are not modeled. Human shift timing is approximated with a minimum time in each gear (0.3 s by default).

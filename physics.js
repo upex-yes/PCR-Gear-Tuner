@@ -49,16 +49,16 @@
   }
 
   /** The game's HP / TQ curves and the per-frame drive force ("hp") derived from them. */
-  function engineAt(car, rpm, boost = car.boostMax) {
+  function engineAt(car, rpm, boost = car.boostMax, nos = 0) {
     const r = Math.max(Math.abs(rpm), 1);
     const R = car.redline;
     const bhp = boostHp(car, r, boost);
-    const cp = car.power + bhp;
     const f = r / (R - 100);
+    const cp = car.power + bhp + f * nos; // nitrous scales in with RPM
     const HP = (cp * f * (r / 5252) - (clamp(r - (R - R * 0.13), 1, 2000) / 2000) * (cp * f)) * 0.85;
     const TQ = HP * (5252 / r) - (clamp(r - 5352, 0, 2000) / 3500) * (cp * f) * 0.25
       + cp * (1 - clamp(r / 5252, 0, 1)) * car.liter;
-    const drive = Math.abs(Math.abs(HP) / 5252 + Math.abs(TQ + bhp * 0.5) / 5252) * 0.7;
+    const drive = Math.abs(Math.abs(HP) / 5252 + Math.abs(TQ + bhp * 0.5 + nos * 0.5) / 5252) * 0.7;
     return { HP, TQ, drive, carPower: cp };
   }
 
@@ -80,8 +80,8 @@
    * redline: rev limiter seen on the dyno; peakHp: dyno peak; weight: lbs;
    * displacement: litres (game stores litres/10); boostMax: turbo psi (0 = NA).
    */
-  function makeCar({ redline, peakHp, weight, displacement = 3.0, boostMax = 0, rideHeight = 0, grip = 1300, awd = false }) {
-    const car = { redline, weight, liter: displacement / 10, boostMax, power: 1, rideHeight, grip, awd };
+  function makeCar({ redline, peakHp, weight, displacement = 3.0, boostMax = 0, rideHeight = 0, grip = 1300, awd = false, nos = 0 }) {
+    const car = { redline, weight, liter: displacement / 10, boostMax, power: 1, rideHeight, grip, awd, nos };
     // HP is linear in base power, so scale a unit-power engine to hit the dyno peak.
     const unit = dyno(car).peakHp.v;
     car.power = unit > 0 ? peakHp / unit : 0;
@@ -102,7 +102,7 @@
    * Simulate a full-throttle pass frame by frame.
    * tune: { ratios: [6], fd }
    * opts: { track: 'quarter'|'half'|'mile'|'top', shift: 'auto' | number | number[],
-   *         launchRpm, warmTires (default true) or tireHeat 0..1, minShiftGap (s, default 0.3), maxFrames, trace }
+   *         launchRpm, warmTires (default true) or tireHeat 0..1, nosAt (s after launch, null = no NOS), minShiftGap (s, default 0.3), maxFrames, trace }
    */
   function simulate(car, tune, opts = {}) {
     const track = TRACKS[opts.track || 'quarter'];
@@ -143,6 +143,13 @@
     const firstEff = eff[0];
     const minGapFrames = Math.round((opts.minShiftGap ?? 0.3) * FPS); // human shift reaction
     let lastShift = 0;
+    // Nitrous: 30-frame "boot" after pressing, then the shot eases in (lerp 0.1) for
+    // round(shot × 0.75) + 90 frames (max 300), then eases out (lerp 0.3).
+    const nosShot = car.nos > 0 && opts.nosAt != null ? car.nos : 0;
+    const nosPress = nosShot ? Math.round(opts.nosAt * FPS) : Infinity;
+    let nosTank = nosShot ? clamp(Math.round(nosShot * 0.75) + 90, 0, 300) : 0;
+    // pressed before the green: the 30-frame boot is already partly counted
+    let nosHp = 0, nosBoot = nosShot && nosPress < 0 ? Math.min(30, -nosPress) : 0;
     const gasRate = clamp(car.power * 0.0007, 0.2, 0.8);
     const shifts = [];
     const trace = opts.trace ? [] : null;
@@ -157,40 +164,55 @@
       curBog = approach(curBog, bogS, 0.5);
       tract = approach(tract, ws, clamp(tus, 0, 1));
 
+      // ---- nitrous
+      if (nosShot && frame >= nosPress && nosTank > 0) {
+        if (nosBoot < 30) nosBoot++;
+        else { nosHp = lerp(nosHp, nosShot, 0.1); nosTank--; }
+      } else nosHp = lerp(nosHp, 0, 0.3);
+
       // ---- Step: drive force from last frame's RPM
-      const e = engineAt(car, rpm, boost);
-      // launch push lasts 10 frames (the game counts them in 1st; we count in any gear so
-      // instant auto-shifts can't carry it forever)
-      if (powerCx > 0) { powerCount++; if (powerCount > 10) { powerCx = 0; powerCount = 0; } }
+      const e = engineAt(car, rpm, boost, nosHp);
+      // launch push: counted in 1st, cleared after 10 frames or on reaching 2nd
+      if (powerCx > 0) { if (g === 0) powerCount++; if (powerCount > 10 || g >= 1) { powerCx = 0; powerCount = 0; } }
       const wind = tract >= 1 ? clamp(1 - v / car.maxXspeed, 0, 1) : 1;
       v = clamp(v, -35, 200);
       let runAcc = (0.1 + e.drive) * wind * car.weightToPower;
       if (rpm >= car.redline) { runAcc = 0; if (g === n - 1) limiterFramesTop++; } // limiter: no drive
-      // ---- traction recovery (wheel_spin / no_traction)
+      // ---- traction recovery (wheel_spin / no_traction), in the game's block order
       tus = 1 - clamp((rpm / 7000) * 2, 0, 1) + 0.05;
-      if (g === 0 || car.awd) {
-        if (car.awd || firstEff < 2.5) {
-          ws = clamp(ws + 0.01, 0, 1);
-          if (nt < 1) nt += 0.0007;
-          if (tract < 1) tract += 0.005;
-        }
-        if (rpm > 4000 && g === 0 && (!car.awd || firstEff >= 2.5)) {
-          ws = clamp(ws + 0.01 / (1 - clamp(rpm / 10800, 0.01, 1)), 0, 1);
-          if (nt < 0.2 && tract > 0.5) tract -= 0.005;
-        }
-      } else {
+      if (g > 0 && !car.awd) {                 // 2nd gear and up
         ws = clamp(ws + 0.05, 0, 1);
-        if (tract < 1) tract = Math.min(1, tract + 0.01);
+        if (tract < 1) { tract += 0.01; v = Math.max(0, v - 0.125); }
+      }
+      if (car.awd || firstEff < 2.5) {         // every gear
+        ws = clamp(ws + 0.01, 0, 1);
+        if (nt < 1) nt += 0.0007;
+        if (tract < 1) { tract += 0.005; v = Math.max(0, v - 0.125); }
+      }
+      if (rpm > 4000 && g === 0 && (!car.awd || firstEff >= 2.5)) {
+        ws = clamp(ws + 0.01 / (1 - clamp(rpm / 10800, 0.01, 1)), 0, 1);
+        if (nt < 0.2 && tract > 0.5) tract -= 0.005;
       }
       if (v > 90) ws = 1;
       if (nt < 1) nt = clamp(nt + 0.02, 0, 1);
 
       v += (runAcc + curPowerCx) * gear[g];
+      // wheelspin scrubs speed (run_brake = 0.5): in 1st by surface grip, above 1st by traction
+      if (v > 1) {
+        if (g === 0) { if (nt < 1) v = Math.max(0, v - 0.5 * clamp(1 - nt * 0.9, 0.1, 0.9)); }
+        else if (tract < 1) v = Math.max(0, v - 0.5 * clamp(1 - tract * 0.9, 0.1, 0.9));
+      }
       x += v * clamp(tract, 0, 1) * clamp(nt, 0, 1);
       frame++;
 
       // turbo spool (boost drops to 10% on each shift, then rebuilds)
-      if (car.boostMax) boostSet = clamp(boostSet + 0.8 + clamp(rpm * 0.0001, 0, 1) - 1, 0, car.boostMax);
+      if (car.boostMax) {
+        let b = boostSet;
+        if (g === 0 && rpm > 2500) b += 0.8 + clamp(rpm * 0.0001, 0, 1); // extra spool in 1st
+        if (rpm > 1500) b += 0.8 + clamp(rpm * 0.0001, 0, 1.5);
+        else b -= 1; // only bleeds off below 1,500 RPM
+        boostSet = clamp(b, 0, car.boostMax);
+      }
 
       // ---- shift "bog" recovery (clutch_slip state machine)
       if (slip === 2) { bogS = gearO; gear[g] = curBog; if (Math.abs(gear[g] - gearO) < 1e-9) slip = 0; }
@@ -299,57 +321,68 @@
   }
 
   /**
-   * Search for the quickest tune for a track. Optimises 1st gear, gear spacing
-   * (with per-gear fine adjustments) and final drive.
+   * Search for the quickest tune for a track: a coarse grid over 1st gear and
+   * spacing, then random restarts, each polished by coordinate descent over all
+   * six ratios and the final drive (in the game's 0.01 steps).
    */
   function optimize(car, opts = {}) {
     const track = opts.track || 'quarter';
     const n = opts.gears || 6;
-    const shiftRpm = opts.shift === 'auto' || opts.shift == null ? 'auto' : opts.shift;
-    // top speed: highest speed first, then the quickest to get within 2 mph of it
-    const goal = track === 'top' ? (r) => -Math.floor(r.topMph * 2) * 1000 + (r.timeTo(r.topMph - 2) ?? 999) : (r) => (r.et ?? 1e9);
-    const evalTune = (t) => {
-      const r = simulate(car, t, { ...opts, track, shift: shiftRpm });
-      return { r, score: goal(r) };
-    };
-    // parameterise in effective-ratio space: e1, spacing k, plus per-gear tweaks
-    const build = (p) => {
-      const effs = [p[0]];
-      for (let i = 1; i < n; i++) effs.push(effs[i - 1] * p[1] * (1 + (p[i + 1] || 0)));
-      const fd = clamp(p[n + 1], 0.5, FD_LIMITS.max);
-      return tuneFromEffective(effs, fd);
+    const shift = opts.shift === 'auto' || opts.shift == null ? 'auto' : opts.shift;
+    const goal = track === 'top'
+      ? (r) => -Math.floor(r.topMph * 2) * 1000 + (r.timeTo(r.topMph - 2) ?? 999)
+      : (r) => (r.et ?? 1e9);
+    const r2 = (x) => Math.round(x * 100) / 100;
+    // every gear must be at least 3% shorter than the one before
+    const valid = (t) => t.fd >= 0.3 && t.fd <= FD_LIMITS.max &&
+      t.ratios.every((x, i) => x > 0 && x <= RATIO_LIMITS.max && (i === 0 || x <= t.ratios[i - 1] * 0.97));
+    const cache = new Map();
+    const score = (t) => {
+      const key = t.ratios.join(',') + '|' + t.fd;
+      if (cache.has(key)) return cache.get(key);
+      const res = simulate(car, t, { ...opts, track, shift });
+      const out = { sc: goal(res), res };
+      cache.set(key, out);
+      return out;
     };
     let best = null;
-    const tryP = (p) => {
-      const t = build(p);
-      // every gear must be at least 3% shorter than the one before
-      if (t.ratios.some((x, i) => x <= 0 || (i && x > t.ratios[i - 1] * 0.97))) return null;
-      const res = evalTune(t);
-      if (!best || res.score < best.score) best = { p: p.slice(), t, ...res };
-      return res.score;
+    const consider = (t) => { if (!valid(t)) return null; const s = score(t); if (!best || s.sc < best.sc) best = { t, ...s }; return s; };
+    const ladderTune = (first, k, fd) => {
+      const effs = [first];
+      for (let i = 1; i < n; i++) effs.push(effs[i - 1] * k);
+      return tuneFromEffective(effs, fd);
     };
-    // coarse grid over 1st gear and spacing
-    for (let e1 = 0.75; e1 <= 6; e1 += 0.25) {
-      for (let k = 0.55; k <= 0.95; k += 0.04) {
-        const p = [e1, k]; for (let i = 0; i < n - 1; i++) p.push(0); p.push(3.55);
-        tryP(p);
-      }
-    }
-    // coordinate refinement (includes FD, which only matters through the clamps)
-    let steps = [0.1, 0.02].concat(Array(n - 1).fill(0.04), [0.25]);
-    for (let round = 0; round < 6; round++) {
-      let improved = false;
-      for (let i = 0; i < best.p.length; i++) {
-        for (const dir of [1, -1]) {
-          const p = best.p.slice(); p[i] += dir * steps[i];
-          const before = best.score;
-          tryP(p);
-          if (best.score < before - 1e-9) improved = true;
+    // 1) coarse grid
+    for (let e1 = 0.75; e1 <= 6; e1 += 0.25) for (let k = 0.55; k <= 0.95; k += 0.04) consider(ladderTune(e1, k, 3.55));
+    // 2) polish
+    const polish = (start) => {
+      let cur = start, cs = score(start).sc, step = 0.16;
+      for (let it = 0; it < 300 && step >= 0.01; it++) {
+        let improved = false;
+        for (let i = 0; i <= n; i++) for (const d of [1, -1]) {
+          const t = { ratios: cur.ratios.slice(), fd: cur.fd };
+          if (i < n) t.ratios[i] = r2(t.ratios[i] + d * step); else t.fd = r2(t.fd + d * step * 2);
+          if (!valid(t)) continue;
+          const s = score(t).sc;
+          if (s < cs - 1e-9) { cur = t; cs = s; improved = true; }
         }
+        if (!improved) step = r2(step / 2) || 0;
       }
-      if (!improved) steps = steps.map((s) => s / 2);
+      consider(cur);
+    };
+    polish(best.t);
+    // 3) random restarts (deterministic seed so the same car gives the same answer)
+    let seed = 12345;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const restarts = opts.restarts ?? 24;
+    for (let k = 0; k < restarts; k++) {
+      const ratios = [];
+      let x = 0.8 + rnd() * 3;
+      for (let i = 0; i < n; i++) { ratios.push(r2(Math.min(x, 4))); x *= 0.6 + rnd() * 0.35; }
+      const t = { ratios, fd: r2(1 + rnd() * 4) };
+      if (valid(t)) polish(t);
     }
-    return { tune: best.t, result: best.r };
+    return { tune: best.t, result: best.res };
   }
 
   /**

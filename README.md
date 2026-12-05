@@ -31,12 +31,16 @@ Want more control? Use **Auto spacing**. Set 1st gear plus the RPM you shift fro
 * Holding the throttle adds about 500 RPM. That's why the needle dips a little more than expected right after a shift.
 * HP starts tapering at 87% of the rev limiter.
 * Acceleration is multiplied by the gear ratio and fades as you approach the car's aero ceiling. Lighter cars (under 3,000 lbs) get up to a 1.2× boost.
+* **Reaction times under 0.034 are random.** Launch on the first frame and the game shows a made-up number from 0 to 0.033. The ET timer starts at the green, so a late launch is in your time.
+* **Hit nitrous before the green.** It has a 1-second boot delay that counts down while you're staged.
+
+More in [docs/decompile-findings.md](docs/decompile-findings.md).
 
 ## Accuracy
 
-The simulator steps through the race at the game's 30 frames per second, using the game's own acceleration, limiter, shift bog, wheelspin and launch logic. That includes the clutch-drop "kick", which can put a high-power car at 60+ mph on the first frame. It assumes you shift no faster than the time you set (0.3 s by default).
+The simulator steps through the race at the game's 30 frames per second, using the game's own acceleration, limiter, shift bog, wheelspin and launch logic. That includes the clutch-drop "kick", which can put a high-power car at 60+ mph on the first frame. It also models nitrous, turbo spool and the speed lost to wheelspin, and assumes you shift no faster than the time you set.
 
-In testing against real runs, a 3,600 hp build came within 0.15–0.2 s. If yours are off, please [open an issue](https://github.com/upex-yes/PCR-Gear-Tuner/issues) with your dyno numbers, tune and real time.
+Tested against 11 real runs on a 3,600 hp nitrous/turbo build, predictions average about **0.1 s** off, and good tunes usually run slightly quicker than predicted. **Getting accuracy under 0.1 s is still in progress.** If yours are off, please [open an issue](https://github.com/upex-yes/PCR-Gear-Tuner/issues) with your dyno numbers, tune and real time.
 
 **Tip for fast cars:** the launch kick doesn't depend on the gear, so a short 1st gear that tops out below the kick speed just hits the limiter. Tall 1st gears win.
 
@@ -51,6 +55,7 @@ v3 is tuned specifically for Pixel Car Racer. The previous multi-game version, w
 | `index.html` | The tuner (v3) |
 | `physics.js` | Game model and race simulator (also works in Node) |
 | `docs/GAME_PHYSICS.md` | The formulas, explained |
+| `docs/decompile-findings.md` | What the game's code revealed (reaction time, launch, nitrous, traction, turbo) and how it was checked against real runs |
 | `PCRGearTunerv2.0.html`, `PCRGearTunerv1.0.html` | Older versions |
 | `PCR.xlsx` | The original spreadsheet prototype |
 
