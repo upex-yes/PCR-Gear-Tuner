@@ -1,0 +1,101 @@
+# Decompile findings: Pixel Car Racer race mechanics
+
+What we learned by reading the race code in Pixel Car Racer's Android build, and which of those findings were checked against real in-game runs. The exact formulas the tuner uses are in [GAME_PHYSICS.md](GAME_PHYSICS.md). This page covers the practical findings.
+
+> No game code, assets or data are included in this repository. These notes only describe behavior.
+
+## How it was done
+
+* PCR is a **GameMaker** game compiled with the **YYC** compiler, so the game logic is native ARM64 code in `libyoyo.so`. There's no bytecode to decompile.
+* Function and variable names survived in the binary (`gml_Object_ob_car_Step_0`, `xspeed`, `REV_LIMIT`, `gear_final`…). A small script turned the compiled code back into readable GML-like expressions. Anything uncertain was checked against the raw instructions.
+* The model was then checked against real ¼-mile runs on a 3,622 hp turbo car with nitrous (see [Validation](#validation)).
+
+## Timing and reaction time
+
+* **The game runs at 30 fps.** Every frame adds 33.33 ms to the race timer, and the last frame is pro-rated where the car crosses the line.
+* **The timer starts at the green light, not when you launch.** Your reaction is part of your ET.
+* **The reaction-time readout:**
+  * It counts whole frames from the green until you're in gear with the throttle down.
+  * **If you launch on the very first frame, it shows a random number between 0 and 0.033.** Any reaction under 0.034 means "instant". The digits are made up.
+  * Anything else is a whole number of frames. **0.067** means you launched one frame (33 ms) late, and that 33 ms is in your ET.
+* When comparing runs, treat any reaction under 0.034 as identical. Subtract 0.033 s per extra frame for the rest.
+
+## Speed, RPM and gearing
+
+* The HUD shows **MPH = round(2 × xspeed)**. **1 mile = 60,000 track units** (¼ = 15,000, ½ = 30,000).
+* **Tire size doesn't exist in the physics.** At full throttle, `MPH = (RPM − 1300) ÷ (45 × ratio × (FD + 0.01)/3.55)`.
+* **A final drive above 5.31 does nothing.** The game caps its multiplier at 1.5× (`(FD + 0.01)/3.55`).
+* Holding the throttle adds **500 RPM**. Every shift resets it, which is part of why the needle drops more than the ratio alone suggests.
+* The tuning sliders run 0–4 for gears and 0–5 for FD, in 0.01 steps. The game's default tune is 3.25 / 1.894 / 1.259 / 0.937 / 0.671 / 0.525, FD 3.55.
+
+## Engine and dyno
+
+* The dyno pulls in 4th gear with the ratio forced to 1.00 and reports the same HP/TQ the race uses. The **rev limiter and peak HP are enough to rebuild the whole curve**.
+* HP starts tapering at **87% of the rev limiter**.
+* Displacement adds torque below 5,252 RPM. In practice it barely matters for drag runs.
+* Acceleration each frame is the drive force × the gear ratio × a weight factor, `clamp(3000/weight × 0.5 + 0.5, 0.5, 1.2)`. **Under 2,500 lbs there's no further gain.**
+* The aero ceiling depends on the rev limiter, total HP, turbo size and ride height. Acceleration fades to nothing as you approach it.
+
+## The launch
+
+When you drop the clutch in 1st (RPM ≥ 5,000), three things happen at once:
+
+1. **The launch kick.** Speed jumps by `drive × min(RPM/200, 40) × tire heat`. On a big-power car that's **60+ mph on the first frame**, and it **doesn't depend on the gear**.
+2. **Launch grip** is set from the Grip stat, the engine's power (high-power cars bottom out at 30%) and tire heat.
+3. **The launch push.** Revving in neutral stores `RPM/90000` of extra drive. It's applied for up to 10 frames in 1st and cleared the moment you reach 2nd.
+
+What this means for tuning:
+* **Do the burnout.** Tire heat peaks at 180, where the kick is at full strength. Cold tires (60) give a third of the kick.
+* **A 1st gear that tops out below the kick speed wastes it on the limiter.** Fast cars want a taller 1st than you'd expect, but not too tall (see below).
+* AWD always launches as if the tires were perfectly warm.
+
+## Traction and wheelspin
+
+* While the tires slip, the car **covers less ground** (distance × traction) and **loses speed every frame**. The loss is up to 0.45 internal units from slip, plus 0.125 more whenever traction is below 1.
+* Grip recovers faster at high RPM in 1st, and much faster from 2nd gear on.
+* **A 1st gear with an effective ratio under 2.5** (ratio × (FD+0.01)/3.55) triggers an extra 1st-gear grip rule that also scrubs speed in every gear while traction recovers.
+* Above 180 mph, grip is forced to full.
+
+**What the real runs showed:** on a ~3,600 hp car, an **effective 1st gear around 1.6–1.9** was quickest. Taller 1st gears spend too long slipping and scrubbing. Shorter ones waste the launch kick on the limiter.
+
+## Nitrous
+
+* After you press NOS there's a **1-second "boot" (30 frames)** before anything happens.
+* The boot counts down **while you're staged**, so **pressing it before the green** gets nitrous flowing sooner. Pressing 0.5 s early means it engages about 0.5 s after launch.
+* The shot then ramps in and lasts `round(shot × 0.75) + 90` frames (max 10 s). A 200 hp shot lasts 8 s.
+* On a 3,600 hp car, a 200 hp shot was worth **about 0.15 s** over the ¼ mile.
+
+## Turbo
+
+* Boost builds every frame on the throttle above 1,500 RPM, and about three times faster in 1st or neutral.
+* **Every upshift cuts boost to 10%**, so it has to rebuild (roughly half a second in 2nd and up). Tunes with fewer, well-spaced shifts keep more boost.
+* Boost only bleeds off below 1,500 RPM.
+
+## Shifting
+
+* Shifts are instant, but the new gear **bogs** (its ratio drops by up to 0.3, recovering at 50% per frame) when you shift below about 6,700 RPM.
+* There's **no "perfect shift" bonus** in the code. Shift at or near the limiter.
+* At the limiter there's no drive at all, and the needle bounces to −300 RPM.
+
+## Validation
+
+Real ¼-mile runs on one car (3,622 hp dyno, 9,300 rev limiter, 1,355 lbs, 31 psi, grip 950, 200 hp nitrous) against the current model:
+
+| Run | Real ET | Model |
+|---|---|---|
+| No nitrous | 6.369 | 6.35 |
+| 1st 1.20 | 6.727 | 6.62 |
+| 1st 1.75 | 6.250 | 6.38 |
+| 1st 2.10 | 6.370 | 6.58 |
+| FD 3.00 (one frame late, corrected) | 6.497 | 6.48 |
+| FD 4.00 | 6.149 | 6.26 |
+| Optimizer pick (2.31 / 1.93 / 1.63 / 1.40 / 1.21 / 0.65, FD 2.39) | **6.113** @ 213 mph | 6.25 @ 217 |
+| Five more tunes | 6.13–6.64 | within 0.1 |
+
+Average error is about **0.10 s**. Getting it under 0.1 s is still in progress. The same tune varied about 0.07 s between attempts, so the model is close to the limit of what can be measured.
+
+## Open questions
+
+* **Trap speeds** come out 4–7 mph high on turbo cars. Something about boost at high speed isn't right yet.
+* **Very short 1st gears** (effective ratio over 2) are still predicted about 0.2 s slow.
+* **Good tunes run about 0.1 s quicker than predicted.** The quickest real run so far (6.113 s) came from the tuner's own suggestion, and the model's best possible time for that car is about 6.19 s. A sub-6 run was remembered for the same car but couldn't be reproduced. If you have a tune that beats the tuner's prediction by a lot, please [open an issue](https://github.com/upex-yes/PCR-Gear-Tuner/issues) with the full export.

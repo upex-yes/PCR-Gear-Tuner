@@ -1,5 +1,25 @@
 # PCR Gear Tuner – Changelog
 
+## [v3.1.0] – December 5, 2026
+*Model checked against real runs: nitrous, traction and turbo fixes, better auto tune*
+
+### Model
+- **Nitrous**: 1 s boot delay, shot ramp-in and duration from the game code; can be hit before the green
+- **Wheelspin speed loss** and the corrected traction rules (the 2.5 effective-1st-gear rule applies in every gear)
+- **Turbo spool fix**: boost only bleeds off below 1,500 RPM, so it rebuilds quickly after shifts
+- Launch push cleared on reaching 2nd, as in the game
+- Average error about 0.1 s across 11 real runs; sub-0.1 s accuracy is still in progress
+
+### Tuner
+- **Best tune for track** now searches all six ratios and the final drive with random restarts. It found the quickest real run of testing (6.113 s)
+- New inputs: grip, drivetrain, burnout, shift speed, nitrous size and timing
+- Export includes every car and race setting
+
+### Docs
+- New `docs/decompile-findings.md`: reaction time (sub-0.034 readouts are random; the timer starts at the green), launch kick, burnout, nitrous, traction, turbo and validation results
+
+---
+
 ## [v3.0.0] – December 5, 2026
 *Full rework: the game's real physics, track-aware tuning, mobile-first design*
 
