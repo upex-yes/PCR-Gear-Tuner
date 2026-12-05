@@ -1,28 +1,49 @@
 # PCR Gear Tuner – Changelog
 
-## [v2.0.0] – November 10, 2025
-*Major Release – Multi-Game Support & Full Customization*
+## [v3.0.0] – December 5, 2026
+*Full rework: the game's real physics, track-aware tuning, mobile-first design*
 
-### Major Features
-- **Compatibility Mode**  
-  Adds 7th–10th gears, supports other racing games  
-  Increases final drive max to `6.00`, RPM to `15,000`
-- **Tire Diameter Calculator**  
-  Enter RPM + speed + ratios → auto-calculate tire size  
-  Apply with one click
-- **Settings Panel**  
-  Toggle MPH/KM/H, inches/cm  
-  Customize colors, font, size, style
+### Major features
+- **Game-accurate model**: RPM, speed, final drive, power curve, drag and weight now use Pixel Car Racer's own formulas (see `docs/GAME_PHYSICS.md`). Tire diameter has been removed because the game doesn't use one.
+- **Race simulator**: runs ¼ mile, ½ mile, 1 mile and top speed at the game's 30 fps, predicting the time and the speed at the line
+- **⚡ Best tune for track**: searches 1st gear, gear spacing and final drive for the quickest run
+- **Best final drive**: searches the quickest final drive for your ratios
+- **Launch & traction model**: the clutch-drop kick, tire heat (burnout), grip, AWD and wheelspin recovery, all from the game's code
+- **Shift timing**: a minimum time in each gear, so suggested tunes are drivable by a human
+- **Target speed**: set the FD so top gear reaches a chosen speed at the shift RPM
+- **Run charts**: RPM vs speed with the power band shaded, and speed vs time with Setup B overlaid
 
 ### Enhancements
-- Dynamic unit labels (MPH ↔ KM/H, in ↔ cm)
-- Smart gear enable/disable in Setup A
-- Export includes units and proper gear suffixes
-- Auto-progression respects disabled gears
+- Mobile-first layout with a live result bar on phones
+- ± steppers (hold to repeat) that match the game's 0.01 tuning steps; slider ranges match the game (gears 0–4, FD 0–5)
+- Auto spacing uses the game's RPM model, so every shift lands where you set it
+- Warnings for an FD past 5.31 (no effect), hitting the limiter before the line, and finishing in a lower gear
+- Share links, saved inputs, MPH/KM/H, `.txt` export with shift times
+
+### Fixes from v2
+- Toggling a gear or compatibility mode no longer resets your ratios
+- Typed RPMs are no longer snapped to the slider's 50 RPM steps
+
+### Other
+- v2 is kept as `PCRGearTunerv2.0.html` for other games (tire-diameter mode, up to 10 gears)
+
+---
+
+## [v2.0.0] – November 10, 2025
+*Major release: multi-game support and full customization*
+
+### Major features
+- **Compatibility mode**: adds 7th–10th gears for other racing games; raises the final drive max to `6.00` and the RPM max to `15,000`
+- **Tire diameter calculator**: enter RPM, speed and ratios to calculate tire size, then apply it with one click
+- **Settings panel**: MPH/KM/H, inches/cm, and custom colors and fonts
+
+### Enhancements
+- Unit labels switch with the selected units
+- Gears can be enabled or disabled in Setup A
+- Export includes units and gear suffixes
+- Auto progression skips disabled gears
 
 ### Code
 - Modular gear system with `rebuildGears()`
-- Full unit-aware physics engine
-- Extended default ratios for 10 gears
-
----
+- Unit-aware physics engine
+- Default ratios extended to 10 gears
