@@ -47,8 +47,8 @@
     return Math.round(garageHp(spec) * 0.26 + (spec.redline - 7000) * 0.057 + spec.nos * 0.15 + (spec.grip + tireGrip) * 0.0095 + Math.max(-1, Math.min(4, rideHeight)) * 2);
   }
 
-  function cost(car, b, includeCar) {
-    let c = includeCar ? car.price || 0 : 0;
+  function cost(car, b, includeCar, ownedCarId) {
+    let c = includeCar && car.id !== ownedCarId ? car.price || 0 : 0;
     for (const s of SLOTS) if (b[s] && !b[s].none) c += b[s].price || 0;
     return c;
   }
@@ -65,8 +65,9 @@
   };
 
   /** Keep only parts that aren't beaten on every count by another allowed part. */
-  function paretoParts(list, slot, usePrice) {
-    const vec = (p) => [...PERF[slot](p), -(p.weight || 0), usePrice ? -(p.price || 0) : 0];
+  function paretoParts(list, slot, usePrice, classCap) {
+    // under a class cap a weaker part can be the right choice (class rises with hp, boost, revs and nitrous)
+    const vec = (p) => { const perf = PERF[slot](p); return [...perf, ...(classCap ? perf.map((x) => -x) : []), -(p.weight || 0), usePrice ? -(p.price || 0) : 0]; };
     const out = [];
     for (const p of list) {
       const v = vec(p);
@@ -83,9 +84,17 @@
     return out;
   }
 
+  const partKey = (slot, p) => slot + '#' + p.id + '#' + p.name;
+
   function allowedParts(db, slot, R) {
-    let list = (db.parts[slot] || []).filter((p) => !(R.shopOnly && !p.inShop));
-    if (R.maxPartPrice != null) list = list.filter((p) => (p.price || 0) <= R.maxPartPrice);
+    const owned = R.owned ? new Set(R.owned) : null;
+    const isOwned = (p) => !!(owned && owned.has(partKey(slot, p)));
+    let list = db.parts[slot] || [];
+    if (owned && R.ownedMode === 'only') list = list.filter(isOwned);
+    // parts you own are free and allowed even if they're crate items or over a price cap
+    if (owned && R.ownedMode !== 'ignore') list = list.map((p) => (isOwned(p) ? { ...p, price: 0, owned: true } : p));
+    list = list.filter((p) => p.owned || !(R.shopOnly && !p.inShop));
+    if (R.maxPartPrice != null) list = list.filter((p) => p.owned || (p.price || 0) <= R.maxPartPrice);
     if (R.exclude) list = list.filter((p) => !R.exclude.includes(slot + ':' + p.name));
     if (slot === 'nos' && R.noNitrous) list = [];
     if (slot === 'engine' && R.noSwap) list = [];
@@ -94,11 +103,11 @@
     if (slot === 'turbo' && R.induction === 'supercharger') list = list.filter((p) => p.supercharger);
     // cheapest copy of identical parts first, so de-duplication keeps it
     list = list.slice().sort((a, b) => (a.price || 0) - (b.price || 0));
-    const usePrice = R.budget != null;
-    const pruned = paretoParts(list, slot, usePrice);
+    const usePrice = R.budget != null, classCap = R.maxClass != null || R.targetClass != null || R.minClassSoft != null;
+    const pruned = paretoParts(list, slot, usePrice, classCap);
     const withNone = [NONE(slot), ...pruned];
-    // "none" only makes sense when something forbids every option, or for budget builds
-    return usePrice || pruned.length === 0 || slot === 'engine' ? withNone : pruned;
+    // "none" only makes sense when something forbids every option, or for budget and class-capped builds
+    return usePrice || classCap || pruned.length === 0 || slot === 'engine' ? withNone : pruned;
   }
 
   /* ---------------------------------------------------------------- scoring */
@@ -141,7 +150,13 @@
     const car = makeModelCar(spec);
     const o = raceOpts(spec, R);
     const opt = P.optimize(car, { ...o, restarts: R.restarts ?? 8 });
-    return { sc: score(opt.result, o.track), res: opt.result, tune: opt.tune, opts: o };
+    let res = opt.result, opts = o, launch = null;
+    // builds with a launch-control ECU: find the best setting and race with it
+    if (spec.launchControl && o.track !== 'top') {
+      launch = P.bestLaunch(car, opt.tune, o);
+      if (launch && launch.gain > 0.001) { opts = { ...o, launchRpm: launch.rpm - 300 }; res = P.simulate(car, opt.tune, opts); }
+    }
+    return { sc: score(res, o.track), res, tune: opt.tune, opts, launch };
   }
 
   /* ----------------------------------------------------------------- search */
@@ -152,18 +167,34 @@
    *   shopOnly, maxPartPrice, noNitrous, noSwap, induction ('any'|'na'|'turbo'|'supercharger'),
    *   maxClass, maxWeight, exclude: ['slot:name'], tireHeat, minShiftGap, nosAt, top (results) }
    */
+  // class letters: each covers 100 points, frame = floor((class - 1) / 100) in the game's badge sprite
+  const CLASS_LETTERS = ['A', 'B', 'C', 'D', 'F', 'S', 'R', 'R1', 'R2', 'X'];
+  const classLetter = (n) => (n == null || !Number.isFinite(+n) ? null : CLASS_LETTERS[Math.max(0, Math.min(9, Math.floor((Math.round(+n) - 1) / 100)))]);
+
   function plan(db, R = {}, progress) {
     const track = R.track || 'quarter';
+    // target class letter: the quickest build that stays inside that letter's 100-point band
+    if (R.targetLetter && CLASS_LETTERS.includes(R.targetLetter)) {
+      const i = CLASS_LETTERS.indexOf(R.targetLetter), lo = i * 100 + 1, hi = i === 9 ? Infinity : (i + 1) * 100;
+      R = { ...R, maxClass: hi === Infinity ? R.maxClass : R.maxClass == null ? hi : Math.min(R.maxClass, hi), minClassSoft: lo };
+    }
+    // target class number: aim at it, allowing a little slack that never crosses into the next letter
+    if (R.targetClass != null) {
+      const t = Math.round(R.targetClass), slack = R.classSlack ?? 10;
+      const letterTop = t <= 900 ? Math.ceil(Math.max(t, 1) / 100) * 100 : Infinity;
+      const hi = Math.min(t + slack, letterTop);
+      R = { ...R, maxClass: R.maxClass == null ? hi : Math.min(R.maxClass, hi), minClassSoft: t - slack };
+    }
     let cars = db.cars.filter((c) => c.weight && c.hp && c.rev);
     if (R.carId != null) cars = cars.filter((c) => c.id === R.carId);
     if (R.carIds) cars = cars.filter((c) => R.carIds.includes(c.id));
     if (R.drive) cars = cars.filter((c) => c.drive === R.drive);
     if (R.region) cars = cars.filter((c) => c.region === R.region);
-    if (R.includeCarPrice && R.budget != null) cars = cars.filter((c) => c.price != null && c.price <= R.budget);
+    if (R.includeCarPrice && R.budget != null) cars = cars.filter((c) => c.id === R.myCarId || (c.price != null && c.price <= R.budget));
 
     const cand = Object.fromEntries(SLOTS.map((s) => [s, allowedParts(db, s, R)]));
     const okBuild = (car, b, spec) =>
-      (R.budget == null || cost(car, b, R.includeCarPrice) <= R.budget) &&
+      (R.budget == null || cost(car, b, R.includeCarPrice, R.myCarId) <= R.budget) &&
       (R.maxClass == null || classRating(spec) <= R.maxClass) &&
       (R.maxWeight == null || spec.weight <= R.maxWeight);
 
@@ -183,6 +214,7 @@
     // stand-in for slots not chosen yet: the strongest part, or the cheapest when on a budget
     const strongest = (slot) => cand[slot].reduce((a, p) => (PERF[slot](p)[0] > PERF[slot](a)[0] ? p : a), cand[slot][0]);
     const fill = Object.fromEntries(SLOTS.map((s) => [s, R.budget != null || R.maxClass != null || R.maxWeight != null ? cand[s][0] : strongest(s)]));
+    // with a class cap, pick from more finalists so near-target builds aren't crowded out
 
     // 0) pre-screen: score every car with a greedy build and keep the most promising ones
     if (cars.length > (R.screen ?? 20)) {
@@ -262,7 +294,9 @@
     // 2) keep the best few per car, then the best overall
     pool.sort((x, y) => x.sc - y.sc);
     const perCar = new Map(); const finalists = [];
+    const seen = new Set();
     for (const p of pool) {
+      const key = keyOf(p.car, p.b); if (seen.has(key)) continue; seen.add(key);
       const n = perCar.get(p.car.id) || 0;
       if (n >= (R.perCar ?? 2)) continue;
       perCar.set(p.car.id, n + 1); finalists.push(p);
@@ -274,13 +308,15 @@
       const spec = buildSpec(f.car, f.b);
       const full = fullEval(spec, R);
       if (progress) progress(0.7 + 0.3 * (i + 1) / finalists.length, `Tuning finalist ${i + 1} of ${finalists.length}`);
-      return { car: f.car, parts: f.b, spec, classRating: classRating(spec), cost: cost(f.car, f.b, R.includeCarPrice), ...full };
+      return { car: f.car, parts: f.b, spec, classRating: classRating(spec), cost: cost(f.car, f.b, R.includeCarPrice, R.myCarId), ...full };
     });
-    results.sort((x, y) => x.sc - y.sc);
+    // with a target class, builds that land near it come first
+    const near = (r) => (R.minClassSoft == null || r.classRating >= R.minClassSoft ? 0 : 1);
+    results.sort((x, y) => near(x) - near(y) || x.sc - y.sc);
     return { results: results.slice(0, R.top ?? 10), evaluated: evalCache.size, candidates: Object.fromEntries(SLOTS.map((s) => [s, cand[s].length])) };
   }
 
-  const api = { SLOTS, buildSpec, classRating, garageHp, plan, allowedParts, makeModelCar, raceOpts };
+  const api = { SLOTS, fullEval, CLASS_LETTERS, classLetter, partKey, buildSpec, classRating, garageHp, cost, plan, allowedParts, makeModelCar, raceOpts };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PCRPlanner = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

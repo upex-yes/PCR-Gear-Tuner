@@ -417,10 +417,34 @@
     return { fd: best.fd, result: best.r, capped: best.fd >= FD_LIMITS.max ? 'high' : best.fd <= 0.3 ? 'low' : null };
   }
 
+  /**
+   * Best launch control setting for a car and tune. With launch control the game adds 400 RPM per
+   * frame and drops 600 when it reaches the setting, so you release somewhere in the few hundred RPM
+   * below it. Each setting is scored by the average run over those release points.
+   * Returns { rpm, et, limiterEt, gain } (gain = seconds saved vs launching off the rev limiter).
+   */
+  function bestLaunch(car, tune, opts = {}) {
+    const track = opts.track || 'quarter';
+    if (track === 'top') return null;
+    const run = (r) => simulate(car, tune, { ...opts, launchRpm: r }).et ?? Infinity;
+    const scoreAt = (L) => { const pts = [L - 500, L - 300, L - 100].map((r) => clamp(r, 5000, car.redline)); return pts.reduce((a, r) => a + run(r), 0) / pts.length; };
+    let best = { rpm: null, et: Infinity };
+    const top = Math.floor(car.redline / 100) * 100;
+    for (let L = 5500; L <= top; L += 100) { const et = scoreAt(L); if (et < best.et - 1e-6) best = { rpm: L, et }; }
+    if (best.rpm == null) return null;
+    for (let L = best.rpm - 80; L <= Math.min(top, best.rpm + 80); L += 20) { const et = scoreAt(L); if (et < best.et - 1e-6) best = { rpm: L, et }; }
+    // the best spot is a broad plateau: keep the setting you already use if it's within 2 ms of the best
+    if (opts.preferRpm != null && opts.preferRpm >= 5500 && opts.preferRpm <= car.redline) {
+      const et = scoreAt(opts.preferRpm); if (et <= best.et + 0.002) best = { rpm: opts.preferRpm, et };
+    }
+    const limiterEt = run(car.redline - 300);
+    return { rpm: Math.round(best.rpm / 50) * 50, et: best.et, limiterEt, gain: limiterEt - best.et };
+  }
+
   const api = {
     FPS, UNITS_PER_MILE, START_X, TRACKS, GEAR_MIN, RATIO_LIMITS, FD_LIMITS, IDLE_RPM, GAS_RPM, DEFAULT_TUNE,
     clamp, round2, fdFactor, effectiveRatio, rpmAt, mphAt, engineAt, dyno, makeCar,
-    simulate, geometric, ladder, fdForSpeed, tuneFromEffective, optimize, fitFinalDrive,
+    simulate, geometric, ladder, fdForSpeed, tuneFromEffective, optimize, fitFinalDrive, bestLaunch,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PCR = api;
