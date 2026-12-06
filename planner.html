@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="description" content="Find the best Pixel Car Racer car and parts for a track, under your own restrictions.">
+<title>PCR Build Planner</title>
+<style>
+:root{
+  --bg:#0b0f17; --bg2:#0f1520; --card:#141b28; --card2:#1a2333; --line:#253045;
+  --text:#e8edf5; --muted:#8b97ab; --faint:#5b6679;
+  --accent:#ff7a1a; --accent2:#ffb347; --good:#3ddc97; --bad:#ff5d6c; --blue:#5ab0ff;
+  --r:14px; --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1b2436 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.45 var(--font);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 14px 48px}
+header{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#ff3d5a);display:grid;place-items:center;box-shadow:0 6px 20px #ff7a1a33;flex:none}
+.logo svg{width:24px;height:24px}
+h1{font-size:20px;margin:0;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.hdr-actions{margin-left:auto;display:flex;gap:8px;flex:none}
+.layout{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.layout>div{min-width:0}
+@media(min-width:960px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}.sticky{position:sticky;top:14px}}
+.card{background:linear-gradient(180deg,var(--card),#121926);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.card+.card{margin-top:14px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--card2);border:1px solid var(--line);color:var(--accent2);border-radius:6px;font-size:11px;padding:1px 6px}
+.card h2 .right{margin-left:auto;text-transform:none;letter-spacing:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.field .hint{font-size:11px;color:var(--faint);margin-top:3px}
+input[type=number],input[type=text],select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:16px;outline:none;transition:border-color .15s}
+input[type=number]:focus,input[type=text]:focus,select:focus{border-color:var(--accent)}
+input[type=number]{font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;padding:9px 6px;border-radius:9px;cursor:pointer;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line),0 2px 8px #0005}
+.seg button[aria-pressed=true].hot{background:linear-gradient(135deg,var(--accent),#ff4f3a);color:#fff;box-shadow:none}
+.btn{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,transform .05s}
+.btn:hover{border-color:#3a4862}.btn:is(a){color:var(--text);text-decoration:none}a.btn{color:var(--text);text-decoration:none}.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#ff4f3a);border-color:transparent;color:#fff}
+.btn.ghost{background:none}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn.icon{padding:8px;width:38px;height:38px;justify-content:center}
+.row-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+details.adv{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+details.adv summary{cursor:pointer;color:var(--muted);font-size:13px;list-style:none}
+details.adv summary::before{content:"▸ ";color:var(--faint)}
+details.adv[open] summary::before{content:"▾ "}
+.derived{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:12px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.chip b{color:var(--text);font-weight:600}
+/* gears */
+.gear{display:grid;grid-template-columns:52px 1fr auto;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid #1d2638}
+.gear:last-child{border-bottom:0}
+.gear .gl{font-weight:700;font-size:14px}
+.gear .gl small{display:block;color:var(--faint);font-weight:500;font-size:11px}
+.gear .ctl{display:flex;align-items:center;gap:4px}
+.gear .ctl input{width:78px;text-align:center;padding:8px 4px}
+.gear .ctl button{width:34px;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-size:18px;line-height:1;color:var(--muted)}
+.gear .ctl button:active{background:var(--card2)}
+.gear input[type=range]{grid-column:1/-1}
+.gear.fd{border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.gear .lock{width:auto;height:auto;border:0;background:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--accent) var(--p,50%),#263044 var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:#263044}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--accent)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-8px;box-shadow:0 2px 6px #0008;border:3px solid var(--accent)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+input[type=range]:disabled{opacity:.45}
+.ladder{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;padding:10px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.ladder .full{grid-column:1/-1;font-size:12px;color:var(--muted)}
+/* results */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 11px;min-width:0}
+.stat .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stat .v{font-size:24px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.5px;white-space:nowrap}
+.stat .v small{font-size:13px;color:var(--muted);font-weight:600;margin-left:2px}
+.stat .d{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted);min-height:16px}
+.stat.hero .v{color:var(--accent2)}
+.d.good{color:var(--good)}.d.bad{color:var(--bad)}
+.chartbox{position:relative;margin-top:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+canvas{display:block;width:100%;height:260px;touch-action:pan-y}
+@media(min-width:960px){canvas{height:300px}}
+.chart-tabs{display:flex;gap:6px;padding:8px 8px 0}
+.legend{display:flex;flex-wrap:wrap;gap:10px;padding:6px 10px 10px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:#000c;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12px;font-variant-numeric:tabular-nums;display:none;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px;margin-top:12px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid #1d2638}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+td .bar{display:inline-block;height:4px;border-radius:3px;background:var(--accent);vertical-align:middle;margin-left:6px;opacity:.8}
+.note{font-size:12px;color:var(--faint);margin-top:10px}
+.warn{font-size:13px;color:var(--accent2);background:#ff7a1a14;border:1px solid #ff7a1a40;border-radius:10px;padding:8px 10px;margin-top:10px;display:none}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#1f2a3d;border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:min(520px,92vw)}
+dialog::backdrop{background:#000a}
+dialog h3{margin:0 0 10px}
+dialog ol{padding-left:18px;color:var(--muted)}dialog li{margin:6px 0}
+footer{color:var(--faint);font-size:12px;text-align:center;margin-top:24px}
+footer a{color:var(--muted)}
+.busy{opacity:.6;pointer-events:none}
+/* phone: live result bar */
+.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:#141b28f2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;z-index:10;box-shadow:0 8px 30px #000a;font-variant-numeric:tabular-nums;cursor:pointer;transition:transform .2s,opacity .2s}
+.dock .big{font-size:20px;font-weight:750;color:var(--accent2)}
+.dock .sm{color:var(--muted);font-size:13px}
+.dock .go{margin-left:auto;color:var(--muted);font-size:13px}
+.dock.hide{transform:translateY(130%);opacity:0;pointer-events:none}
+@media(min-width:960px){.dock{display:none}}
+@media(max-width:959px){.wrap{padding-bottom:90px}}
+@media(max-width:420px){.stat .v{font-size:20px}.seg button{font-size:13px;padding:9px 4px}}
+.pl-grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.pl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text);padding:8px 0}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.progress{height:6px;border-radius:6px;background:#263044;overflow:hidden;margin-top:12px;display:none}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#ff4f3a);transition:width .2s}
+.build{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.build .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.build .rank{font-weight:800;color:var(--accent2);font-size:18px}
+.build .et{font-size:22px;font-weight:750;font-variant-numeric:tabular-nums}
+.build .et small{font-size:13px;color:var(--muted);font-weight:600}
+.build .car{color:var(--muted);font-size:13px}
+.build .tie{font-size:11px;color:var(--good);border:1px solid #3ddc9755;border-radius:999px;padding:1px 7px}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-top:8px;font-size:13px}
+@media(min-width:700px){.parts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.parts div{min-width:0;overflow-wrap:anywhere}
+.parts b{color:var(--faint);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em;display:block}
+.tune{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.ac-wrap{position:relative}.ac{position:absolute;left:0;right:0;top:calc(100% - 18px);z-index:20;background:var(--card);border:1px solid var(--line);border-radius:10px;max-height:320px;overflow:auto;box-shadow:0 12px 30px #000a}.ac div{padding:9px 11px;cursor:pointer;font-size:14px;border-bottom:1px solid #1d2638}.ac div:last-child{border-bottom:0}.ac div.on,.ac div:hover{background:var(--card2)}.ac div small{display:block;color:var(--muted);font-size:12px}.ac div b{color:var(--accent2)}
+.navlink{color:var(--muted);text-decoration:none;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.navlink:hover{border-color:#3a4862}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.5-5"/></svg></div>
+    <div>
+      <h1>PCR Build Planner</h1>
+      <p class="sub">Best car and parts for a track, from the game's full parts list</p>
+    </div>
+    <div class="hdr-actions"><a class="navlink" href="names.html">Name the cars</a> <a class="navlink" href="index.html">Gear tuner →</a></div>
+  </header>
+
+  <div class="layout">
+    <div>
+      <section class="card">
+        <h2><span class="n">1</span> Race</h2>
+        <div class="seg" id="trackSeg" role="group" aria-label="Track">
+          <button data-v="quarter" class="hot">¼ mile</button><button data-v="half" class="hot">½ mile</button><button data-v="mile" class="hot">1 mile</button><button data-v="top" class="hot">Top speed</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">2</span> Car</h2>
+        <div class="pl-grid">
+          <div class="field ac-wrap" style="grid-column:1/-1"><label for="carSearch">Car</label>
+            <input id="carSearch" type="text" autocomplete="off" spellcheck="false" placeholder="Any car. Type a name, number or region" role="combobox" aria-expanded="false" aria-controls="acList">
+            <input id="carSel" type="hidden">
+            <div class="ac" id="acList" role="listbox" hidden></div>
+            <div class="hint" id="carHint">Searching all cars</div></div>
+          <div class="field"><label for="region">Dealership region</label><select id="region"><option value="">Any</option><option value="NA">North America</option><option value="EU">Europe</option><option value="Asia">Asia</option></select></div>
+                    <div class="field"><label for="drive">Drivetrain</label><select id="drive"><option value="">Any</option><option value="rwd">RWD</option><option value="fwd">FWD</option><option value="awd">AWD</option></select></div>
+          <div class="field"><label for="maxWeight">Max weight (lbs)</label><input id="maxWeight" type="number" inputmode="numeric" placeholder="No limit"></div>
+          <div class="field"><label for="maxClass">Max class</label><input id="maxClass" type="number" inputmode="numeric" placeholder="No limit"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">3</span> Parts &amp; budget</h2>
+        <div class="pl-grid">
+          <div class="field"><label for="budget">Budget ($)</label><input id="budget" type="number" inputmode="numeric" placeholder="No limit"></div>
+          <div class="field"><label for="maxPart">Max price per part ($)</label><input id="maxPart" type="number" inputmode="numeric" placeholder="No limit"></div>
+          <div class="field"><label for="induction">Induction</label><select id="induction"><option value="any">Any</option><option value="turbo">Turbo only</option><option value="supercharger">Supercharger only</option><option value="na">No turbo / supercharger</option></select></div>
+        </div>
+        <label class="check"><input type="checkbox" id="includeCar"> Car price counts toward the budget</label>
+        <label class="check"><input type="checkbox" id="shopOnly"> Shop parts only (no crate / special items)</label>
+        <label class="check"><input type="checkbox" id="noSwap"> Keep the stock engine</label>
+        <label class="check"><input type="checkbox" id="noNitrous"> No nitrous</label>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">4</span> How you drive</h2>
+        <div class="pl-grid">
+          <div class="field"><label for="heat">Launch</label><select id="heat"><option value="1">Perfect burnout</option><option value="0.9">Good burnout</option><option value="0.333">No burnout</option></select></div>
+          <div class="field"><label for="shiftGap">Your shifting</label><select id="shiftGap"><option value="0">Instant</option><option value="0.2" selected>Quick (0.2 s)</option><option value="0.3">Normal (0.3 s)</option><option value="0.5">Relaxed (0.5 s)</option></select></div>
+          <div class="field"><label for="nosAt">Hit nitrous</label><select id="nosAt"><option value="-0.5">0.5 s before launch</option><option value="0">At launch</option><option value="1">1 s in</option></select></div>
+        </div>
+        <div class="row-actions"><button class="btn primary" id="goBtn">⚡ Find best builds</button></div>
+        <div class="progress" id="prog"><i></i></div>
+        <div class="note" id="progText"></div>
+      </section>
+
+      <section class="card" id="mine">
+        <h2><span class="n">5</span> Your build <span class="right chip">compare with the game</span></h2>
+        <p class="note" style="margin-top:0">Enter the car and parts you actually run. The model's numbers appear underneath. Add what the game shows, then export and send it.</p>
+        <div class="pl-grid">
+          <div class="field" style="grid-column:1/-1"><label for="myCar">Car</label><input id="myCar" type="text" list="myCarList" autocomplete="off" placeholder="Type a name or number, e.g. ghia or 93"><datalist id="myCarList"></datalist></div>
+        </div>
+        <div class="pl-grid" id="mySlots" style="margin-top:10px"></div>
+        <div class="pl-grid" style="margin-top:10px">
+          <div class="field"><label for="myBoost">Boost slider (psi, as shown)</label><input id="myBoost" type="number" inputmode="decimal" min="0" max="60" step="1" placeholder="Turbo max"></div>
+          <div class="field"><label for="myTires">Tires</label><select id="myTires"><option value="350">Slicks (+350 grip)</option><option value="200">Low Pro 17 (+200)</option><option value="100">Low Pro 16 (+100)</option><option value="0">Stock</option></select></div>
+          <div class="field"><label for="myRide">Ride height setting</label><input id="myRide" type="number" inputmode="decimal" step="0.5" placeholder="0"></div>
+        </div>
+        <div class="derived" id="myStats"></div>
+        <h2 style="margin-top:16px">What the game shows</h2>
+        <div class="pl-grid">
+          <div class="field"><label for="gHp">Garage HP</label><input id="gHp" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="gWeight">Garage weight</label><input id="gWeight" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="gClass">Class</label><input id="gClass" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="gGrip">Garage grip</label><input id="gGrip" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="gDyno">Dyno peak HP (no nitrous)</label><input id="gDyno" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="gDynoN">Dyno peak HP (with nitrous)</label><input id="gDynoN" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="gRev">Rev limiter (dyno)</label><input id="gRev" type="number" inputmode="numeric"></div>
+          <div class="field"><label for="gEt">Best ¼ mile time</label><input id="gEt" type="number" inputmode="decimal" step="0.001"></div>
+          <div class="field"><label for="gTrap">Trap speed (mph)</label><input id="gTrap" type="number" inputmode="decimal"></div>
+          <div class="field" style="grid-column:1/-1"><label for="gNotes">Notes (seats, tune, anything else)</label><input id="gNotes" type="text"></div>
+        </div>
+        <div class="row-actions"><button class="btn primary" id="myExport">Export build .txt</button><button class="btn" id="myCopy">Copy as text</button></div>
+      </section>
+    </div>
+
+    <div class="sticky">
+      <section class="card" id="results">
+        <h2>Best builds <span class="right chip" id="resMeta">–</span></h2>
+        <div id="list"><div class="empty">Set your restrictions and press <b>Find best builds</b>.</div></div>
+        <p class="note">Predicted with the same race model as the gear tuner (about ±0.1 s). Builds within 0.05 s of the leader are marked as a tie. Weight under 2,500 lbs gives no extra acceleration in PCR, and tires don't change launch grip, so those don't show up as advantages. Each build comes with its own gear tune; open it in the tuner to fine-tune.</p>
+      </section>
+    </div>
+  </div>
+  <footer>Car and part data read from the game's code · Car names by the community (<a href="names.html">help name them</a>) · <a href="docs/decompile-findings.md">How it works</a> · Not affiliated with Studio Furukawa</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data/pcr-db.js"></script>
+<script src="data/car-names.js"></script>
+<script src="physics.js"></script>
+<script src="planner.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const DB = window.PCR_DB, P = window.PCR, PL = window.PCRPlanner;
+for (const c of DB.cars) c.name = (window.PCR_CAR_NAMES || {})[c.id] || null;
+const STORE = 'pcr-planner-v1';
+const SLOT_LABEL = { engine: 'Engine', turbo: 'Turbo / SC', intercooler: 'Intercooler', intake: 'Intake', pistons: 'Pistons', exhaust: 'Exhaust', nos: 'Nitrous', ecu: 'ECU' };
+const fmt$ = (n) => '$' + Math.round(n).toLocaleString();
+const carLabel = (c) => `#${c.id}${c.name ? ' ' + c.name : ''}${c.region ? ' (' + c.region + ')' : ''} · ${c.drive.toUpperCase()} · ${c.hp} hp · ${c.weight.toLocaleString()} lbs${c.price ? ' · ' + fmt$(c.price) : ''}`;
+
+let track = 'quarter';
+const seg = $('trackSeg');
+const paint = () => seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === track)));
+seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { track = b.dataset.v; paint(); save(); } });
+
+// car list
+// searchable car picker: type part of a name, a car number, a region or a drivetrain
+const searchText = (c) => `#${c.id} ${c.name || ''} ${c.region || 'not sold'} ${c.drive} ${c.hp}hp`.toLowerCase();
+let acItems = [], acOn = -1;
+function setCar(id) {
+  const c = DB.cars.find((x) => x.id === id);
+  $('carSel').value = c ? String(c.id) : '';
+  $('carSearch').value = c ? `#${c.id}${c.name ? ' ' + c.name : ''}` : '';
+  $('carHint').textContent = c ? carLabel(c) : 'Searching all cars';
+  closeAc(); save();
+}
+function closeAc() { $('acList').hidden = true; $('carSearch').setAttribute('aria-expanded', 'false'); acOn = -1; }
+function openAc() {
+  const q = $('carSearch').value.trim().toLowerCase();
+  const words = q.split(/\s+/).filter(Boolean);
+  const ranked = DB.cars.filter((c) => words.every((w) => searchText(c).includes(w.replace(/^#/, '#'))))
+    .sort((a, b) => {
+      const exact = (c) => (words.length === 1 && words[0].replace('#', '') === String(c.id) ? 1 : 0);
+      return exact(b) - exact(a) || (!!b.name - !!a.name) || a.id - b.id;
+    }).slice(0, 60);
+  acItems = [{ id: null }, ...ranked];
+  $('acList').innerHTML = acItems.map((c, i) => c.id == null
+    ? `<div data-i="${i}"><b>Any car</b><small>Search all ${DB.cars.length} cars</small></div>`
+    : `<div data-i="${i}"><b>#${c.id}</b> ${esc(c.name || 'Unnamed')}<small>${esc([c.region || 'not sold', c.drive.toUpperCase(), c.hp + ' hp', c.weight.toLocaleString() + ' lbs', c.price ? fmt$(c.price) : ''].filter(Boolean).join(' · '))}</small></div>`).join('')
+    + (ranked.length ? '' : '<div><small>No cars match. Try a number like 93, or a word like ghia.</small></div>');
+  $('acList').hidden = false; $('carSearch').setAttribute('aria-expanded', 'true'); acOn = -1;
+}
+$('carSearch').addEventListener('input', openAc);
+$('carSearch').addEventListener('focus', () => { $('carSearch').select(); openAc(); });
+$('carSearch').addEventListener('keydown', (e) => {
+  const rows = [...$('acList').querySelectorAll('div[data-i]')];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); if ($('acList').hidden) openAc();
+    acOn = Math.max(0, Math.min(rows.length - 1, acOn + (e.key === 'ArrowDown' ? 1 : -1)));
+    rows.forEach((r, i) => r.classList.toggle('on', i === acOn)); rows[acOn] && rows[acOn].scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter') {
+    e.preventDefault(); const pick = acItems[acOn >= 0 ? acOn : (acItems.length > 1 ? 1 : 0)]; if (pick) setCar(pick.id);
+  } else if (e.key === 'Escape') { closeAc(); }
+});
+$('acList').addEventListener('mousedown', (e) => { const r = e.target.closest('div[data-i]'); if (r) { e.preventDefault(); setCar(acItems[+r.dataset.i].id); } });
+$('carSearch').addEventListener('blur', () => setTimeout(() => {
+  closeAc();
+  const id = $('carSel').value === '' ? null : +$('carSel').value;
+  if (!$('carSearch').value.trim()) setCar(null); else setCar(id);   // snap the text back to the chosen car
+}, 150));
+
+const FIELDS = ['carSel', 'region', 'drive', 'maxWeight', 'maxClass', 'budget', 'maxPart', 'induction', 'heat', 'shiftGap', 'nosAt'];
+const CHECKS = ['includeCar', 'shopOnly', 'noSwap', 'noNitrous'];
+function save() { try { const s = { track }; FIELDS.forEach((f) => s[f] = $(f).value); CHECKS.forEach((f) => s[f] = $(f).checked); localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {} }
+try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s) { track = s.track || track; FIELDS.forEach((f) => { if (s[f] != null) $(f).value = s[f]; }); CHECKS.forEach((f) => { if (s[f] != null) $(f).checked = s[f]; }); } } catch (e) {}
+paint();
+[...FIELDS, ...CHECKS].filter((f) => f !== 'carSel').forEach((f) => $(f).addEventListener('change', save));
+setCar($('carSel').value === '' ? null : +$('carSel').value);
+
+const num = (id) => { const v = parseFloat($(id).value); return Number.isFinite(v) ? v : null; };
+function restrictions() {
+  return {
+    track, carId: $('carSel').value === '' ? null : +$('carSel').value, region: $('region').value || null, drive: $('drive').value || null,
+    maxWeight: num('maxWeight'), maxClass: num('maxClass'), budget: num('budget'), maxPartPrice: num('maxPart'),
+    includeCarPrice: $('includeCar').checked, shopOnly: $('shopOnly').checked, noSwap: $('noSwap').checked, noNitrous: $('noNitrous').checked,
+    induction: $('induction').value, tireHeat: +$('heat').value, minShiftGap: +$('shiftGap').value, nosAt: +$('nosAt').value,
+  };
+}
+
+function tunerLink(r) {
+  const s = r.spec, m = PL.makeModelCar(s);
+  const peakHp = Math.round(P.dyno(m).peakHp.v);
+  const share = {
+    car: { redline: s.redline, peakHp, weight: s.weight, boost: s.boostMax ? s.boostMax - 3 : 0, disp: +(s.liter * 10).toFixed(1), grip: s.grip, drive: s.awd ? 'awd' : 'rwd', nos: s.nos, nosAt: s.nos ? +$('nosAt').value : -99, heat: s.awd ? 1 : +$('heat').value, shiftGap: +$('shiftGap').value, launch: r.opts.launchRpm },
+    track, shiftMode: 'auto', slots: { A: { mode: 'manual', ratios: r.tune.ratios, fd: r.tune.fd } }, slot: 'A',
+  };
+  return 'index.html#t=' + btoa(unescape(encodeURIComponent(JSON.stringify(share))));
+}
+
+function render(out) {
+  const res = out.results;
+  if (!res.length) { $('list').innerHTML = '<div class="empty">No build fits those restrictions. Try loosening the budget or class limit.</div>'; $('resMeta').textContent = '0 builds'; return; }
+  const lead = res[0].sc, isTop = track === 'top';
+  $('resMeta').textContent = `${P.TRACKS[track].label} · ${out.evaluated.toLocaleString()} builds scored`;
+  $('list').innerHTML = res.map((r, i) => {
+    const t = r.res;
+    const main = isTop ? `${t.topMph.toFixed(1)}<small> mph</small>` : `${(t.et ?? 0).toFixed(3)}<small> s · ${t.trap.toFixed(0)} mph</small>`;
+    const tie = i > 0 && Math.abs(r.sc - lead) <= (isTop ? 1 : 0.05) ? '<span class="tie">tie with #1</span>' : '';
+    const parts = PL.SLOTS.map((s) => { const p = r.parts[s]; return `<div title="${p && !p.none ? esc(p.name) : ''}"><b>${SLOT_LABEL[s]}</b>${p && !p.none ? esc(p.name) : '—'}</div>`; }).join('');
+    const sp = r.spec;
+    return `<div class="build">
+      <div class="top"><span class="rank">#${i + 1}</span><span class="et">${main}</span>${tie}</div>
+      <div class="car">${esc(carLabel(r.car))}</div>
+      <div class="derived">${[
+        `<b>${sp.power}</b> hp base`, sp.boostMax ? `<b>${Math.max(0, sp.boostMax - 3)}</b> psi${sp.bigTurbo ? ' (big)' : ''}` : 'no boost', sp.nos ? `<b>${sp.nos}</b> nitrous` : '',
+        `<b>${sp.redline.toLocaleString()}</b> rpm`, `<b>${sp.weight.toLocaleString()}</b> lbs`, `class <b>${r.classRating}</b>`, r.cost ? fmt$(r.cost) : '',
+      ].filter(Boolean).map((h) => `<span class="chip">${h}</span>`).join('')}</div>
+      <div class="parts">${parts}</div>
+      <div class="tune">Gears ${r.tune.ratios.map((x) => x.toFixed(2)).join(' / ')} · FD ${r.tune.fd.toFixed(2)}</div>
+      <div class="row-actions"><a class="btn sm" href="${tunerLink(r)}">Open in tuner →</a></div>
+    </div>`;
+  }).join('');
+}
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------------- Your build ---------------- */
+const MY_KEY = 'pcr-my-build-v1';
+const MY_SLOTS = [['engine', 'Engine'], ['turbo', 'Turbo / supercharger'], ['intercooler', 'Intercooler'], ['intake', 'Intake'], ['pistons', 'Pistons'], ['exhaust', 'Exhaust'], ['nos', 'Nitrous'], ['ecu', 'ECU']];
+const shownPsi = (psi) => Math.max(0, psi - 3); // the game displays boost as psi − 3
+const statOf = (slot, p) => slot === 'engine' ? `${p.hp} hp, ${p.rev} rpm` : slot === 'turbo' ? `${shownPsi(p.psi)} psi, ${p.weight} lbs` : slot === 'nos' ? `${p.shot} shot` : slot === 'ecu' ? `+${p.rev} rpm${p.launchControl ? ', launch control' : ''}` : `+${p.hp} hp, ${p.weight} lbs`;
+const keyOfPart = (p) => p.name + '#' + p.id;
+$('myCarList').innerHTML = DB.cars.slice().sort((a, b) => a.id - b.id).map((c) => `<option value="#${c.id}${c.name ? ' ' + esc(c.name) : ''}">${esc((c.region || 'not sold') + ' · ' + c.drive.toUpperCase() + ' · ' + c.hp + ' hp')}</option>`).join('');
+$('mySlots').innerHTML = MY_SLOTS.map(([slot, label]) => {
+  const list = (DB.parts[slot] || []).slice().sort((a, b) => (PL.buildSpec && 0) || ((b.hp ?? b.psi ?? b.shot ?? b.rev ?? 0) - (a.hp ?? a.psi ?? a.shot ?? a.rev ?? 0)) || a.price - b.price);
+  return `<div class="field"><label for="my_${slot}">${label}</label><select id="my_${slot}"><option value="">${slot === 'engine' ? 'Stock engine' : 'None'}</option>${list.map((p) => `<option value="${esc(keyOfPart(p))}">${esc(p.name)} (${esc(statOf(slot, p))})${p.inShop ? '' : ' · crate'}</option>`).join('')}</select></div>`;
+}).join('');
+const MY_FIELDS = ['myCar', 'myBoost', 'myTires', 'myRide', 'gHp', 'gWeight', 'gClass', 'gGrip', 'gDyno', 'gDynoN', 'gRev', 'gEt', 'gTrap', 'gNotes', ...MY_SLOTS.map(([s2]) => 'my_' + s2)];
+try { const m = JSON.parse(localStorage.getItem(MY_KEY) || 'null'); if (m) MY_FIELDS.forEach((f) => { if (m[f] != null) $(f).value = m[f]; }); } catch (e) {}
+const myCar = () => { const m = /#?(\d+)/.exec($('myCar').value); return m ? DB.cars.find((c) => c.id === +m[1]) : null; };
+const myPart = (slot) => { const v = $('my_' + slot).value; return v ? (DB.parts[slot] || []).find((p) => keyOfPart(p) === v) : null; };
+function myCompute() {
+  const car = myCar(); if (!car) return null;
+  const b = {}; MY_SLOTS.forEach(([s2]) => { const p = myPart(s2); if (p) b[s2] = p; });
+  const spec = PL.buildSpec(car, b);
+  const boost = parseFloat($('myBoost').value);
+  if (spec.turboPsiMax && Number.isFinite(boost)) spec.boostMax = Math.min(boost + 3, spec.turboPsiMax);
+  const tire = +$('myTires').value, ride = parseFloat($('myRide').value) || 0;
+  const m = PL.makeModelCar(spec);
+  const peak = (nos) => { let best = 0; for (let r = 1000; r <= spec.redline; r += 25) best = Math.max(best, P.engineAt(m, r, spec.boostMax, nos).HP); return best; };
+  return { car, b, spec, tire, ride, garageHp: PL.garageHp(spec), cls: PL.classRating(spec, tire, ride), dyno: peak(0), dynoN: spec.nos ? peak(spec.nos) : null };
+}
+function myRender() {
+  const r = myCompute();
+  if (!r) { $('myStats').innerHTML = '<span class="chip">Pick your car to see the model\'s numbers</span>'; return; }
+  const s2 = r.spec;
+  $('myStats').innerHTML = [
+    `Garage HP <b>${Math.round(r.garageHp).toLocaleString()}</b>`, `Parts HP <b>${s2.power}</b>`, `Class <b>${r.cls}</b>`,
+    `Weight <b>${s2.weight.toLocaleString()}</b> lbs`, `Grip <b>${s2.grip + r.tire}</b> (race uses ${s2.grip})`, `Rev limiter <b>${s2.redline.toLocaleString()}</b>`,
+    s2.turboPsiMax ? `Boost <b>${shownPsi(s2.boostMax)}</b> of ${shownPsi(s2.turboPsiMax)} psi` : 'No boost',
+    `Model dyno <b>${Math.round(r.dyno).toLocaleString()}</b> hp`, r.dynoN ? `with nitrous <b>${Math.round(r.dynoN).toLocaleString()}</b>` : '',
+  ].filter(Boolean).map((h) => `<span class="chip">${h}</span>`).join('');
+}
+function mySave() { try { const m = {}; MY_FIELDS.forEach((f) => m[f] = $(f).value); localStorage.setItem(MY_KEY, JSON.stringify(m)); } catch (e) {} }
+MY_FIELDS.forEach((f) => { $(f).addEventListener('input', () => { mySave(); myRender(); }); $(f).addEventListener('change', () => { mySave(); myRender(); }); });
+// picking a turbo fills the boost box with its max if it's empty
+$('my_turbo').addEventListener('change', () => { const p = myPart('turbo'); if (p && !$('myBoost').value) { $('myBoost').value = shownPsi(p.psi); mySave(); myRender(); } });
+function myText() {
+  const r = myCompute(); const L = [];
+  L.push('PCR Build Planner — my build', new Date().toLocaleString(), '');
+  if (!r) { L.push('(no car picked)'); return L.join('\n'); }
+  L.push('[Car]', `#${r.car.id}${r.car.name ? ' ' + r.car.name : ''} · ${r.car.region || 'not sold'} · ${r.car.drive.toUpperCase()} · stock ${r.car.hp} hp · ${r.car.weight} lbs · base grip ${r.car.grip} · base revs ${r.car.rev}`, '');
+  L.push('[Parts]');
+  MY_SLOTS.forEach(([s2, label]) => { const p = r.b[s2]; L.push(`${label.padEnd(22)} ${p ? `${p.name} (${statOf(s2, p)})${p.inShop ? '' : ' [crate]'} id ${p.id}` : (s2 === 'engine' ? 'Stock' : 'None')}`); });
+  L.push(`${'Boost slider'.padEnd(22)} ${$('myBoost').value || '(max)'} psi`, `${'Tires'.padEnd(22)} +${r.tire} grip`, `${'Ride height'.padEnd(22)} ${$('myRide').value || '0'}`, '');
+  L.push('[Model says]', `Garage HP ${Math.round(r.garageHp)} · Parts HP ${r.spec.power} · Class ${r.cls} · Weight ${r.spec.weight} lbs · Rev limiter ${r.spec.redline}`,
+    `Dyno ${Math.round(r.dyno)} hp (no nitrous)${r.dynoN ? ` · ${Math.round(r.dynoN)} hp with nitrous` : ''} · boost ${shownPsi(r.spec.boostMax)}/${shownPsi(r.spec.turboPsiMax)} psi (as shown in game)`, '');
+  const g = (id) => $(id).value || '—';
+  L.push('[Game shows]', `Garage HP ${g('gHp')} · Weight ${g('gWeight')} · Class ${g('gClass')} · Grip ${g('gGrip')}`, `Dyno ${g('gDyno')} (no nitrous) · ${g('gDynoN')} (with nitrous) · Rev limiter ${g('gRev')}`, `Best ¼ mile ${g('gEt')} s @ ${g('gTrap')} mph`, `Notes: ${g('gNotes')}`);
+  return L.join('\n');
+}
+$('myExport').addEventListener('click', () => {
+  const r = myCompute();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([myText()], { type: 'text/plain' }));
+  a.download = `PCR_MyBuild_${r ? 'car' + r.car.id : 'nocar'}.txt`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$('myCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(myText()); toastMsg('Copied'); } catch (e) { prompt('Copy this:', myText()); } });
+function toastMsg(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastMsg.t); toastMsg.t = setTimeout(() => t.classList.remove('show'), 1800); }
+myRender();
+
+$('goBtn').addEventListener('click', () => {
+  const btn = $('goBtn'); btn.classList.add('busy'); btn.textContent = 'Searching…';
+  $('prog').style.display = 'block'; $('prog').firstElementChild.style.width = '0';
+  const R = restrictions();
+  // run in slices so the progress bar can update
+  setTimeout(() => {
+    try {
+      const out = PL.plan(DB, R, (f, msg) => { $('prog').firstElementChild.style.width = Math.round(f * 100) + '%'; $('progText').textContent = msg; });
+      render(out);
+      if (matchMedia('(max-width:959px)').matches) $('results').scrollIntoView({ behavior: 'smooth' });
+    } catch (e) { $('list').innerHTML = '<div class="empty">Something went wrong: ' + esc(e.message) + '</div>'; }
+    btn.classList.remove('busy'); btn.textContent = '⚡ Find best builds'; $('prog').style.display = 'none'; $('progText').textContent = '';
+  }, 30);
+});
+})();
+</script>
+</body>
+</html>

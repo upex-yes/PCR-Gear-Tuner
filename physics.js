@@ -24,6 +24,7 @@
   const IDLE_RPM = 800;
   const GAS_RPM = 500; // added to RPM while the throttle is held
   const DEFAULT_TUNE = { ratios: [3.25, 1.894, 1.259, 0.937, 0.671, 0.525], fd: 3.55 };
+  const START_X = 745; // ob_car Create: xpos = 745, so a ¼ mile is really 14,255 units
 
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -54,7 +55,8 @@
     const R = car.redline;
     const bhp = boostHp(car, r, boost);
     const f = r / (R - 100);
-    const cp = car.power + bhp + f * nos; // nitrous scales in with RPM
+    const vt = car.vtec && r <= car.vtec.rpm ? -car.vtec.delta : 0; // below VTEC: the lower HP figure
+    const cp = car.power + vt + bhp + f * nos; // nitrous scales in with RPM
     const HP = (cp * f * (r / 5252) - (clamp(r - (R - R * 0.13), 1, 2000) / 2000) * (cp * f)) * 0.85;
     const TQ = HP * (5252 / r) - (clamp(r - 5352, 0, 2000) / 3500) * (cp * f) * 0.25
       + cp * (1 - clamp(r / 5252, 0, 1)) * car.liter;
@@ -80,11 +82,17 @@
    * redline: rev limiter seen on the dyno; peakHp: dyno peak; weight: lbs;
    * displacement: litres (game stores litres/10); boostMax: turbo psi (0 = NA).
    */
-  function makeCar({ redline, peakHp, weight, displacement = 3.0, boostMax = 0, rideHeight = 0, grip = 1300, awd = false, nos = 0 }) {
-    const car = { redline, weight, liter: displacement / 10, boostMax, power: 1, rideHeight, grip, awd, nos };
-    // HP is linear in base power, so scale a unit-power engine to hit the dyno peak.
-    const unit = dyno(car).peakHp.v;
-    car.power = unit > 0 ? peakHp / unit : 0;
+  function makeCar({ redline, peakHp, power, weight, displacement = 3.0, liter, boostMax = 0, rideHeight = 0, grip = 1300, awd = false, nos = 0, bigTurbo = false, vtec = null }) {
+    const car = { redline, weight, liter: liter ?? displacement / 10, boostMax, power: 1, rideHeight, grip, awd, nos, bigTurbo, vtec: null };
+    if (power != null) {
+      // built from parts: base HP + bolt-ons (VTEC engines swap their HP figure at a set RPM)
+      car.power = power;
+      if (vtec) car.vtec = { rpm: vtec.rpm, delta: vtec.above - vtec.below, base: vtec.above };
+    } else {
+      // HP is linear in base power, so scale a unit-power engine to hit the dyno peak.
+      const unit = dyno(car).peakHp.v;
+      car.power = unit > 0 ? peakHp / unit : 0;
+    }
     const d = dyno(car);
     car.peakHpRpm = d.peakHp.rpm;
     car.peakTq = d.peakTq.v;
@@ -116,7 +124,8 @@
     const maxFrames = opts.maxFrames || (track.units === Infinity ? FPS * 120 : FPS * 90);
     const launchRpm = clamp(opts.launchRpm ?? car.redline - 300, IDLE_RPM, car.redline);
 
-    let v = 0, x = 0, g = 0, frame = 0;
+    // the car starts at xpos 745 (755 in the other lane); the finish line is at the track length
+    let v = 0, x = track.units === Infinity ? 0 : (opts.startX ?? START_X), g = 0, frame = 0;
     let gasRpm = GAS_RPM, curGas = GAS_RPM;
     let boost = car.boostMax, boostSet = car.boostMax;
     let rpm = IDLE_RPM + curGas;
@@ -212,6 +221,7 @@
         if (rpm > 1500) b += 0.8 + clamp(rpm * 0.0001, 0, 1.5);
         else b -= 1; // only bleeds off below 1,500 RPM
         boostSet = clamp(b, 0, car.boostMax);
+        if (car.bigTurbo) boostSet *= clamp(rpm / 5250 + 0.1, 0, 1); // big turbos lag at low RPM
       }
 
       // ---- shift "bog" recovery (clutch_slip state machine)
@@ -408,7 +418,7 @@
   }
 
   const api = {
-    FPS, UNITS_PER_MILE, TRACKS, GEAR_MIN, RATIO_LIMITS, FD_LIMITS, IDLE_RPM, GAS_RPM, DEFAULT_TUNE,
+    FPS, UNITS_PER_MILE, START_X, TRACKS, GEAR_MIN, RATIO_LIMITS, FD_LIMITS, IDLE_RPM, GAS_RPM, DEFAULT_TUNE,
     clamp, round2, fdFactor, effectiveRatio, rpmAt, mphAt, engineAt, dyno, makeCar,
     simulate, geometric, ladder, fdForSpeed, tuneFromEffective, optimize, fitFinalDrive,
   };

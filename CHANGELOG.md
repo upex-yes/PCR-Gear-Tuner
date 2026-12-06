@@ -1,5 +1,24 @@
 # PCR Gear Tuner – Changelog
 
+## [v3.2.0] – December 5, 2026
+*Build planner, full car and parts database, community car naming*
+
+### New
+- **Build planner** (`planner.html`): searches every car and performance part for the quickest build on a track, under restrictions (budget, region, drivetrain, class, weight, shop-only, stock engine, no nitrous, induction type). Each result includes a gear tune and opens in the tuner
+- **Car and parts database** (`data/pcr-db.json`): 189 cars with race stats, dealership region and price, plus every engine, turbo, supercharger, intercooler, intake, piston, exhaust, nitrous, ECU and tire, all read from the game's code
+- **Car naming page** (`names.html`): click a car sprite to name it and send suggestions as a GitHub issue; 87 cars named so far
+
+### Model
+- **Fixed: cars start 745 units down the track** (the game never resets the start position). ¼ mile is really 14,255 units. This removes a 0.24 s slow bias; average error over 12 real runs is now about 0.08 s
+- Boost is entered and shown the way the game shows it (internal psi − 3); garage HP and class formulas match the game exactly
+- Engine power can be built from parts (VTEC engines and big-turbo lag included)
+- Races use the car's base grip; the tuner's grip field should exclude tire grip
+
+### Docs
+- Findings on cars and parts: HP/rev/weight composition, the 2,500 lb weight cap, tires not affecting launch grip, VTEC, class formula, and dealership-card stat mismatches
+
+---
+
 ## [v3.1.0] – December 5, 2026
 *Model checked against real runs: nitrous, traction and turbo fixes, better auto tune*
 
