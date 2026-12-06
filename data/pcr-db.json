@@ -1,0 +1,4254 @@
+{
+ "source": "Pixel Car Racer Android build, decoded by PCR Gear Tuner (see docs/decompile-findings.md)",
+ "notes": {
+  "hp": "Total engine HP = (swapped engine HP or car stock HP) + intercooler + intake + pistons + exhaust",
+  "rev": "Rev limiter = (swapped engine revs or car base revs) + ECU rev gain",
+  "weight": "Weight = car weight + turbo + intercooler + intake + pistons + nitrous + exhaust + tires (engine weight is not counted)",
+  "grip": "Races use the car base grip only; tire grip only changes the garage stat and class rating",
+  "turbo": "psi is the maximum boost (adjustable lower in game). Turbos >= 100 lbs lag below ~4,700 RPM",
+  "class": "class = round(HP*0.26 + (rev limiter-7000)*0.057 + nitrous*0.15 + garage grip*0.0095 + ride height*2)",
+  "price": "Dealer price in $. null = no price found in the dealership code",
+  "region": "Dealership tab: NA, EU or Asia. null = not sold in the dealership",
+  "dealerShows": "For a few cars the dealership card lists different HP/weight than the race actually uses; races use hp/weight"
+ },
+ "cars": [
+  {
+   "id": 0,
+   "price": null,
+   "drive": "fwd",
+   "hp": 123,
+   "weight": 2094,
+   "rev": 8000,
+   "grip": 1200,
+   "liter": 0.16,
+   "topspeed": 130,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 1,
+   "price": 4000,
+   "drive": "fwd",
+   "hp": 183,
+   "weight": 2220,
+   "rev": 8000,
+   "grip": 1200,
+   "liter": 0.16,
+   "topspeed": 145,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 2,
+   "price": 22000,
+   "drive": "awd",
+   "hp": 300,
+   "weight": 3263,
+   "rev": 8000,
+   "grip": 1350,
+   "liter": 0.25,
+   "topspeed": 152,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 3,
+   "price": 25450,
+   "drive": "rwd",
+   "hp": 280,
+   "weight": 3188,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.35,
+   "topspeed": 155,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 4,
+   "price": 3200,
+   "drive": "fwd",
+   "hp": 158,
+   "weight": 2395,
+   "rev": 8000,
+   "grip": 1200,
+   "liter": 0.24,
+   "topspeed": 124,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 5,
+   "price": 4300,
+   "drive": "fwd",
+   "hp": 212,
+   "weight": 2912,
+   "rev": 8000,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 140,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 6,
+   "price": 103500,
+   "drive": "awd",
+   "hp": 327,
+   "weight": 3256,
+   "rev": 8200,
+   "grip": 1350,
+   "liter": 0.26,
+   "topspeed": 155,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 7,
+   "price": 37000,
+   "drive": "rwd",
+   "hp": 390,
+   "weight": 3665,
+   "rev": 7500,
+   "grip": 1150,
+   "liter": 0.46,
+   "topspeed": 176,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 8,
+   "price": 9000,
+   "drive": "rwd",
+   "hp": 240,
+   "weight": 3500,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.3,
+   "topspeed": 155,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 9,
+   "price": 4700,
+   "drive": "rwd",
+   "hp": 190,
+   "weight": 2502,
+   "rev": 8200,
+   "grip": 1150,
+   "liter": 0.16,
+   "topspeed": 105,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 10,
+   "price": 11000,
+   "drive": "rwd",
+   "hp": 135,
+   "weight": 2824,
+   "rev": 8000,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 125,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 11,
+   "price": 99000,
+   "drive": "rwd",
+   "hp": 290,
+   "weight": 2712,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.3,
+   "topspeed": 168,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 12,
+   "price": 2500,
+   "drive": "fwd",
+   "hp": 150,
+   "weight": 2100,
+   "rev": 8200,
+   "grip": 1200,
+   "liter": 0.16,
+   "topspeed": 120,
+   "name": null,
+   "region": "Asia",
+   "dealerShows": {
+    "hp": 108,
+    "weight": 2100,
+    "topspeed": 120
+   }
+  },
+  {
+   "id": 13,
+   "price": 76000,
+   "drive": "rwd",
+   "hp": 99,
+   "weight": 2160,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.16,
+   "topspeed": 99,
+   "name": null,
+   "region": "Asia",
+   "dealerShows": {
+    "hp": 210,
+    "weight": 2502,
+    "topspeed": 140
+   }
+  },
+  {
+   "id": 14,
+   "price": 42000,
+   "drive": "rwd",
+   "hp": 343,
+   "weight": 3461,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.32,
+   "topspeed": 175,
+   "name": null,
+   "region": "EU",
+   "dealerShows": {
+    "hp": 250,
+    "weight": 3000,
+    "topspeed": 175
+   }
+  },
+  {
+   "id": 15,
+   "price": 8000,
+   "drive": "rwd",
+   "hp": 250,
+   "weight": 2901,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.2,
+   "topspeed": 146,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 16,
+   "price": null,
+   "drive": "fwd",
+   "hp": 255,
+   "weight": 2502,
+   "rev": 8000,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 158,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 17,
+   "price": null,
+   "drive": "rwd",
+   "hp": 306,
+   "weight": 3200,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.38,
+   "topspeed": 151,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 18,
+   "price": 13000,
+   "drive": "rwd",
+   "hp": 293,
+   "weight": 3600,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.35,
+   "topspeed": 155,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 19,
+   "price": 22795,
+   "drive": "rwd",
+   "hp": 238,
+   "weight": 2900,
+   "rev": 8200,
+   "grip": 1150,
+   "liter": 0.13,
+   "topspeed": 139,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 20,
+   "price": 31500,
+   "drive": "awd",
+   "hp": 266,
+   "weight": 3146,
+   "rev": 8000,
+   "grip": 1350,
+   "liter": 0.26,
+   "topspeed": 156,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 21,
+   "price": 6400,
+   "drive": "fwd",
+   "hp": 197,
+   "weight": 2596,
+   "rev": 8000,
+   "grip": 1200,
+   "liter": 0.24,
+   "topspeed": 144,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 22,
+   "price": 2000,
+   "drive": "rwd",
+   "hp": 50,
+   "weight": 1510,
+   "rev": 8000,
+   "grip": 800,
+   "liter": 0.08,
+   "topspeed": 90,
+   "name": null,
+   "region": "EU",
+   "dealerShows": {
+    "hp": 70,
+    "weight": 1808,
+    "topspeed": 90
+   }
+  },
+  {
+   "id": 23,
+   "price": null,
+   "drive": "rwd",
+   "hp": 134,
+   "weight": 4205,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.24,
+   "topspeed": 110,
+   "name": null,
+   "region": "Asia",
+   "dealerShows": {
+    "hp": 190,
+    "weight": 2400,
+    "topspeed": 120
+   }
+  },
+  {
+   "id": 24,
+   "price": 39000,
+   "drive": "rwd",
+   "hp": 280,
+   "weight": 3188,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.37,
+   "topspeed": 155,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 25,
+   "price": 12000,
+   "drive": "rwd",
+   "hp": 220,
+   "weight": 3188,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.2,
+   "topspeed": 155,
+   "name": null,
+   "region": "Asia",
+   "dealerShows": {
+    "hp": 250,
+    "weight": 2700,
+    "topspeed": 155
+   }
+  },
+  {
+   "id": 26,
+   "price": 26000,
+   "drive": "rwd",
+   "hp": 197,
+   "weight": 2596,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.2,
+   "topspeed": 144,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 27,
+   "price": null,
+   "drive": "rwd",
+   "hp": 280,
+   "weight": 3188,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.2,
+   "topspeed": 171,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 28,
+   "price": null,
+   "drive": "rwd",
+   "hp": 280,
+   "weight": 3188,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.2,
+   "topspeed": 140,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 29,
+   "price": null,
+   "drive": "rwd",
+   "hp": 280,
+   "weight": 3188,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.2,
+   "topspeed": 123,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 30,
+   "price": 14000,
+   "drive": "awd",
+   "hp": 280,
+   "weight": 3188,
+   "rev": 8000,
+   "grip": 1350,
+   "liter": 0.2,
+   "topspeed": 123,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 31,
+   "price": 10000,
+   "drive": "rwd",
+   "hp": 280,
+   "weight": 3188,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.2,
+   "topspeed": 115,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 32,
+   "price": 16000,
+   "drive": "rwd",
+   "hp": 200,
+   "weight": 2100,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.16,
+   "topspeed": 130,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 33,
+   "price": null,
+   "drive": "rwd",
+   "hp": 280,
+   "weight": 3188,
+   "rev": 8200,
+   "grip": 1150,
+   "liter": 0.13,
+   "topspeed": 120,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 34,
+   "price": 46000,
+   "drive": "rwd",
+   "hp": 410,
+   "weight": 3188,
+   "rev": 8200,
+   "grip": 1150,
+   "liter": 0.3,
+   "topspeed": 150,
+   "name": null,
+   "region": "Asia",
+   "dealerShows": {
+    "hp": 280,
+    "weight": 3188,
+    "topspeed": 150
+   }
+  },
+  {
+   "id": 35,
+   "price": null,
+   "drive": "rwd",
+   "hp": 280,
+   "weight": 3188,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.18,
+   "topspeed": 100,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 36,
+   "price": 43500,
+   "drive": "rwd",
+   "hp": 276,
+   "weight": 2400,
+   "rev": 8200,
+   "grip": 1150,
+   "liter": 0.13,
+   "topspeed": 158,
+   "name": null,
+   "region": "Asia",
+   "dealerShows": {
+    "hp": 280,
+    "weight": 2400,
+    "topspeed": 158
+   }
+  },
+  {
+   "id": 37,
+   "price": null,
+   "drive": "rwd",
+   "hp": 320,
+   "weight": 3188,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.3,
+   "topspeed": 130,
+   "name": null,
+   "region": "Asia",
+   "dealerShows": {
+    "hp": 280,
+    "weight": 3188,
+    "topspeed": 111
+   }
+  },
+  {
+   "id": 38,
+   "price": null,
+   "drive": "awd",
+   "hp": 303,
+   "weight": 3131,
+   "rev": 8000,
+   "grip": 1350,
+   "liter": 0.2,
+   "topspeed": 155,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 39,
+   "price": 3000,
+   "drive": "fwd",
+   "hp": 280,
+   "weight": 2390,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.16,
+   "topspeed": 100,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 40,
+   "price": 7500,
+   "drive": "fwd",
+   "hp": 174,
+   "weight": 3409,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.28,
+   "topspeed": 140,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 41,
+   "price": 18430,
+   "drive": "rwd",
+   "hp": 170,
+   "weight": 2500,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.2,
+   "topspeed": 135,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 42,
+   "price": 86990,
+   "drive": "rwd",
+   "hp": 235,
+   "weight": 2568,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.23,
+   "topspeed": 110,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 43,
+   "price": 14500,
+   "drive": "rwd",
+   "hp": 230,
+   "weight": 3362,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.3,
+   "topspeed": 120,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 44,
+   "price": 19000,
+   "drive": "rwd",
+   "hp": 306,
+   "weight": 3527,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.35,
+   "topspeed": 150,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 45,
+   "price": 36400,
+   "drive": "awd",
+   "hp": 293,
+   "weight": 3395,
+   "rev": 8000,
+   "grip": 1350,
+   "liter": 0.25,
+   "topspeed": 159,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 46,
+   "price": null,
+   "drive": "rwd",
+   "hp": 105,
+   "weight": 1950,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.12,
+   "topspeed": 109,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 47,
+   "price": null,
+   "drive": "rwd",
+   "hp": 160,
+   "weight": 2500,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.2,
+   "topspeed": 120,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 48,
+   "price": 5500,
+   "drive": "fwd",
+   "hp": 62,
+   "weight": 1535,
+   "rev": 8000,
+   "grip": 800,
+   "liter": 0.13,
+   "topspeed": 92,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 49,
+   "price": null,
+   "drive": "rwd",
+   "hp": 330,
+   "weight": 2670,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.32,
+   "topspeed": 150,
+   "name": null,
+   "region": null
+  },
+  {
+   "id": 50,
+   "price": null,
+   "drive": "rwd",
+   "hp": 150,
+   "weight": 3219,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.32,
+   "topspeed": 150,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 51,
+   "price": 7000,
+   "drive": "rwd",
+   "hp": 217,
+   "weight": 3255,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.35,
+   "topspeed": 145,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 52,
+   "price": 49500,
+   "drive": "rwd",
+   "hp": 350,
+   "weight": 3461,
+   "rev": 7700,
+   "grip": 1150,
+   "liter": 0.49,
+   "topspeed": 140,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 53,
+   "price": 149000,
+   "drive": "awd",
+   "hp": 478,
+   "weight": 3840,
+   "rev": 7900,
+   "grip": 1350,
+   "liter": 0.38,
+   "topspeed": 170,
+   "name": null,
+   "region": "Asia",
+   "dealerShows": {
+    "hp": 490,
+    "weight": 3840,
+    "topspeed": 170
+   }
+  },
+  {
+   "id": 54,
+   "price": 17000,
+   "drive": "awd",
+   "hp": 300,
+   "weight": 3320,
+   "rev": 8000,
+   "grip": 1350,
+   "liter": 0.25,
+   "topspeed": 152,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 55,
+   "price": null,
+   "drive": "fwd",
+   "hp": 92,
+   "weight": 2211,
+   "rev": 8000,
+   "grip": 1200,
+   "liter": 0.15,
+   "topspeed": 115,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 56,
+   "price": null,
+   "drive": "rwd",
+   "hp": 128,
+   "weight": 2200,
+   "rev": 8000,
+   "grip": 1150,
+   "liter": 0.16,
+   "topspeed": 120,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 57,
+   "price": null,
+   "drive": "awd",
+   "hp": 305,
+   "weight": 3395,
+   "rev": 8000,
+   "grip": 1350,
+   "liter": 0.26,
+   "topspeed": 160,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 58,
+   "price": null,
+   "drive": "fwd",
+   "hp": 197,
+   "weight": 2941,
+   "rev": 8000,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 130,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 60,
+   "price": 60000,
+   "drive": "rwd",
+   "hp": 485,
+   "weight": 4100,
+   "rev": 7500,
+   "grip": 1150,
+   "liter": 0.64,
+   "topspeed": 165,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 61,
+   "price": 73000,
+   "drive": "rwd",
+   "hp": 485,
+   "weight": 3834,
+   "rev": 7500,
+   "grip": 1150,
+   "liter": 0.64,
+   "topspeed": 165,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 62,
+   "price": null,
+   "drive": "rwd",
+   "hp": 300,
+   "weight": 3106,
+   "rev": 7000,
+   "grip": 1150,
+   "liter": 0.5,
+   "topspeed": 145,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 63,
+   "price": 9000,
+   "drive": "fwd",
+   "hp": 207,
+   "weight": 2006,
+   "rev": 7500,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 135,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 64,
+   "price": null,
+   "drive": "awd",
+   "hp": 305,
+   "weight": 3570,
+   "rev": 7500,
+   "grip": 1250,
+   "liter": 0.26,
+   "topspeed": 135,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 65,
+   "price": 65000,
+   "drive": "fwd",
+   "hp": 190,
+   "weight": 2198,
+   "rev": 7600,
+   "grip": 1000,
+   "liter": 0.14,
+   "topspeed": 115,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 66,
+   "price": 27000,
+   "drive": "rwd",
+   "hp": 158,
+   "weight": 2332,
+   "rev": 7500,
+   "grip": 1250,
+   "liter": 0.2,
+   "topspeed": 135,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 67,
+   "price": 260000,
+   "drive": "awd",
+   "hp": 540,
+   "weight": 3700,
+   "rev": 7200,
+   "grip": 1250,
+   "liter": 0.35,
+   "topspeed": 195,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 68,
+   "price": 113600,
+   "drive": "rwd",
+   "hp": 375,
+   "weight": 3122,
+   "rev": 7900,
+   "grip": 1200,
+   "liter": 0.7,
+   "topspeed": 135,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 69,
+   "price": null,
+   "drive": "fwd",
+   "hp": 98,
+   "weight": 3042,
+   "rev": 8000,
+   "grip": 1200,
+   "liter": 0.18,
+   "topspeed": 110,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 70,
+   "price": 120000,
+   "drive": "rwd",
+   "hp": 505,
+   "weight": 3347,
+   "rev": 7500,
+   "grip": 1200,
+   "liter": 0.7,
+   "topspeed": 180,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 71,
+   "price": 83000,
+   "drive": "rwd",
+   "hp": 455,
+   "weight": 3760,
+   "rev": 7600,
+   "grip": 1200,
+   "liter": 0.62,
+   "topspeed": 175,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 72,
+   "price": null,
+   "drive": "fwd",
+   "hp": 296,
+   "weight": 2978,
+   "rev": 7900,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 165,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 73,
+   "price": null,
+   "drive": "fwd",
+   "hp": 190,
+   "weight": 2799,
+   "rev": 7900,
+   "grip": 1200,
+   "liter": 0.29,
+   "topspeed": 146,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 74,
+   "price": null,
+   "drive": "rwd",
+   "hp": 60,
+   "weight": 2300,
+   "rev": 7900,
+   "grip": 900,
+   "liter": 0.16,
+   "topspeed": 115,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 75,
+   "price": null,
+   "drive": "rwd",
+   "hp": 500,
+   "weight": 3920,
+   "rev": 7600,
+   "grip": 1200,
+   "liter": 0.54,
+   "topspeed": 170,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 76,
+   "price": null,
+   "drive": "rwd",
+   "hp": 187,
+   "weight": 2679,
+   "rev": 7800,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 130,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 77,
+   "price": null,
+   "drive": "awd",
+   "hp": 276,
+   "weight": 2998,
+   "rev": 7900,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 135,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 78,
+   "price": 80000,
+   "drive": "rwd",
+   "hp": 425,
+   "weight": 3920,
+   "rev": 7600,
+   "grip": 1200,
+   "liter": 0.7,
+   "topspeed": 143,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 79,
+   "price": 140000,
+   "drive": "rwd",
+   "hp": 425,
+   "weight": 3466,
+   "rev": 7900,
+   "grip": 1200,
+   "liter": 0.3,
+   "topspeed": 179,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 80,
+   "price": 110000,
+   "drive": "rwd",
+   "hp": 467,
+   "weight": 4057,
+   "rev": 7900,
+   "grip": 1200,
+   "liter": 0.5,
+   "topspeed": 170,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 81,
+   "price": null,
+   "drive": "rwd",
+   "hp": 556,
+   "weight": 4393,
+   "rev": 7700,
+   "grip": 1200,
+   "liter": 0.62,
+   "topspeed": 165,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 82,
+   "price": 6000,
+   "drive": "fwd",
+   "hp": 109,
+   "weight": 2227,
+   "rev": 8000,
+   "grip": 1200,
+   "liter": 0.13,
+   "topspeed": 115,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 83,
+   "price": 98000,
+   "drive": "awd",
+   "hp": 276,
+   "weight": 2800,
+   "rev": 7900,
+   "grip": 1250,
+   "liter": 0.22,
+   "topspeed": 155,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 84,
+   "price": null,
+   "drive": "fwd",
+   "hp": 195,
+   "weight": 2579,
+   "rev": 8000,
+   "grip": 1200,
+   "liter": 0.18,
+   "topspeed": 132,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 85,
+   "price": 170000,
+   "drive": "awd",
+   "hp": 560,
+   "weight": 4500,
+   "rev": 7700,
+   "grip": 1250,
+   "liter": 0.4,
+   "topspeed": 190,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 86,
+   "price": null,
+   "drive": "awd",
+   "hp": 210,
+   "weight": 3075,
+   "rev": 8000,
+   "grip": 1250,
+   "liter": 0.2,
+   "topspeed": 140,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 87,
+   "price": null,
+   "drive": "awd",
+   "hp": 210,
+   "weight": 3075,
+   "rev": 8000,
+   "grip": 1250,
+   "liter": 0.2,
+   "topspeed": 140,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 88,
+   "price": null,
+   "drive": "rwd",
+   "hp": 360,
+   "weight": 3220,
+   "rev": 7700,
+   "grip": 1250,
+   "liter": 0.54,
+   "topspeed": 160,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 89,
+   "price": null,
+   "drive": "rwd",
+   "hp": 425,
+   "weight": 3549,
+   "rev": 7700,
+   "grip": 1250,
+   "liter": 0.7,
+   "topspeed": 160,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 90,
+   "price": null,
+   "drive": "rwd",
+   "hp": 160,
+   "weight": 3000,
+   "rev": 7700,
+   "grip": 1250,
+   "liter": 0.4,
+   "topspeed": 190,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 91,
+   "price": null,
+   "drive": "rwd",
+   "hp": 218,
+   "weight": 2037,
+   "rev": 7900,
+   "grip": 1250,
+   "liter": 0.18,
+   "topspeed": 150,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 92,
+   "price": null,
+   "drive": "rwd",
+   "hp": 306,
+   "weight": 3593,
+   "rev": 7900,
+   "grip": 1250,
+   "liter": 0.35,
+   "topspeed": 155,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 93,
+   "price": 30000,
+   "drive": "rwd",
+   "hp": 65,
+   "weight": 1800,
+   "rev": 7900,
+   "grip": 1250,
+   "liter": 0.16,
+   "topspeed": 92,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 94,
+   "price": null,
+   "drive": "rwd",
+   "hp": 500,
+   "weight": 4310,
+   "rev": 7200,
+   "grip": 1250,
+   "liter": 0.5,
+   "topspeed": 165,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 95,
+   "price": 450000,
+   "drive": "awd",
+   "hp": 600,
+   "weight": 3840,
+   "rev": 7900,
+   "grip": 1350,
+   "liter": 0.38,
+   "topspeed": 170,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 96,
+   "price": 200000,
+   "drive": "rwd",
+   "hp": 430,
+   "weight": 3413,
+   "rev": 7800,
+   "grip": 1250,
+   "liter": 0.47,
+   "topspeed": 165,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 97,
+   "price": null,
+   "drive": "rwd",
+   "hp": 451,
+   "weight": 3890,
+   "rev": 7900,
+   "grip": 1250,
+   "liter": 0.62,
+   "topspeed": 165,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 98,
+   "price": 20000,
+   "drive": "rwd",
+   "hp": 400,
+   "weight": 3350,
+   "rev": 7900,
+   "grip": 1250,
+   "liter": 0.57,
+   "topspeed": 300,
+   "name": null,
+   "region": "NA",
+   "dealerShows": {
+    "hp": 430,
+    "weight": 3549,
+    "topspeed": 155
+   }
+  },
+  {
+   "id": 99,
+   "price": null,
+   "drive": "rwd",
+   "hp": 180,
+   "weight": 3100,
+   "rev": 7800,
+   "grip": 1250,
+   "liter": 0.3,
+   "topspeed": 135,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 100,
+   "price": null,
+   "drive": "rwd",
+   "hp": 190,
+   "weight": 2075,
+   "rev": 7800,
+   "grip": 1250,
+   "liter": 0.15,
+   "topspeed": 105,
+   "name": null,
+   "region": "Asia",
+   "dealerShows": {
+    "hp": 218,
+    "weight": 2037,
+    "topspeed": 150
+   }
+  },
+  {
+   "id": 101,
+   "price": 369000,
+   "drive": "rwd",
+   "hp": 560,
+   "weight": 3563,
+   "rev": 8000,
+   "grip": 1200,
+   "liter": 0.48,
+   "topspeed": 165,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 102,
+   "price": 57000,
+   "drive": "awd",
+   "hp": 360,
+   "weight": 3691,
+   "rev": 7900,
+   "grip": 1300,
+   "liter": 0.2,
+   "topspeed": 165,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 103,
+   "price": null,
+   "drive": "fwd",
+   "hp": 180,
+   "weight": 3090,
+   "rev": 7800,
+   "grip": 1150,
+   "liter": 0.25,
+   "topspeed": 140,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 104,
+   "price": null,
+   "drive": "awd",
+   "hp": 560,
+   "weight": 4299,
+   "rev": 7600,
+   "grip": 1375,
+   "liter": 0.4,
+   "topspeed": 160,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 105,
+   "price": null,
+   "drive": "fwd",
+   "hp": 300,
+   "weight": 3050,
+   "rev": 8000,
+   "grip": 1250,
+   "liter": 0.2,
+   "topspeed": 150,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 106,
+   "price": 14000,
+   "drive": "awd",
+   "hp": 250,
+   "weight": 3461,
+   "rev": 7800,
+   "grip": 1200,
+   "liter": 0.23,
+   "topspeed": 150,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 107,
+   "price": null,
+   "drive": "rwd",
+   "hp": 162,
+   "weight": 2645,
+   "rev": 7700,
+   "grip": 1250,
+   "liter": 0.26,
+   "topspeed": 130,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 108,
+   "price": null,
+   "drive": "fwd",
+   "hp": 179,
+   "weight": 2398,
+   "rev": 7900,
+   "grip": 1200,
+   "liter": 0.16,
+   "topspeed": 130,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 109,
+   "price": null,
+   "drive": "awd",
+   "hp": 305,
+   "weight": 3409,
+   "rev": 7900,
+   "grip": 1350,
+   "liter": 0.25,
+   "topspeed": 160,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 110,
+   "price": 49000,
+   "drive": "rwd",
+   "hp": 218,
+   "weight": 3153,
+   "rev": 7900,
+   "grip": 1250,
+   "liter": 0.2,
+   "topspeed": 140,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 111,
+   "price": null,
+   "drive": "fwd",
+   "hp": 153,
+   "weight": 2866,
+   "rev": 7900,
+   "grip": 1200,
+   "liter": 0.14,
+   "topspeed": 140,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 112,
+   "price": null,
+   "drive": "awd",
+   "hp": 350,
+   "weight": 3459,
+   "rev": 7900,
+   "grip": 1300,
+   "liter": 0.23,
+   "topspeed": 155,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 113,
+   "price": null,
+   "drive": "fwd",
+   "hp": 263,
+   "weight": 3281,
+   "rev": 7900,
+   "grip": 1150,
+   "liter": 0.23,
+   "topspeed": 150,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 114,
+   "price": 221000,
+   "drive": "rwd",
+   "hp": 707,
+   "weight": 4575,
+   "rev": 7700,
+   "grip": 1200,
+   "liter": 0.62,
+   "topspeed": 160,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 115,
+   "price": null,
+   "drive": "awd",
+   "hp": 550,
+   "weight": 4088,
+   "rev": 7700,
+   "grip": 1300,
+   "liter": 0.5,
+   "topspeed": 160,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 116,
+   "price": null,
+   "drive": "rwd",
+   "hp": 227,
+   "weight": 2535,
+   "rev": 7900,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 150,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 117,
+   "price": null,
+   "drive": "rwd",
+   "hp": 205,
+   "weight": 2700,
+   "rev": 7900,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 150,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 118,
+   "price": null,
+   "drive": "rwd",
+   "hp": 464,
+   "weight": 3803,
+   "rev": 7800,
+   "grip": 1200,
+   "liter": 0.36,
+   "topspeed": 160,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 119,
+   "price": null,
+   "drive": "rwd",
+   "hp": 215,
+   "weight": 3527,
+   "rev": 7700,
+   "grip": 1200,
+   "liter": 0.25,
+   "topspeed": 150,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 120,
+   "price": null,
+   "drive": "rwd",
+   "hp": 503,
+   "weight": 3360,
+   "rev": 7800,
+   "grip": 1200,
+   "liter": 0.29,
+   "topspeed": 165,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 121,
+   "price": 129000,
+   "drive": "awd",
+   "hp": 600,
+   "weight": 3560,
+   "rev": 7700,
+   "grip": 1300,
+   "liter": 0.44,
+   "topspeed": 170,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 122,
+   "price": null,
+   "drive": "rwd",
+   "hp": 542,
+   "weight": 4079,
+   "rev": 7700,
+   "grip": 1250,
+   "liter": 0.5,
+   "topspeed": 160,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 123,
+   "price": null,
+   "drive": "rwd",
+   "hp": 435,
+   "weight": 3795,
+   "rev": 7700,
+   "grip": 1200,
+   "liter": 0.62,
+   "topspeed": 160,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 124,
+   "price": 27900,
+   "drive": "rwd",
+   "hp": 300,
+   "weight": 3500,
+   "rev": 7800,
+   "grip": 1200,
+   "liter": 0.58,
+   "topspeed": 160,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 125,
+   "price": 189000,
+   "drive": "rwd",
+   "hp": 636,
+   "weight": 4078,
+   "rev": 7800,
+   "grip": 1250,
+   "liter": 0.62,
+   "topspeed": 165,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 126,
+   "price": 23900,
+   "drive": "rwd",
+   "hp": 155,
+   "weight": 3074,
+   "rev": 7800,
+   "grip": 1200,
+   "liter": 0.41,
+   "topspeed": 150,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 127,
+   "price": 12000,
+   "drive": "rwd",
+   "hp": 113,
+   "weight": 2172,
+   "rev": 7600,
+   "grip": 1200,
+   "liter": 0.16,
+   "topspeed": 135,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 128,
+   "price": 14000,
+   "drive": "rwd",
+   "hp": 175,
+   "weight": 2766,
+   "rev": 7500,
+   "grip": 1200,
+   "liter": 0.28,
+   "topspeed": 145,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 129,
+   "price": 11000,
+   "drive": "rwd",
+   "hp": 108,
+   "weight": 2570,
+   "rev": 7300,
+   "grip": 1150,
+   "liter": 0.26,
+   "topspeed": 130,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 130,
+   "price": 11500,
+   "drive": "rwd",
+   "hp": 125,
+   "weight": 2160,
+   "rev": 7200,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 150,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 131,
+   "price": 460000,
+   "drive": "rwd",
+   "hp": 150,
+   "weight": 2470,
+   "rev": 7800,
+   "grip": 1120,
+   "liter": 0.2,
+   "topspeed": 135,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 132,
+   "price": 39200,
+   "drive": "rwd",
+   "hp": 110,
+   "weight": 2546,
+   "rev": 7500,
+   "grip": 1150,
+   "liter": 0.26,
+   "topspeed": 140,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 133,
+   "price": 23900,
+   "drive": "rwd",
+   "hp": 165,
+   "weight": 2530,
+   "rev": 8000,
+   "grip": 1100,
+   "liter": 0.12,
+   "topspeed": 150,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 134,
+   "price": 6900,
+   "drive": "rwd",
+   "hp": 31,
+   "weight": 1150,
+   "rev": 9000,
+   "grip": 600,
+   "liter": 0.04,
+   "topspeed": 62,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 135,
+   "price": 2000,
+   "drive": "fwd",
+   "hp": 138,
+   "weight": 2260,
+   "rev": 7500,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 135,
+   "name": null,
+   "region": null
+  },
+  {
+   "id": 136,
+   "price": 38600,
+   "drive": "rwd",
+   "hp": 255,
+   "weight": 3086,
+   "rev": 7500,
+   "grip": 1200,
+   "liter": 0.3,
+   "topspeed": 135,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 137,
+   "price": 74000,
+   "drive": "rwd",
+   "hp": 160,
+   "weight": 2138,
+   "rev": 7500,
+   "grip": 1200,
+   "liter": 0.14,
+   "topspeed": 135,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 138,
+   "price": 232000,
+   "drive": "awd",
+   "hp": 200,
+   "weight": 2844,
+   "rev": 7500,
+   "grip": 1250,
+   "liter": 0.21,
+   "topspeed": 135,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 139,
+   "price": 87000,
+   "drive": "awd",
+   "hp": 215,
+   "weight": 2954,
+   "rev": 7500,
+   "grip": 1250,
+   "liter": 0.2,
+   "topspeed": 135,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 140,
+   "price": 7100,
+   "drive": "fwd",
+   "hp": 130,
+   "weight": 1929,
+   "rev": 7500,
+   "grip": 1200,
+   "liter": 0.19,
+   "topspeed": 135,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 141,
+   "price": 52000,
+   "drive": "rwd",
+   "hp": 165,
+   "weight": 2381,
+   "rev": 7500,
+   "grip": 1200,
+   "liter": 0.14,
+   "topspeed": 135,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 142,
+   "price": 527000,
+   "drive": "rwd",
+   "hp": 265,
+   "weight": 2161,
+   "rev": 7500,
+   "grip": 1200,
+   "liter": 0.24,
+   "topspeed": 135,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 143,
+   "price": 153800,
+   "drive": "rwd",
+   "hp": 129,
+   "weight": 1556,
+   "rev": 7500,
+   "grip": 1200,
+   "liter": 0.16,
+   "topspeed": 135,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 144,
+   "price": 22000,
+   "drive": "fwd",
+   "hp": 207,
+   "weight": 2698,
+   "rev": 7500,
+   "grip": 1250,
+   "liter": 0.16,
+   "topspeed": 135,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 145,
+   "price": 64000,
+   "drive": "rwd",
+   "hp": 360,
+   "weight": 3803,
+   "rev": 7000,
+   "grip": 1150,
+   "liter": 0.74,
+   "topspeed": 130,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 146,
+   "price": 12600,
+   "drive": "fwd",
+   "hp": 260,
+   "weight": 2935,
+   "rev": 7500,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 130,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 147,
+   "price": 58700,
+   "drive": "rwd",
+   "hp": 100,
+   "weight": 1690,
+   "rev": 7300,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 130,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 148,
+   "price": 97000,
+   "drive": "rwd",
+   "hp": 300,
+   "weight": 3474,
+   "rev": 7200,
+   "grip": 1200,
+   "liter": 0.38,
+   "topspeed": 145,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 149,
+   "price": 38250,
+   "drive": "rwd",
+   "hp": 350,
+   "weight": 3725,
+   "rev": 7000,
+   "grip": 1200,
+   "liter": 0.57,
+   "topspeed": 155,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 150,
+   "price": 26000,
+   "drive": "rwd",
+   "hp": 250,
+   "weight": 3556,
+   "rev": 7000,
+   "grip": 1150,
+   "liter": 0.38,
+   "topspeed": 145,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 151,
+   "price": 11500,
+   "drive": "rwd",
+   "hp": 190,
+   "weight": 3263,
+   "rev": 7000,
+   "grip": 1200,
+   "liter": 0.5,
+   "topspeed": 135,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 152,
+   "price": 62000,
+   "drive": "rwd",
+   "hp": 320,
+   "weight": 3362,
+   "rev": 7000,
+   "grip": 1200,
+   "liter": 0.64,
+   "topspeed": 140,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 153,
+   "price": 3310,
+   "drive": "fwd",
+   "hp": 215,
+   "weight": 2900,
+   "rev": 7000,
+   "grip": 1150,
+   "liter": 0.24,
+   "topspeed": 130,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 154,
+   "price": 2000,
+   "drive": "rwd",
+   "hp": 88,
+   "weight": 2425,
+   "rev": 7700,
+   "grip": 1200,
+   "liter": 0.23,
+   "topspeed": 85,
+   "name": null,
+   "region": null
+  },
+  {
+   "id": 155,
+   "price": 107300,
+   "drive": "rwd",
+   "hp": 450,
+   "weight": 3479,
+   "rev": 7700,
+   "grip": 1150,
+   "liter": 0.8,
+   "topspeed": 150,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 156,
+   "price": 542000,
+   "drive": "rwd",
+   "hp": 755,
+   "weight": 3560,
+   "rev": 7000,
+   "grip": 1200,
+   "liter": 0.62,
+   "topspeed": 160,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 157,
+   "price": 59000,
+   "drive": "awd",
+   "hp": 355,
+   "weight": 3619,
+   "rev": 7000,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 160,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 158,
+   "price": 82190,
+   "drive": "rwd",
+   "hp": 249,
+   "weight": 2432,
+   "rev": 7000,
+   "grip": 1200,
+   "liter": 0.18,
+   "topspeed": 160,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 159,
+   "price": 91900,
+   "drive": "rwd",
+   "hp": 237,
+   "weight": 1973,
+   "rev": 7000,
+   "grip": 1200,
+   "liter": 0.175,
+   "topspeed": 160,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 160,
+   "price": 25000,
+   "drive": "awd",
+   "hp": 252,
+   "weight": 3064,
+   "rev": 7000,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 140,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 161,
+   "price": 30000,
+   "drive": "rwd",
+   "hp": 245,
+   "weight": 2790,
+   "rev": 7000,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 140,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 162,
+   "price": 23000,
+   "drive": "rwd",
+   "hp": 263,
+   "weight": 3400,
+   "rev": 7000,
+   "grip": 1200,
+   "liter": 0.4,
+   "topspeed": 140,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 163,
+   "price": 15000,
+   "drive": "fwd",
+   "hp": 200,
+   "weight": 2535,
+   "rev": 7000,
+   "grip": 1200,
+   "liter": 0.2,
+   "topspeed": 140,
+   "name": null,
+   "region": "Asia",
+   "dealerShows": {
+    "hp": 237,
+    "weight": 2535,
+    "topspeed": 140
+   }
+  },
+  {
+   "id": 164,
+   "price": 30000,
+   "drive": "rwd",
+   "hp": 202,
+   "weight": 2954,
+   "rev": 7200,
+   "grip": 1200,
+   "liter": 0.25,
+   "topspeed": 145,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 165,
+   "price": 25000,
+   "drive": "fwd",
+   "hp": 164,
+   "weight": 3135,
+   "rev": 7000,
+   "grip": 1200,
+   "liter": 0.25,
+   "topspeed": 140,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 166,
+   "price": 45000,
+   "drive": "awd",
+   "hp": 414,
+   "weight": 3400,
+   "rev": 7500,
+   "grip": 1250,
+   "liter": 0.42,
+   "topspeed": 165,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 167,
+   "price": 200000,
+   "drive": "rwd",
+   "hp": 277,
+   "weight": 3135,
+   "rev": 7000,
+   "grip": 1200,
+   "liter": 0.35,
+   "topspeed": 162,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 168,
+   "price": 20000,
+   "drive": "rwd",
+   "hp": 64,
+   "weight": 1587,
+   "rev": 7500,
+   "grip": 1050,
+   "liter": 0.07,
+   "topspeed": 140,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 169,
+   "price": 20000,
+   "drive": "rwd",
+   "hp": 64,
+   "weight": 1521,
+   "rev": 7500,
+   "grip": 1050,
+   "liter": 0.07,
+   "topspeed": 140,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 170,
+   "price": 16000,
+   "drive": "rwd",
+   "hp": 350,
+   "weight": 3521,
+   "rev": 7500,
+   "grip": 1050,
+   "liter": 0.7,
+   "topspeed": 140,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 171,
+   "price": 24000,
+   "drive": "rwd",
+   "hp": 260,
+   "weight": 3300,
+   "rev": 7500,
+   "grip": 1050,
+   "liter": 0.57,
+   "topspeed": 140,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 172,
+   "price": 42000,
+   "drive": "rwd",
+   "hp": 325,
+   "weight": 4000,
+   "rev": 7500,
+   "grip": 1050,
+   "liter": 0.64,
+   "topspeed": 140,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 173,
+   "price": 120000,
+   "drive": "rwd",
+   "hp": 110,
+   "weight": 4000,
+   "rev": 7500,
+   "grip": 1050,
+   "liter": 0.42,
+   "topspeed": 140,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 174,
+   "price": 80000,
+   "drive": "rwd",
+   "hp": 300,
+   "weight": 2521,
+   "rev": 7500,
+   "grip": 1050,
+   "liter": 0.59,
+   "topspeed": 140,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 175,
+   "price": 450000,
+   "drive": "rwd",
+   "hp": 526,
+   "weight": 3500,
+   "rev": 7500,
+   "grip": 1150,
+   "liter": 0.52,
+   "topspeed": 170,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 176,
+   "price": 14995,
+   "drive": "rwd",
+   "hp": 300,
+   "weight": 3649,
+   "rev": 7500,
+   "grip": 1150,
+   "liter": 0.4,
+   "topspeed": 155,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 177,
+   "price": 176780,
+   "drive": "rwd",
+   "hp": 471,
+   "weight": 4280,
+   "rev": 7500,
+   "grip": 1150,
+   "liter": 0.5,
+   "topspeed": 160,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 178,
+   "price": 34230,
+   "drive": "fwd",
+   "hp": 184,
+   "weight": 3179,
+   "rev": 7500,
+   "grip": 1150,
+   "liter": 0.25,
+   "topspeed": 150,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 179,
+   "price": 10080,
+   "drive": "fwd",
+   "hp": 52,
+   "weight": 1808,
+   "rev": 7500,
+   "grip": 1050,
+   "liter": 0.06,
+   "topspeed": 140,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 180,
+   "price": 49095,
+   "drive": "awd",
+   "hp": 296,
+   "weight": 5106,
+   "rev": 7500,
+   "grip": 1250,
+   "liter": 0.35,
+   "topspeed": 150,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 181,
+   "price": 51495,
+   "drive": "awd",
+   "hp": 365,
+   "weight": 4023,
+   "rev": 7500,
+   "grip": 1250,
+   "liter": 0.33,
+   "topspeed": 170,
+   "name": null,
+   "region": "Asia"
+  },
+  {
+   "id": 182,
+   "price": 31000,
+   "drive": "rwd",
+   "hp": 65,
+   "weight": 2378,
+   "rev": 7500,
+   "grip": 1100,
+   "liter": 0.36,
+   "topspeed": 150,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 183,
+   "price": 140000,
+   "drive": "rwd",
+   "hp": 130,
+   "weight": 2712,
+   "rev": 7500,
+   "grip": 1150,
+   "liter": 0.28,
+   "topspeed": 150,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 184,
+   "price": 51500,
+   "drive": "rwd",
+   "hp": 180,
+   "weight": 3390,
+   "rev": 7500,
+   "grip": 1150,
+   "liter": 0.43,
+   "topspeed": 160,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 185,
+   "price": 46900,
+   "drive": "rwd",
+   "hp": 220,
+   "weight": 3616,
+   "rev": 7500,
+   "grip": 1150,
+   "liter": 0.66,
+   "topspeed": 160,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 186,
+   "price": 816000,
+   "drive": "rwd",
+   "hp": 550,
+   "weight": 3485,
+   "rev": 7500,
+   "grip": 1050,
+   "liter": 0.54,
+   "topspeed": 180,
+   "name": null,
+   "region": "NA"
+  },
+  {
+   "id": 187,
+   "price": 550000,
+   "drive": "awd",
+   "hp": 562,
+   "weight": 3516,
+   "rev": 8000,
+   "grip": 1200,
+   "liter": 0.52,
+   "topspeed": 190,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 188,
+   "price": 600000,
+   "drive": "rwd",
+   "hp": 510,
+   "weight": 3373,
+   "rev": 7500,
+   "grip": 1200,
+   "liter": 0.6,
+   "topspeed": 195,
+   "name": null,
+   "region": "EU"
+  },
+  {
+   "id": 189,
+   "price": 350000,
+   "drive": "rwd",
+   "hp": 515,
+   "weight": 3560,
+   "rev": 7500,
+   "grip": 1150,
+   "liter": 0.4,
+   "topspeed": 180,
+   "name": null,
+   "region": "EU"
+  }
+ ],
+ "parts": {
+  "turbo": [
+   {
+    "name": "Reddy T58 (24K Gold)",
+    "id": 1,
+    "price": 1400000,
+    "inShop": true,
+    "psi": 33,
+    "weight": 98,
+    "bigTurbo": false,
+    "supercharger": false
+   },
+   {
+    "name": "Reddy T1X",
+    "id": 2,
+    "price": 600000,
+    "inShop": true,
+    "psi": 31,
+    "weight": 110,
+    "bigTurbo": true,
+    "supercharger": false
+   },
+   {
+    "name": "Reddy T1R",
+    "id": 3,
+    "price": 250000,
+    "inShop": true,
+    "psi": 28,
+    "weight": 120,
+    "bigTurbo": true,
+    "supercharger": false
+   },
+   {
+    "name": "Reddy T1E",
+    "id": 4,
+    "price": 150000,
+    "inShop": true,
+    "psi": 26,
+    "weight": 120,
+    "bigTurbo": true,
+    "supercharger": false
+   },
+   {
+    "name": "Reddy T1D",
+    "id": 5,
+    "price": 80000,
+    "inShop": true,
+    "psi": 24,
+    "weight": 120,
+    "bigTurbo": true,
+    "supercharger": false
+   },
+   {
+    "name": "VX T56",
+    "id": 6,
+    "price": 40000,
+    "inShop": true,
+    "psi": 22,
+    "weight": 110,
+    "bigTurbo": true,
+    "supercharger": false
+   },
+   {
+    "name": "VX T42",
+    "id": 7,
+    "price": 10000,
+    "inShop": true,
+    "psi": 17,
+    "weight": 110,
+    "bigTurbo": true,
+    "supercharger": false
+   },
+   {
+    "name": "VX T38",
+    "id": 8,
+    "price": 3000,
+    "inShop": true,
+    "psi": 14,
+    "weight": 110,
+    "bigTurbo": true,
+    "supercharger": false
+   },
+   {
+    "name": "VX T34",
+    "id": 9,
+    "price": 1000,
+    "inShop": true,
+    "psi": 10,
+    "weight": 110,
+    "bigTurbo": true,
+    "supercharger": false
+   },
+   {
+    "name": "Reddy T32/T1R TWIN",
+    "id": 10,
+    "price": 300000,
+    "inShop": true,
+    "psi": 29,
+    "weight": 99,
+    "bigTurbo": false,
+    "supercharger": false
+   },
+   {
+    "name": "VX T26/T28 TWIN",
+    "id": 11,
+    "price": 25000,
+    "inShop": true,
+    "psi": 20,
+    "weight": 90,
+    "bigTurbo": false,
+    "supercharger": false
+   },
+   {
+    "name": "VX T28",
+    "id": 12,
+    "price": 500,
+    "inShop": true,
+    "psi": 7,
+    "weight": 71,
+    "bigTurbo": false,
+    "supercharger": false
+   },
+   {
+    "name": "Mammoth SC Mini",
+    "id": 15,
+    "price": 35000,
+    "inShop": true,
+    "psi": 16,
+    "weight": 55,
+    "bigTurbo": false,
+    "supercharger": true
+   },
+   {
+    "name": "Mammoth SC",
+    "id": 16,
+    "price": 90000,
+    "inShop": true,
+    "psi": 23,
+    "weight": 55,
+    "bigTurbo": false,
+    "supercharger": true
+   },
+   {
+    "name": "Reddy T60E (24K Gold)",
+    "id": 19,
+    "price": 5250000,
+    "inShop": true,
+    "psi": 35,
+    "weight": 98,
+    "bigTurbo": false,
+    "supercharger": false
+   },
+   {
+    "name": "WIPPLE (BLACK)",
+    "id": 20,
+    "price": 450000,
+    "inShop": true,
+    "psi": 30,
+    "weight": 55,
+    "bigTurbo": false,
+    "supercharger": true
+   },
+   {
+    "name": "WIPPLE (CHROME)",
+    "id": 21,
+    "price": 450000,
+    "inShop": true,
+    "psi": 30,
+    "weight": 55,
+    "bigTurbo": false,
+    "supercharger": true
+   },
+   {
+    "name": "XR BLOWER (BLACK)",
+    "id": 23,
+    "price": 3000000,
+    "inShop": true,
+    "psi": 34,
+    "weight": 55,
+    "bigTurbo": false,
+    "supercharger": true
+   },
+   {
+    "name": "XR BLOWER (CHROME)",
+    "id": 24,
+    "price": 3000000,
+    "inShop": true,
+    "psi": 34,
+    "weight": 54,
+    "bigTurbo": false,
+    "supercharger": true
+   },
+   {
+    "name": "Reddy T60D (Diamond)",
+    "id": 27,
+    "price": 10000000,
+    "inShop": true,
+    "psi": 35,
+    "weight": 20,
+    "bigTurbo": false,
+    "supercharger": true
+   },
+   {
+    "name": "Mammoth SC Mini (24K Gold)",
+    "id": 17,
+    "price": 220000,
+    "inShop": false,
+    "psi": 26,
+    "weight": 55,
+    "bigTurbo": false,
+    "supercharger": true
+   },
+   {
+    "name": "Mammoth SC (24K Gold)",
+    "id": 18,
+    "price": 1300000,
+    "inShop": false,
+    "psi": 32,
+    "weight": 55,
+    "bigTurbo": false,
+    "supercharger": true
+   },
+   {
+    "name": "WIPPLE (24K Gold)",
+    "id": 22,
+    "price": 500000,
+    "inShop": false,
+    "psi": 30,
+    "weight": 55,
+    "bigTurbo": false,
+    "supercharger": true
+   },
+   {
+    "name": "XR BLOWER (24K Gold)",
+    "id": 25,
+    "price": 3500000,
+    "inShop": false,
+    "psi": 34,
+    "weight": 53,
+    "bigTurbo": false,
+    "supercharger": true
+   },
+   {
+    "name": "Reddy T60E (Black Gem)",
+    "id": 26,
+    "price": 9000000,
+    "inShop": false,
+    "psi": 35,
+    "weight": 20,
+    "bigTurbo": false,
+    "supercharger": true
+   },
+   {
+    "name": "Reddy T60AD (Ruby)",
+    "id": 28,
+    "price": 0,
+    "inShop": false,
+    "psi": 35,
+    "weight": 20,
+    "bigTurbo": false,
+    "supercharger": true
+   }
+  ],
+  "intercooler": [
+   {
+    "name": "PR Gold",
+    "id": 1,
+    "price": 640000,
+    "inShop": true,
+    "hp": 90,
+    "weight": 50
+   },
+   {
+    "name": "VX Teal Monster",
+    "id": 6,
+    "price": 365000,
+    "inShop": true,
+    "hp": 85,
+    "weight": 40
+   },
+   {
+    "name": "VX Gold",
+    "id": 5,
+    "price": 180000,
+    "inShop": true,
+    "hp": 80,
+    "weight": 40
+   },
+   {
+    "name": "VX Teal",
+    "id": 3,
+    "price": 75000,
+    "inShop": true,
+    "hp": 75,
+    "weight": 40
+   },
+   {
+    "name": "VX Kawaii",
+    "id": 4,
+    "price": 75000,
+    "inShop": true,
+    "hp": 75,
+    "weight": 40
+   },
+   {
+    "name": "VX R Type",
+    "id": 2,
+    "price": 25000,
+    "inShop": true,
+    "hp": 60,
+    "weight": 40
+   },
+   {
+    "name": "VX Type M Black",
+    "id": 8,
+    "price": 9000,
+    "inShop": true,
+    "hp": 50,
+    "weight": 30
+   },
+   {
+    "name": "VX Type M",
+    "id": 7,
+    "price": 4000,
+    "inShop": true,
+    "hp": 40,
+    "weight": 30
+   },
+   {
+    "name": "VX Type S Black",
+    "id": 10,
+    "price": 1300,
+    "inShop": true,
+    "hp": 30,
+    "weight": 25
+   },
+   {
+    "name": "VX Type S",
+    "id": 9,
+    "price": 500,
+    "inShop": true,
+    "hp": 20,
+    "weight": 25
+   },
+   {
+    "name": "PR X Silver",
+    "id": 11,
+    "price": 980000,
+    "inShop": true,
+    "hp": 105,
+    "weight": 55
+   },
+   {
+    "name": "PR X Gold",
+    "id": 12,
+    "price": 1500000,
+    "inShop": true,
+    "hp": 105,
+    "weight": 55
+   },
+   {
+    "name": "PR X Black",
+    "id": 13,
+    "price": 2500000,
+    "inShop": true,
+    "hp": 107,
+    "weight": 45
+   }
+  ],
+  "exhaust": [
+   {
+    "name": "Flow R",
+    "id": 2,
+    "price": 400,
+    "inShop": true,
+    "hp": 15,
+    "weight": 80
+   },
+   {
+    "name": "BlastPipes",
+    "id": 3,
+    "price": 3200,
+    "inShop": true,
+    "hp": 35,
+    "weight": 75
+   },
+   {
+    "name": "BlastPipes V2",
+    "id": 4,
+    "price": 31000,
+    "inShop": true,
+    "hp": 65,
+    "weight": 68
+   },
+   {
+    "name": "Flow S",
+    "id": 5,
+    "price": 1000,
+    "inShop": true,
+    "hp": 25,
+    "weight": 80
+   },
+   {
+    "name": "Flow Burn-r",
+    "id": 6,
+    "price": 12000,
+    "inShop": true,
+    "hp": 50,
+    "weight": 70
+   },
+   {
+    "name": "MAXPower Titanium-D",
+    "id": 7,
+    "price": 510000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "MAXPower Titanium-R",
+    "id": 8,
+    "price": 510000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "Flow Duals",
+    "id": 9,
+    "price": 3200,
+    "inShop": true,
+    "hp": 35,
+    "weight": 75
+   },
+   {
+    "name": "BlastPipes V3",
+    "id": 10,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "Long Pipes",
+    "id": 11,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "VX Gold Cat",
+    "id": 12,
+    "price": 1150000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "JAPAN Racing",
+    "id": 13,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "VX Titanium-S",
+    "id": 14,
+    "price": 55000,
+    "inShop": true,
+    "hp": 75,
+    "weight": 65
+   },
+   {
+    "name": "VX Titanium-R",
+    "id": 15,
+    "price": 55000,
+    "inShop": true,
+    "hp": 75,
+    "weight": 65
+   },
+   {
+    "name": "MAXPower Racing Duals",
+    "id": 16,
+    "price": 210000,
+    "inShop": true,
+    "hp": 85,
+    "weight": 58
+   },
+   {
+    "name": "MAXPower Racing",
+    "id": 17,
+    "price": 210000,
+    "inShop": true,
+    "hp": 85,
+    "weight": 58
+   },
+   {
+    "name": "Long Pipes V2",
+    "id": 18,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "VX Black Carbon",
+    "id": 19,
+    "price": 510000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "JAPAN Racing-SC",
+    "id": 20,
+    "price": 520000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "JAPAN Racing-DC",
+    "id": 21,
+    "price": 520000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "Flow DUAL CAT",
+    "id": 22,
+    "price": 22000,
+    "inShop": true,
+    "hp": 60,
+    "weight": 70
+   },
+   {
+    "name": "Flow CAT-S",
+    "id": 23,
+    "price": 22000,
+    "inShop": true,
+    "hp": 60,
+    "weight": 70
+   },
+   {
+    "name": "MAXPower Basic",
+    "id": 24,
+    "price": 2000,
+    "inShop": true,
+    "hp": 30,
+    "weight": 75
+   },
+   {
+    "name": "MAXPower Squares",
+    "id": 25,
+    "price": 2500,
+    "inShop": true,
+    "hp": 32,
+    "weight": 75
+   },
+   {
+    "name": "MAXPower Bomb",
+    "id": 26,
+    "price": 700000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "MAXPower Bomb",
+    "id": 27,
+    "price": 800000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "MAXPower Carbon",
+    "id": 28,
+    "price": 950000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "BlastPipes V4",
+    "id": 29,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "BlastPipes V5 (Side)",
+    "id": 32,
+    "price": 500000,
+    "inShop": true,
+    "hp": 90,
+    "weight": 55
+   },
+   {
+    "name": "BlastPipes V5",
+    "id": 33,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "BlastPipes V5 (Side Twins)",
+    "id": 34,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 60
+   },
+   {
+    "name": "Victory Pipes",
+    "id": 36,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "Victory Pipes (Side Twins)",
+    "id": 37,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 60
+   },
+   {
+    "name": "Victory Pipes (Side)",
+    "id": 38,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 55
+   },
+   {
+    "name": "Concept (Side)",
+    "id": 40,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "Flat (Side)",
+    "id": 41,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "Vertical Twin",
+    "id": 42,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "Downpipe",
+    "id": 43,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "Double Side",
+    "id": 44,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "Oval (Side Twins)",
+    "id": 45,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "Angled (Side)",
+    "id": 46,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "Angled (Side Twins)",
+    "id": 47,
+    "price": 500000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "Short Pipe (Hood)",
+    "id": 48,
+    "price": 450000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 40
+   },
+   {
+    "name": "Short Pipe 24K (Hood)",
+    "id": 49,
+    "price": 1100000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 40
+   },
+   {
+    "name": "Short Triple (Hood)",
+    "id": 50,
+    "price": 550000,
+    "inShop": true,
+    "hp": 95,
+    "weight": 45
+   },
+   {
+    "name": "Flow Burn-S",
+    "id": 1,
+    "price": 16000,
+    "inShop": false,
+    "hp": 55,
+    "weight": 72
+   },
+   {
+    "name": "Blast Pipes (Side Twins)",
+    "id": 34,
+    "price": 500000,
+    "inShop": false,
+    "hp": 95,
+    "weight": 60
+   },
+   {
+    "name": "Victory Pipes (Long)",
+    "id": 35,
+    "price": 500000,
+    "inShop": false,
+    "hp": 95,
+    "weight": 50
+   },
+   {
+    "name": "Triple Victory",
+    "id": 39,
+    "price": 1000000,
+    "inShop": false,
+    "hp": 95,
+    "weight": 50
+   }
+  ],
+  "suspension": [
+   {
+    "name": "Vortex Reds",
+    "id": 1,
+    "price": 500,
+    "inShop": true,
+    "raw": [
+     0,
+     130
+    ]
+   },
+   {
+    "name": "Vortex R2",
+    "id": 2,
+    "price": 500,
+    "inShop": true,
+    "raw": [
+     0,
+     130
+    ]
+   },
+   {
+    "name": "Vortex R3",
+    "id": 3,
+    "price": 500,
+    "inShop": true,
+    "raw": [
+     0,
+     130
+    ]
+   },
+   {
+    "name": "Vortex R4",
+    "id": 4,
+    "price": 500,
+    "inShop": true,
+    "raw": [
+     0,
+     130
+    ]
+   },
+   {
+    "name": "VX Performance",
+    "id": 5,
+    "price": 1500,
+    "inShop": true,
+    "raw": [
+     0,
+     120
+    ]
+   },
+   {
+    "name": "VX Performance",
+    "id": 6,
+    "price": 1500,
+    "inShop": true,
+    "raw": [
+     0,
+     120
+    ]
+   },
+   {
+    "name": "VX Performance",
+    "id": 7,
+    "price": 1500,
+    "inShop": true,
+    "raw": [
+     0,
+     120
+    ]
+   },
+   {
+    "name": "VX Performance",
+    "id": 8,
+    "price": 1500,
+    "inShop": true,
+    "raw": [
+     0,
+     120
+    ]
+   },
+   {
+    "name": "RMAX II",
+    "id": 9,
+    "price": 9000,
+    "inShop": true,
+    "raw": [
+     0,
+     110
+    ]
+   },
+   {
+    "name": "RMAX II",
+    "id": 10,
+    "price": 9000,
+    "inShop": true,
+    "raw": [
+     0,
+     110
+    ]
+   },
+   {
+    "name": "TN Superflex",
+    "id": 11,
+    "price": 27000,
+    "inShop": true,
+    "raw": [
+     0,
+     105
+    ]
+   },
+   {
+    "name": "VX G-Light",
+    "id": 12,
+    "price": 29000,
+    "inShop": true,
+    "raw": [
+     0,
+     100
+    ]
+   },
+   {
+    "name": "VX Slams",
+    "id": 13,
+    "price": 120000,
+    "inShop": true,
+    "raw": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "VX Slams",
+    "id": 14,
+    "price": 120000,
+    "inShop": true,
+    "raw": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "VX Slams",
+    "id": 15,
+    "price": 120000,
+    "inShop": true,
+    "raw": [
+     0,
+     90
+    ]
+   },
+   {
+    "name": "VX BAGS",
+    "id": 16,
+    "price": 160000,
+    "inShop": true,
+    "raw": [
+     0,
+     90
+    ]
+   }
+  ],
+  "intake": [
+   {
+    "name": "VX Honeycomb+",
+    "id": 5,
+    "price": 90000,
+    "inShop": true,
+    "hp": 33,
+    "weight": 10
+   },
+   {
+    "name": "VX Honeycomb",
+    "id": 4,
+    "price": 41000,
+    "inShop": true,
+    "hp": 28,
+    "weight": 10
+   },
+   {
+    "name": "Honeycomb",
+    "id": 3,
+    "price": 16500,
+    "inShop": true,
+    "hp": 24,
+    "weight": 10
+   },
+   {
+    "name": "VX Max Intake",
+    "id": 2,
+    "price": 4000,
+    "inShop": true,
+    "hp": 18,
+    "weight": 10
+   },
+   {
+    "name": "PR Intake",
+    "id": 1,
+    "price": 1500,
+    "inShop": true,
+    "hp": 12,
+    "weight": 10
+   },
+   {
+    "name": "VX Intake",
+    "id": 6,
+    "price": 200,
+    "inShop": true,
+    "hp": 5,
+    "weight": 10
+   },
+   {
+    "name": "VX OPEN INTAKE",
+    "id": 7,
+    "price": 139000,
+    "inShop": true,
+    "hp": 36,
+    "weight": 8
+   },
+   {
+    "name": "VX OPEN MANIFOLD",
+    "id": 15,
+    "price": 210000,
+    "inShop": true,
+    "hp": 36,
+    "weight": 12
+   },
+   {
+    "name": "VX OPEN MANIFOLD XL",
+    "id": 16,
+    "price": 210000,
+    "inShop": true,
+    "hp": 36,
+    "weight": 14
+   },
+   {
+    "name": "VX Filter Manifold",
+    "id": 19,
+    "price": 240000,
+    "inShop": true,
+    "hp": 36,
+    "weight": 9
+   },
+   {
+    "name": "SUMIT DBL BARREL",
+    "id": 8,
+    "price": 12000,
+    "inShop": true,
+    "hp": 20,
+    "weight": 15
+   },
+   {
+    "name": "MR GAS SCOOP",
+    "id": 9,
+    "price": 120000,
+    "inShop": true,
+    "hp": 37,
+    "weight": 17
+   },
+   {
+    "name": "SUMIT SCOOP 1M",
+    "id": 10,
+    "price": 140000,
+    "inShop": true,
+    "hp": 37,
+    "weight": 16
+   },
+   {
+    "name": "SUMIT TRI BARREL",
+    "id": 11,
+    "price": 190000,
+    "inShop": true,
+    "hp": 38,
+    "weight": 21
+   },
+   {
+    "name": "HILBORN SCOOP",
+    "id": 12,
+    "price": 250000,
+    "inShop": true,
+    "hp": 38,
+    "weight": 18
+   },
+   {
+    "name": "VX PRO MOD SCOOP",
+    "id": 14,
+    "price": 400000,
+    "inShop": true,
+    "hp": 38,
+    "weight": 25
+   },
+   {
+    "name": "VX Flame Arrestor",
+    "id": 17,
+    "price": 160000,
+    "inShop": true,
+    "hp": 38,
+    "weight": 22
+   },
+   {
+    "name": "M-Max",
+    "id": 20,
+    "price": 150000,
+    "inShop": true,
+    "hp": 38,
+    "weight": 26
+   },
+   {
+    "name": "Carbon Pro X",
+    "id": 21,
+    "price": 300000,
+    "inShop": true,
+    "hp": 38,
+    "weight": 27
+   },
+   {
+    "name": "VX OPEN XL 24K",
+    "id": 18,
+    "price": 300000,
+    "inShop": false,
+    "hp": 36,
+    "weight": 13
+   },
+   {
+    "name": "HILBORN SCOOP G",
+    "id": 13,
+    "price": 275000,
+    "inShop": false,
+    "hp": 38,
+    "weight": 19
+   }
+  ],
+  "pistons": [
+   {
+    "name": "Pro Lights",
+    "id": 1,
+    "price": 1500,
+    "inShop": true,
+    "hp": 25,
+    "weight": 30
+   },
+   {
+    "name": "VX Forge",
+    "id": 2,
+    "price": 5000,
+    "inShop": true,
+    "hp": 45,
+    "weight": 30
+   },
+   {
+    "name": "VX Forge+",
+    "id": 3,
+    "price": 27000,
+    "inShop": true,
+    "hp": 60,
+    "weight": 30
+   },
+   {
+    "name": "VX TITAN",
+    "id": 4,
+    "price": 800000,
+    "inShop": true,
+    "hp": 90,
+    "weight": 20
+   },
+   {
+    "name": "VX Supreme",
+    "id": 5,
+    "price": 70000,
+    "inShop": true,
+    "hp": 70,
+    "weight": 30
+   },
+   {
+    "name": "VX Supreme+",
+    "id": 6,
+    "price": 240000,
+    "inShop": true,
+    "hp": 80,
+    "weight": 30
+   },
+   {
+    "name": "VX Concept X",
+    "id": 8,
+    "price": 1060000,
+    "inShop": true,
+    "hp": 100,
+    "weight": 20
+   }
+  ],
+  "ecu": [
+   {
+    "name": "VX Speed",
+    "id": 1,
+    "price": 2000,
+    "inShop": true,
+    "rev": 750,
+    "weight": 5,
+    "launchControl": false
+   },
+   {
+    "name": "VX Speed +2STEP",
+    "id": 2,
+    "price": 5000,
+    "inShop": true,
+    "rev": 750,
+    "weight": 5,
+    "launchControl": true
+   },
+   {
+    "name": "VX Race",
+    "id": 3,
+    "price": 24000,
+    "inShop": true,
+    "rev": 1300,
+    "weight": 5,
+    "launchControl": false
+   },
+   {
+    "name": "VX Race +2STEP",
+    "id": 4,
+    "price": 38000,
+    "inShop": true,
+    "rev": 1300,
+    "weight": 5,
+    "launchControl": true
+   },
+   {
+    "name": "VX Super",
+    "id": 5,
+    "price": 125000,
+    "inShop": true,
+    "rev": 1800,
+    "weight": 5,
+    "launchControl": false
+   },
+   {
+    "name": "VX Super +2STEP",
+    "id": 6,
+    "price": 180000,
+    "inShop": true,
+    "rev": 1800,
+    "weight": 5,
+    "launchControl": true
+   },
+   {
+    "name": "SF Type R: PRO",
+    "id": 7,
+    "price": 800000,
+    "inShop": true,
+    "rev": 2300,
+    "weight": 5,
+    "launchControl": false
+   },
+   {
+    "name": "SF Type R +VX FLUX",
+    "id": 8,
+    "price": 1100000,
+    "inShop": true,
+    "rev": 2300,
+    "weight": 5,
+    "launchControl": true
+   }
+  ],
+  "nos": [
+   {
+    "name": "VX 50 Shot",
+    "id": 1,
+    "price": 2000,
+    "inShop": true,
+    "shot": 50,
+    "weight": 0
+   },
+   {
+    "name": "N2O 150 Shot",
+    "id": 2,
+    "price": 70000,
+    "inShop": true,
+    "shot": 150,
+    "weight": 0
+   },
+   {
+    "name": "N2O 200 Shot",
+    "id": 3,
+    "price": 400000,
+    "inShop": true,
+    "shot": 200,
+    "weight": 0
+   },
+   {
+    "name": "VX 100 Shot",
+    "id": 5,
+    "price": 19000,
+    "inShop": true,
+    "shot": 100,
+    "weight": 0
+   },
+   {
+    "name": "Demon 250 Shot",
+    "id": 7,
+    "price": 2000666,
+    "inShop": true,
+    "shot": 250,
+    "weight": 0
+   }
+  ],
+  "tires": [
+   {
+    "name": "Low Pro 16",
+    "id": 1,
+    "price": 2000,
+    "inShop": true,
+    "gripDisplay": 100,
+    "weight": 0
+   },
+   {
+    "name": "Low Pro 17",
+    "id": 2,
+    "price": 3000,
+    "inShop": true,
+    "gripDisplay": 200,
+    "weight": 0
+   },
+   {
+    "name": "Semi Slicks",
+    "id": 3,
+    "price": 4000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Advant Drag Slicks",
+    "id": 4,
+    "price": 9000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Nitto Drag Slicks",
+    "id": 5,
+    "price": 9000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Drag Slicks Large",
+    "id": 6,
+    "price": 9100,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Burn Slicks (Blue)",
+    "id": 16,
+    "price": 50000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "NITTO SLICKS LARGE",
+    "id": 17,
+    "price": 14000,
+    "inShop": true,
+    "gripDisplay": 360,
+    "weight": 0
+   },
+   {
+    "name": "Advan Dragster",
+    "id": 18,
+    "price": 20000,
+    "inShop": true,
+    "gripDisplay": 360,
+    "weight": 0
+   },
+   {
+    "name": "Nitto (Blue)",
+    "id": 19,
+    "price": 12000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Nitto (Yellow)",
+    "id": 20,
+    "price": 12000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Advan (Red)",
+    "id": 21,
+    "price": 12000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Advan (Gold)",
+    "id": 22,
+    "price": 12000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Idlers (Original)",
+    "id": 23,
+    "price": 12000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "P Zero (White)",
+    "id": 30,
+    "price": 12000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "P Zero (Gray)",
+    "id": 31,
+    "price": 12000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "P Zero (Yellow)",
+    "id": 32,
+    "price": 12000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "P Zero (Red)",
+    "id": 33,
+    "price": 12000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Whitewalls",
+    "id": 35,
+    "price": 10000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Whitewalls S",
+    "id": 36,
+    "price": 10000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Whitewalls (Used)",
+    "id": 37,
+    "price": 9000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Whitewalls S (Used)",
+    "id": 38,
+    "price": 9000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "YOTO Winter",
+    "id": 39,
+    "price": 9000,
+    "inShop": true,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Burn Slicks (Green)",
+    "id": 9,
+    "price": 50000,
+    "inShop": false,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Burn Slicks (Teal)",
+    "id": 10,
+    "price": 50000,
+    "inShop": false,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Burn Slicks (Purp)",
+    "id": 11,
+    "price": 50000,
+    "inShop": false,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Burn Slicks (Pink)",
+    "id": 12,
+    "price": 50000,
+    "inShop": false,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Burn Slicks (Red)",
+    "id": 13,
+    "price": 50000,
+    "inShop": false,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Burn Slicks (Orange)",
+    "id": 14,
+    "price": 50000,
+    "inShop": false,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Burn Slicks (Yellow)",
+    "id": 15,
+    "price": 50000,
+    "inShop": false,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Idlers (White)",
+    "id": 24,
+    "price": 12000,
+    "inShop": false,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Idlers (Yellow)",
+    "id": 25,
+    "price": 12000,
+    "inShop": false,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Idlers (Red)",
+    "id": 26,
+    "price": 12000,
+    "inShop": false,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Idlers (Green)",
+    "id": 27,
+    "price": 12000,
+    "inShop": false,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Idlers (Blue)",
+    "id": 28,
+    "price": 12000,
+    "inShop": false,
+    "gripDisplay": 350,
+    "weight": 0
+   },
+   {
+    "name": "Idlers (Purple)",
+    "id": 29,
+    "price": 12000,
+    "inShop": false,
+    "gripDisplay": 350,
+    "weight": 0
+   }
+  ],
+  "engine": [
+   {
+    "name": "SR20",
+    "id": 1,
+    "price": 50000,
+    "inShop": true,
+    "hp": 250,
+    "rev": 8000,
+    "liter": 0.2
+   },
+   {
+    "name": "K20",
+    "id": 3,
+    "price": 300000,
+    "inShop": true,
+    "hp": 212,
+    "rev": 8400,
+    "liter": 0.2,
+    "vtec": {
+     "rpm": 5799,
+     "above": 271,
+     "below": 200
+    }
+   },
+   {
+    "name": "RB26",
+    "id": 5,
+    "price": 400000,
+    "inShop": true,
+    "hp": 290,
+    "rev": 8300,
+    "liter": 0.26
+   },
+   {
+    "name": "1JZ",
+    "id": 6,
+    "price": 190000,
+    "inShop": true,
+    "hp": 330,
+    "rev": 8000,
+    "liter": 0.25
+   },
+   {
+    "name": "VR38",
+    "id": 7,
+    "price": 4250000,
+    "inShop": true,
+    "hp": 478,
+    "rev": 7900,
+    "liter": 0.38
+   },
+   {
+    "name": "LS",
+    "id": 8,
+    "price": 1000000,
+    "inShop": true,
+    "hp": 505,
+    "rev": 7500,
+    "liter": 0.7
+   },
+   {
+    "name": "FR9",
+    "id": 9,
+    "price": 3500000,
+    "inShop": true,
+    "hp": 656,
+    "rev": 7000,
+    "liter": 0.58
+   },
+   {
+    "name": "F1X",
+    "id": 10,
+    "price": 12000000,
+    "inShop": true,
+    "hp": 542,
+    "rev": 7875,
+    "liter": 0.45
+   },
+   {
+    "name": "Hemi",
+    "id": 11,
+    "price": 5000000,
+    "inShop": true,
+    "hp": 707,
+    "rev": 7100,
+    "liter": 0.62
+   },
+   {
+    "name": "LT5",
+    "id": 14,
+    "price": 6000000,
+    "inShop": true,
+    "hp": 755,
+    "rev": 7000,
+    "liter": 0.62
+   },
+   {
+    "name": "2JZ",
+    "id": 2,
+    "price": 2000000,
+    "inShop": false,
+    "hp": 410,
+    "rev": 8200,
+    "liter": 0.3
+   },
+   {
+    "name": "RB25",
+    "id": 4,
+    "price": 320000,
+    "inShop": false,
+    "hp": 270,
+    "rev": 8300,
+    "liter": 0.25
+   },
+   {
+    "name": "Hemi 24K",
+    "id": 12,
+    "price": 7000000,
+    "inShop": false,
+    "hp": 707,
+    "rev": 7100,
+    "liter": 0.62
+   },
+   {
+    "name": "LSX",
+    "id": 13,
+    "price": 4500000,
+    "inShop": false,
+    "hp": 627,
+    "rev": 6500,
+    "liter": 0.74
+   },
+   {
+    "name": "Spoon",
+    "id": 15,
+    "price": 600000,
+    "inShop": false,
+    "hp": 260,
+    "rev": 8600,
+    "liter": 0.2,
+    "vtec": {
+     "rpm": 6000,
+     "above": 300,
+     "below": 260
+    }
+   },
+   {
+    "name": "2AR",
+    "id": 16,
+    "price": 350000,
+    "inShop": false,
+    "hp": 187,
+    "rev": 8100,
+    "liter": 0.25
+   }
+  ]
+ }
+}

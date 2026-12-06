@@ -45,7 +45,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .seg button[aria-pressed=true]{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line),0 2px 8px #0005}
 .seg button[aria-pressed=true].hot{background:linear-gradient(135deg,var(--accent),#ff4f3a);color:#fff;box-shadow:none}
 .btn{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,transform .05s}
-.btn:hover{border-color:#3a4862}.btn:active{transform:translateY(1px)}
+.btn:hover{border-color:#3a4862}.btn:is(a){color:var(--text);text-decoration:none}a.btn{color:var(--text);text-decoration:none}.btn:active{transform:translateY(1px)}
 .btn.primary{background:linear-gradient(135deg,var(--accent),#ff4f3a);border-color:transparent;color:#fff}
 .btn.ghost{background:none}
 .btn.sm{padding:6px 10px;font-size:13px}
@@ -131,6 +131,7 @@ footer a{color:var(--muted)}
       <p class="sub">Gearing for Pixel Car Racer, using the game's own drivetrain math</p>
     </div>
     <div class="hdr-actions">
+      <a class="btn ghost" href="planner.html" title="Find the best car and parts" style="text-decoration:none">Builds</a>
       <button class="btn icon ghost" id="helpBtn" title="How to use" aria-label="How to use">?</button>
       <button class="btn icon ghost" id="unitBtn" title="Switch units" aria-label="Switch units">mph</button>
     </div>
@@ -143,10 +144,10 @@ footer a{color:var(--muted)}
         <h2><span class="n">1</span> Your car <span class="right chip" id="carChip">from the dyno</span></h2>
         <div class="grid2">
           <div class="field"><label for="redline">Rev limiter (RPM)</label><input id="redline" type="number" inputmode="numeric" min="3000" max="20000" step="50"></div>
-          <div class="field"><label for="peakHp">Peak HP (dyno)</label><input id="peakHp" type="number" inputmode="decimal" min="10" max="20000" step="1"></div>
+          <div class="field"><label for="peakHp">Peak HP (dyno, nitrous off)</label><input id="peakHp" type="number" inputmode="decimal" min="10" max="20000" step="1"></div>
           <div class="field"><label for="weight">Weight (lbs)</label><input id="weight" type="number" inputmode="numeric" min="500" max="10000" step="1"></div>
-          <div class="field"><label for="boost">Turbo boost (psi)</label><input id="boost" type="number" inputmode="decimal" min="0" max="80" step="1"><div class="hint">0 for naturally aspirated</div></div>
-          <div class="field"><label for="grip">Grip (garage stat)</label><input id="grip" type="number" inputmode="numeric" min="500" max="5000" step="10"></div>
+          <div class="field"><label for="boost">Boost (psi, as the game shows it)</label><input id="boost" type="number" inputmode="decimal" min="0" max="80" step="1"><div class="hint">0 for naturally aspirated</div></div>
+          <div class="field"><label for="grip">Base grip</label><input id="grip" type="number" inputmode="numeric" min="500" max="5000" step="10"><div class="hint">Garage grip minus your tires (slicks are 350)</div></div>
           <div class="field"><label for="drive">Drivetrain</label><select id="drive"><option value="rwd">RWD / FWD</option><option value="awd">AWD</option></select></div>
           <div class="field"><label for="nos">Nitrous (+HP)</label><input id="nos" type="number" inputmode="numeric" min="0" max="5000" step="1"><div class="hint">From the nitrous part, 0 for none</div></div>
           <div class="field"><label for="nosAt">Hit nitrous</label><select id="nosAt"><option value="-99">Don't use</option><option value="-0.5">0.5 s before launch</option><option value="0">At launch</option><option value="0.5">0.5 s in</option><option value="1">1 s in</option><option value="2">2 s in</option></select><div class="hint">It kicks in 1 s after you press it, so hitting it early helps</div></div>
@@ -244,7 +245,7 @@ footer a{color:var(--muted)}
 <dialog id="helpDlg">
   <h3>How to use</h3>
   <ol>
-    <li>Dyno your car in-game. Enter the <b>rev limiter</b> (where the needle settles) and <b>peak HP</b>. Add weight and grip from the garage stats, plus boost if it's turbocharged. Set how you launch and how fast you shift.</li>
+    <li>Dyno your car in-game with nitrous off. Enter the <b>rev limiter</b> (where the needle settles) and <b>peak HP</b>. Add weight and grip from the garage stats, plus boost if it's turbocharged. Set how you launch and how fast you shift.</li>
     <li>Check the chip under your car. <i>Model peak HP @</i> should land near your dyno's peak RPM. If it's far off, adjust boost.</li>
     <li>Pick a track, then tap <b>⚡ Best tune for track</b>. Or set the ratios yourself and tap <b>Best final drive</b>.</li>
     <li>Copy the ratios into the game's tuning screen. Try the same tune in Setup B with a small change to compare.</li>
@@ -399,7 +400,7 @@ function applyLadder() {
 /* ---------------- model ---------------- */
 function car() {
   const c = S.car;
-  return P.makeCar({ redline: c.redline, peakHp: c.peakHp, weight: c.weight, displacement: c.disp, boostMax: c.boost, grip: c.grip, awd: c.drive === 'awd', nos: c.nos || 0 });
+  return P.makeCar({ redline: c.redline, peakHp: c.peakHp, weight: c.weight, displacement: c.disp, boostMax: c.boost > 0 ? c.boost + 3 : 0, grip: c.grip, awd: c.drive === 'awd', nos: c.nos || 0 });
 }
 const shiftOpt = () => S.shiftMode === 'auto' ? 'auto' : S.shiftRpm;
 const simOpts = () => ({ track: S.track, shift: shiftOpt(), launchRpm: S.car.launch, tireHeat: S.car.heat, minShiftGap: S.car.shiftGap, nosAt: S.car.nosAt > -90 ? S.car.nosAt : null });
@@ -638,7 +639,7 @@ $('exportBtn').addEventListener('click', () => {
     `Rev limiter: ${f0(cs.redline)} rpm`,
     `Peak HP (dyno): ${f0(cs.peakHp)}  (model peak @ ${f0(c.peakHpRpm)} rpm)`,
     `Weight: ${f0(cs.weight)} lbs`,
-    `Turbo boost: ${cs.boost} psi`,
+    `Boost: ${cs.boost} psi (as shown in game)`,
     `Grip: ${f0(cs.grip)}`,
     `Drivetrain: ${cs.drive === 'awd' ? 'AWD' : 'RWD / FWD'}`,
     `Nitrous: +${f0(cs.nos || 0)} hp, ${cs.nos ? (cs.nosAt > -90 ? `hit ${cs.nosAt === 0 ? 'at launch' : cs.nosAt < 0 ? -cs.nosAt + ' s before launch' : cs.nosAt + ' s in'}` : 'not used') : 'none'}`,

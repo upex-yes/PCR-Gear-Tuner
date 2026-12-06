@@ -24,6 +24,16 @@ A gear tuner for *Pixel Car Racer*, built on the game's own drivetrain math. Pic
 
 Want more control? Use **Auto spacing**. Set 1st gear plus the RPM you shift from and the RPM you want to land at, and every shift will land in the same place. Or switch to **Manual** and set each gear yourself.
 
+## Build planner
+
+**[Find the best build →](https://upex-yes.github.io/PCR-Gear-Tuner/planner.html)**
+
+The planner searches every car and performance part in the game (all read from the game's code: 189 cars, 16 engines, 26 turbos and superchargers, and every bolt-on) for the quickest build on a track. Add restrictions like a budget, a dealership region, a drivetrain, a class limit, shop parts only, or keeping the stock engine. Each build comes with its own gear tune, and **Open in tuner** sends the build over for fine-tuning.
+
+## Help name the cars
+
+Pixel Car Racer never names its cars, so they're identified by number. **[Name the cars →](https://upex-yes.github.io/PCR-Gear-Tuner/names.html)**: click a car, type what it is, and send your suggestions as a GitHub issue. Accepted names show up in the planner.
+
 ## A few things the game's code reveals
 
 * MPH = (RPM − 1300) ÷ (45 × ratio × (FD + 0.01)/3.55)
@@ -40,7 +50,7 @@ More in [docs/decompile-findings.md](docs/decompile-findings.md).
 
 The simulator steps through the race at the game's 30 frames per second, using the game's own acceleration, limiter, shift bog, wheelspin and launch logic. That includes the clutch-drop "kick", which can put a high-power car at 60+ mph on the first frame. It also models nitrous, turbo spool and the speed lost to wheelspin, and assumes you shift no faster than the time you set.
 
-Tested against 11 real runs on a 3,600 hp nitrous/turbo build, predictions average about **0.1 s** off, and good tunes usually run slightly quicker than predicted. **Getting accuracy under 0.1 s is still in progress.** If yours are off, please [open an issue](https://github.com/upex-yes/PCR-Gear-Tuner/issues) with your dyno numbers, tune and real time.
+Tested against 12 real runs (including a frame-by-frame video) on a 3,600 hp Karmann Ghia, predictions average about **0.08 s** off with no bias. **Getting accuracy under 0.05 s is still in progress.** If yours are off, please [open an issue](https://github.com/upex-yes/PCR-Gear-Tuner/issues) with your dyno numbers, tune and real time.
 
 **Tip for fast cars:** the launch kick doesn't depend on the gear, so a short 1st gear that tops out below the kick speed just hits the limiter. Tall 1st gears win.
 
@@ -54,9 +64,14 @@ v3 is tuned specifically for Pixel Car Racer. The previous multi-game version, w
 |---|---|
 | `index.html` | The tuner (v3) |
 | `physics.js` | Game model and race simulator (also works in Node) |
+| `planner.html`, `planner.js` | Build planner |
+| `names.html` | Car naming page |
+| `data/pcr-db.json` | Every car and performance part, read from the game's code |
+| `data/car-names.json` | Community car names, by car number |
+| `assets/cars/` | Car body sprites (© Studio Furukawa) |
 | `docs/GAME_PHYSICS.md` | The formulas, explained |
 | `docs/decompile-findings.md` | What the game's code revealed (reaction time, launch, nitrous, traction, turbo) and how it was checked against real runs |
 | `PCRGearTunerv2.0.html`, `PCRGearTunerv1.0.html` | Older versions |
 | `PCR.xlsx` | The original spreadsheet prototype |
 
-*Not affiliated with Studio Furukawa. Pixel Car Racer is their game.*
+*Not affiliated with Studio Furukawa. Pixel Car Racer is their game. The car sprites in `assets/cars/` are their art, included only so players can identify cars. They will be removed on request.*

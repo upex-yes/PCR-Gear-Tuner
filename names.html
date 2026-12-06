@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="description" content="Help name every car in Pixel Car Racer. Click a car, type what it is, and send your suggestions.">
+<title>PCR Car Names</title>
+<style>
+:root{
+  --bg:#0b0f17; --bg2:#0f1520; --card:#141b28; --card2:#1a2333; --line:#253045;
+  --text:#e8edf5; --muted:#8b97ab; --faint:#5b6679;
+  --accent:#ff7a1a; --accent2:#ffb347; --good:#3ddc97; --bad:#ff5d6c; --blue:#5ab0ff;
+  --r:14px; --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1b2436 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.45 var(--font);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 14px 48px}
+header{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#ff3d5a);display:grid;place-items:center;box-shadow:0 6px 20px #ff7a1a33;flex:none}
+.logo svg{width:24px;height:24px}
+h1{font-size:20px;margin:0;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.hdr-actions{margin-left:auto;display:flex;gap:8px;flex:none}
+.layout{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.layout>div{min-width:0}
+@media(min-width:960px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}.sticky{position:sticky;top:14px}}
+.card{background:linear-gradient(180deg,var(--card),#121926);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.card+.card{margin-top:14px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--card2);border:1px solid var(--line);color:var(--accent2);border-radius:6px;font-size:11px;padding:1px 6px}
+.card h2 .right{margin-left:auto;text-transform:none;letter-spacing:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.field .hint{font-size:11px;color:var(--faint);margin-top:3px}
+input[type=number],input[type=text],select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:16px;outline:none;transition:border-color .15s}
+input[type=number]:focus,input[type=text]:focus,select:focus{border-color:var(--accent)}
+input[type=number]{font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;padding:9px 6px;border-radius:9px;cursor:pointer;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line),0 2px 8px #0005}
+.seg button[aria-pressed=true].hot{background:linear-gradient(135deg,var(--accent),#ff4f3a);color:#fff;box-shadow:none}
+.btn{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,transform .05s}
+.btn:hover{border-color:#3a4862}.btn:is(a){color:var(--text);text-decoration:none}a.btn{color:var(--text);text-decoration:none}.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#ff4f3a);border-color:transparent;color:#fff}
+.btn.ghost{background:none}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn.icon{padding:8px;width:38px;height:38px;justify-content:center}
+.row-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+details.adv{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+details.adv summary{cursor:pointer;color:var(--muted);font-size:13px;list-style:none}
+details.adv summary::before{content:"▸ ";color:var(--faint)}
+details.adv[open] summary::before{content:"▾ "}
+.derived{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:12px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.chip b{color:var(--text);font-weight:600}
+/* gears */
+.gear{display:grid;grid-template-columns:52px 1fr auto;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid #1d2638}
+.gear:last-child{border-bottom:0}
+.gear .gl{font-weight:700;font-size:14px}
+.gear .gl small{display:block;color:var(--faint);font-weight:500;font-size:11px}
+.gear .ctl{display:flex;align-items:center;gap:4px}
+.gear .ctl input{width:78px;text-align:center;padding:8px 4px}
+.gear .ctl button{width:34px;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-size:18px;line-height:1;color:var(--muted)}
+.gear .ctl button:active{background:var(--card2)}
+.gear input[type=range]{grid-column:1/-1}
+.gear.fd{border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.gear .lock{width:auto;height:auto;border:0;background:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--accent) var(--p,50%),#263044 var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:#263044}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--accent)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-8px;box-shadow:0 2px 6px #0008;border:3px solid var(--accent)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+input[type=range]:disabled{opacity:.45}
+.ladder{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;padding:10px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.ladder .full{grid-column:1/-1;font-size:12px;color:var(--muted)}
+/* results */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 11px;min-width:0}
+.stat .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stat .v{font-size:24px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.5px;white-space:nowrap}
+.stat .v small{font-size:13px;color:var(--muted);font-weight:600;margin-left:2px}
+.stat .d{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted);min-height:16px}
+.stat.hero .v{color:var(--accent2)}
+.d.good{color:var(--good)}.d.bad{color:var(--bad)}
+.chartbox{position:relative;margin-top:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+canvas{display:block;width:100%;height:260px;touch-action:pan-y}
+@media(min-width:960px){canvas{height:300px}}
+.chart-tabs{display:flex;gap:6px;padding:8px 8px 0}
+.legend{display:flex;flex-wrap:wrap;gap:10px;padding:6px 10px 10px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:#000c;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12px;font-variant-numeric:tabular-nums;display:none;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px;margin-top:12px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid #1d2638}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+td .bar{display:inline-block;height:4px;border-radius:3px;background:var(--accent);vertical-align:middle;margin-left:6px;opacity:.8}
+.note{font-size:12px;color:var(--faint);margin-top:10px}
+.warn{font-size:13px;color:var(--accent2);background:#ff7a1a14;border:1px solid #ff7a1a40;border-radius:10px;padding:8px 10px;margin-top:10px;display:none}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#1f2a3d;border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:min(520px,92vw)}
+dialog::backdrop{background:#000a}
+dialog h3{margin:0 0 10px}
+dialog ol{padding-left:18px;color:var(--muted)}dialog li{margin:6px 0}
+footer{color:var(--faint);font-size:12px;text-align:center;margin-top:24px}
+footer a{color:var(--muted)}
+.busy{opacity:.6;pointer-events:none}
+/* phone: live result bar */
+.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:#141b28f2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;z-index:10;box-shadow:0 8px 30px #000a;font-variant-numeric:tabular-nums;cursor:pointer;transition:transform .2s,opacity .2s}
+.dock .big{font-size:20px;font-weight:750;color:var(--accent2)}
+.dock .sm{color:var(--muted);font-size:13px}
+.dock .go{margin-left:auto;color:var(--muted);font-size:13px}
+.dock.hide{transform:translateY(130%);opacity:0;pointer-events:none}
+@media(min-width:960px){.dock{display:none}}
+@media(max-width:959px){.wrap{padding-bottom:90px}}
+@media(max-width:420px){.stat .v{font-size:20px}.seg button{font-size:13px;padding:9px 4px}}
+.toolbar{position:sticky;top:0;z-index:6;background:#0b0f17ee;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 14px;margin:0 -14px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar .count{font-weight:700;color:var(--accent2)}
+.toolbar .sp{flex:1}
+.toolbar select{width:auto;padding:8px 10px;font-size:14px}
+.bar{height:6px;border-radius:6px;background:#263044;overflow:hidden;flex-basis:100%}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--good),#5ab0ff)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.gal figure{margin:0;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;min-width:0}
+.gal figure.named{border-color:#3ddc9744}
+.gal figure.mine{border-color:#5ab0ffaa}
+.gal figure.editing{border-color:var(--accent)}
+.gal img{width:100%;aspect-ratio:220/70;image-rendering:pixelated;background:#cfd6e0;border-radius:8px;display:block}
+.gal figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+.gal figcaption b{color:var(--accent2)}
+.gal .nm{font-size:15px;font-weight:650;margin-top:4px;min-height:21px;overflow-wrap:anywhere}
+.gal .nm.empty{color:var(--faint);font-weight:400;font-style:italic}
+.gal .nm small{display:block;font-size:12px;color:#5ab0ff;font-weight:500}
+.gal input{margin-top:6px}
+.how{color:var(--muted);font-size:14px;margin:0 0 12px}
+.how b{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.5-5"/></svg></div>
+    <div>
+      <h1>Name the cars</h1>
+      <p class="sub">The game never names its cars. Help us figure out what each one is.</p>
+    </div>
+    <div class="hdr-actions"><a class="btn ghost" style="text-decoration:none" href="planner.html">Builds</a><a class="btn ghost" style="text-decoration:none" href="index.html">Tuner</a></div>
+  </header>
+
+  <p class="how"><b>Click a car</b>, type what it is (make, model and generation if you know it, like <i>Nissan Silvia S15</i>), and press <b>Enter</b>. You can also correct an existing name. When you're done, press <b>Send suggestions</b>. It opens a GitHub issue with your names already filled in. Your edits are kept in this browser until you send them.</p>
+
+  <div class="toolbar">
+    <span class="count" id="count"></span>
+    <span class="chip" id="mineCount"></span>
+    <span class="sp"></span>
+    <select id="filter" aria-label="Show"><option value="unnamed">Unnamed only</option><option value="all">All cars</option><option value="named">Named</option><option value="mine">My edits</option></select>
+    <select id="region" aria-label="Region"><option value="">All regions</option><option value="NA">North America</option><option value="EU">Europe</option><option value="Asia">Asia</option><option value="none">Not in dealership</option></select>
+    <button class="btn ghost sm" id="clearBtn">Clear my edits</button>
+    <button class="btn primary" id="sendBtn">Send suggestions</button>
+    <div class="bar"><i id="barFill"></i></div>
+  </div>
+
+  <main class="gal" id="grid"></main>
+
+  <footer>
+    Car art © Studio Furukawa, shown only to identify cars. It will be removed on request. · <a href="https://github.com/upex-yes/PCR-Gear-Tuner">GitHub</a>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data/pcr-db.js"></script>
+<script src="data/car-names.js"></script>
+<script>
+(() => {
+'use strict';
+const REPO = 'https://github.com/upex-yes/PCR-Gear-Tuner';
+const KEY = 'pcr-name-suggestions-v1';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = (n) => String(n).padStart(3, '0');
+const ACCEPTED = window.PCR_CAR_NAMES || {};
+const order = { NA: 0, EU: 1, Asia: 2 };
+const CARS = (window.PCR_DB ? window.PCR_DB.cars : []).slice()
+  .sort((a, b) => (order[a.region] ?? 3) - (order[b.region] ?? 3) || (a.price ?? 1e12) - (b.price ?? 1e12));
+for (const id of [59, 190]) if (!CARS.some((c) => c.id === id)) CARS.push({ id, region: null, price: null, noStats: true });
+
+let mine = {};
+try { mine = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) {} };
+const nameOf = (id) => mine[id] ?? ACCEPTED[id] ?? '';
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
+
+function visible(c) {
+  const f = $('filter').value, r = $('region').value;
+  if (r && (r === 'none' ? c.region : c.region !== r)) return false;
+  if (f === 'unnamed') return !nameOf(c.id);
+  if (f === 'named') return !!nameOf(c.id);
+  if (f === 'mine') return c.id in mine;
+  return true;
+}
+function card(c) {
+  const n = nameOf(c.id), isMine = c.id in mine;
+  const meta = c.noStats ? 'no stats in the game code' : [c.region || 'not in dealership', c.price != null ? '$' + c.price.toLocaleString() : ''].filter(Boolean).join(' · ');
+  const stats = c.noStats ? '' : `${c.drive.toUpperCase()} · ${c.hp} hp · ${c.weight.toLocaleString()} lbs`;
+  return `<figure data-id="${c.id}" class="${n ? 'named' : ''} ${isMine ? 'mine' : ''}">
+    <img src="assets/cars/${pad(c.id)}.png" loading="lazy" alt="Car ${c.id}">
+    <figcaption><b>#${c.id}</b> · ${esc(meta)}<br>${esc(stats)}</figcaption>
+    <div class="nm ${n ? '' : 'empty'}">${n ? esc(n) : 'Click to name'}${isMine ? '<small>your edit</small>' : ''}</div>
+  </figure>`;
+}
+function counts() {
+  const named = CARS.filter((c) => nameOf(c.id)).length;
+  $('count').textContent = `${named} / ${CARS.length} named`;
+  $('barFill').style.width = (named / CARS.length * 100) + '%';
+  const m = Object.keys(mine).length;
+  $('mineCount').textContent = m ? `${m} edit${m === 1 ? '' : 's'} not sent yet` : 'no edits yet';
+}
+function render() {
+  const list = CARS.filter(visible);
+  $('grid').innerHTML = list.length ? list.map(card).join('') : '<p class="how">Nothing here. Try another filter.</p>';
+  counts();
+}
+
+function edit(fig) {
+  if (!fig || fig.classList.contains('editing')) return;
+  document.querySelectorAll('figure.editing').forEach((f) => commit(f, f.querySelector('input').value, false));
+  const id = +fig.dataset.id;
+  fig.classList.add('editing');
+  const box = fig.querySelector('.nm');
+  box.className = 'nm'; box.innerHTML = '';
+  const inp = document.createElement('input');
+  inp.type = 'text'; inp.value = nameOf(id); inp.placeholder = 'Make, model, generation';
+  inp.setAttribute('aria-label', `Name for car ${id}`);
+  box.appendChild(inp); inp.focus(); inp.select();
+  inp.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { commit(fig, inp.value, true); }
+    if (e.key === 'Escape') { commit(fig, nameOf(id), false); }
+  });
+  inp.addEventListener('blur', () => setTimeout(() => { if (fig.classList.contains('editing')) commit(fig, inp.value, false); }, 120));
+}
+function commit(fig, val, advance) {
+  const id = +fig.dataset.id; val = val.trim();
+  if (val && val !== (ACCEPTED[id] || '')) mine[id] = val;
+  else delete mine[id];
+  persist();
+  const next = advance ? nextOf(fig) : null;
+  fig.outerHTML = card(CARS.find((c) => c.id === id));
+  counts();
+  if (next) edit(document.querySelector(`figure[data-id="${next}"]`));
+}
+function nextOf(fig) {
+  let el = fig.nextElementSibling;
+  while (el && nameOf(+el.dataset.id)) el = el.nextElementSibling;
+  return el ? +el.dataset.id : null;
+}
+
+$('grid').addEventListener('click', (e) => { const fig = e.target.closest('figure'); if (fig && e.target.tagName !== 'INPUT') edit(fig); });
+$('filter').addEventListener('change', render);
+$('region').addEventListener('change', render);
+
+$('sendBtn').addEventListener('click', async () => {
+  document.querySelectorAll('figure.editing').forEach((f) => commit(f, f.querySelector('input').value, false));
+  const ids = Object.keys(mine).map(Number).sort((a, b) => a - b);
+  if (!ids.length) { toast('Name a car first, then send.'); return; }
+  const lines = ids.map((id) => `| ${id} | ${(ACCEPTED[id] || '').replace(/\|/g, '/')} | ${mine[id].replace(/\|/g, '/')} |`);
+  const json = JSON.stringify(Object.fromEntries(ids.map((id) => [id, mine[id]])), null, 1);
+  const body = `Car name suggestions from the naming page.\n\n| Car # | Current name | Suggested name |\n|---|---|---|\n${lines.join('\n')}\n\n<details><summary>Data</summary>\n\n\`\`\`json\n${json}\n\`\`\`\n</details>\n`;
+  const title = `Car names: ${ids.length} suggestion${ids.length === 1 ? '' : 's'}`;
+  let url = `${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  if (url.length > 7500) {
+    // too long for a link: copy it and open a blank issue to paste into
+    try { await navigator.clipboard.writeText(body); toast('Too many to fit in a link. Copied them; paste into the issue.'); } catch (e) { prompt('Copy this and paste it into the issue:', body); }
+    url = `${REPO}/issues/new?title=${encodeURIComponent(title)}`;
+  }
+  window.open(url, '_blank', 'noopener');
+  toast('Submit the issue on GitHub. Your edits stay here until you clear them.');
+});
+$('clearBtn').addEventListener('click', () => {
+  if (!Object.keys(mine).length) return;
+  if (confirm('Clear your edits from this browser? Only do this after your GitHub issue is submitted.')) { mine = {}; persist(); render(); }
+});
+
+render();
+})();
+</script>
+</body>
+</html>

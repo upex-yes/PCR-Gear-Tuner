@@ -10,6 +10,12 @@ What we learned by reading the race code in Pixel Car Racer's Android build, and
 * Function and variable names survived in the binary (`gml_Object_ob_car_Step_0`, `xspeed`, `REV_LIMIT`, `gear_final`…). A small script turned the compiled code back into readable GML-like expressions. Anything uncertain was checked against the raw instructions.
 * The model was then checked against real ¼-mile runs on a 3,622 hp turbo car with nitrous (see [Validation](#validation)).
 
+## The track is shorter than it looks
+
+**Your car starts 745 units down the track** (755 in the other lane). The game's create event sets `xpos = 745` and never resets it, while the finish line sits at the full track length. So a "¼ mile" is really about **14,255 units, 5% short of 15,000**, and every distance is 745 units shorter than its name. At ¼-mile speeds that's worth about **0.24 s**.
+
+This was found with a frame-by-frame screen recording of a real 6.048 s run. Adding up the HUD speed over every frame gave only 14,331 units at the finish. Once the start position was included, the model's average error over 12 real runs fell from 0.23 s (always too slow) to **0.08 s with no bias**.
+
 ## Timing and reaction time
 
 * **The game runs at 30 fps.** Every frame adds 33.33 ms to the race timer, and the last frame is pro-rated where the car crosses the line.
@@ -67,6 +73,9 @@ What this means for tuning:
 
 ## Turbo
 
+* **The game displays boost as psi − 3.** A turbo shown as 31 psi is 34 internally. The boost formula starts at `boost − 3`, so the displayed number is the effective boost. This was confirmed exactly against a real dyno: a Ghia with 1,083 parts HP and a "31 psi" XR Blower dynos 3,419 hp (3,622 with 200 hp nitrous). The model gives the same 3,419 and 3,622 at 34 psi.
+* **Garage HP** = parts HP + the turbo's HP stat, `(max psi − 3) × 0.136 × parts HP × 0.55`. It also matched exactly (3,595).
+
 * Boost builds every frame on the throttle above 1,500 RPM, and about three times faster in 1st or neutral.
 * **Every upshift cuts boost to 10%**, so it has to rebuild (roughly half a second in 2nd and up). Tunes with fewer, well-spaced shifts keep more boost.
 * Boost only bleeds off below 1,500 RPM.
@@ -92,10 +101,26 @@ Real ¼-mile runs on one car (3,622 hp dyno, 9,300 rev limiter, 1,355 lbs, 31 ps
 | Optimizer pick (2.31 / 1.93 / 1.63 / 1.40 / 1.21 / 0.65, FD 2.39) | **6.113** @ 213 mph | 6.25 @ 217 |
 | Five more tunes | 6.13–6.64 | within 0.1 |
 
-Average error is about **0.10 s**. Getting it under 0.1 s is still in progress. The same tune varied about 0.07 s between attempts, so the model is close to the limit of what can be measured.
+With the start position included, average error over 12 real runs is about **0.08 s**, with no systematic bias. The launch's speed *shape* still differs: the real car holds its kick speed for about 0.4 s while it scrubs off wheelspin, and the model accelerates sooner. Total times match, though. Getting under 0.05 s is still in progress. The same tune varied about 0.07 s between attempts, so the model is close to the limit of what can be measured.
+
+## Cars and parts
+
+The full list is in [`data/pcr-db.json`](../data/pcr-db.json).
+
+* **189 cars**, identified only by number. The game stores no names. The dealership sorts them into **North America, Europe and Asia**.
+* **13 cars show different HP or weight on the dealership card than the race uses.** For example, car #22's card says 70 hp and 1,808 lbs, but it races with 50 hp and 1,510 lbs. The race values are what count.
+* **Total HP** = (swapped engine HP, or the car's stock HP) + intercooler + intake + pistons + exhaust. Turbo boost and nitrous then add on top during the race.
+* **Rev limiter** = (swapped engine revs, or the car's base revs) + ECU rev gain (+750, +1,300, +1,800 or +2,300).
+* **Weight** = car + turbo + intercooler + intake + pistons + nitrous + exhaust + tires. **The engine's listed weight is never added.**
+* **Weight below 2,500 lbs gives no extra acceleration.** The weight factor caps at 1.2×.
+* **Tires don't change launch grip.** Races use only the car's base grip. Tire grip only raises the garage stat and the class rating.
+* **Engine swaps** replace HP, revs and displacement. The **K20 and Spoon have VTEC**: 271 hp above 5,800 RPM (200 below), and 300 hp above 6,000 RPM (260 below).
+* **Turbos weighing 100 lbs or more lag** below about 4,700 RPM. Superchargers (about 55 lbs) don't.
+* Boost and launch-control RPM are tuning sliders. Only the **+2STEP** and **FLUX** ECUs have launch control.
+* **Class rating** = round(HP × 0.26 + (rev limiter − 7,000) × 0.057 + nitrous × 0.15 + garage grip × 0.0095 + ride height × 2).
 
 ## Open questions
 
 * **Trap speeds** come out 4–7 mph high on turbo cars. Something about boost at high speed isn't right yet.
 * **Very short 1st gears** (effective ratio over 2) are still predicted about 0.2 s slow.
-* **Good tunes run about 0.1 s quicker than predicted.** The quickest real run so far (6.113 s) came from the tuner's own suggestion, and the model's best possible time for that car is about 6.19 s. A sub-6 run was remembered for the same car but couldn't be reproduced. If you have a tune that beats the tuner's prediction by a lot, please [open an issue](https://github.com/upex-yes/PCR-Gear-Tuner/issues) with the full export.
+* **The "6.2 s limit" was the track length.** Before the start-position fix, every prediction carried about 0.24 s of track that doesn't exist. The best build now predicts 5.98 s, and the documented 5.8 s Ghia tune predicts 6.12 s against a real 6.048 s run.
