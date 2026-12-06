@@ -8,6 +8,7 @@
 <title>PCR Gear Tuner</title>
 <style>
 :root{
+  color-scheme:dark;
   --bg:#0b0f17; --bg2:#0f1520; --card:#141b28; --card2:#1a2333; --line:#253045;
   --text:#e8edf5; --muted:#8b97ab; --faint:#5b6679;
   --accent:#ff7a1a; --accent2:#ffb347; --good:#3ddc97; --bad:#ff5d6c; --blue:#5ab0ff;
@@ -51,6 +52,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .btn.sm{padding:6px 10px;font-size:13px}
 .btn.icon{padding:8px;width:38px;height:38px;justify-content:center}
 .row-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.row-actions.sub-actions{margin-top:12px;padding-top:12px;border-top:1px solid #1d2638}
 details.adv{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
 details.adv summary{cursor:pointer;color:var(--muted);font-size:13px;list-style:none}
 details.adv summary::before{content:"▸ ";color:var(--faint)}
@@ -58,6 +60,16 @@ details.adv[open] summary::before{content:"▾ "}
 .derived{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chip{font-size:12px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
 .chip b{color:var(--text);font-weight:600}
+.cls{width:21px;height:20px;image-rendering:pixelated;image-rendering:crisp-edges;vertical-align:middle;display:inline-block}
+.cls.lg{width:30px;height:28px}
+.chip .cls{width:16px;height:15px;margin:-2px 4px 0 0}
+.lc{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--accent)}
+.lc .txt{flex:1;min-width:200px}
+.lc .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.lc .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.3px}.lc .v small{font-size:13px;color:var(--muted);font-weight:600;margin-left:3px}
+.lc .d{font-size:12px;color:var(--muted)}.lc .d b{color:var(--text);font-weight:600}
+.lc.off{border-left-color:var(--line)}.lc.off .v{font-size:16px}
+.lc .used{font-size:12px;color:var(--muted)}.lc .used::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:6px;vertical-align:1px}
 /* gears */
 .gear{display:grid;grid-template-columns:52px 1fr auto;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid #1d2638}
 .gear:last-child{border-bottom:0}
@@ -198,7 +210,7 @@ footer a{color:var(--muted)}
           <button class="btn" id="fitBtn" title="Keep your ratios and find the quickest final drive for this track">Best final drive</button>
           <button class="btn" id="targetBtn">Target speed…</button>
         </div>
-        <div class="row-actions" style="margin-top:8px">
+        <div class="row-actions sub-actions">
           <button class="btn sm ghost" id="copyAB">Copy to <span id="otherSlot">B</span></button>
           <button class="btn sm ghost" id="stockBtn">Game default</button>
           <button class="btn sm ghost" id="exportBtn">Export .txt</button>
@@ -216,6 +228,7 @@ footer a{color:var(--muted)}
           <div class="stat"><div class="k" id="k2">Trap</div><div class="v" id="vTrap">–</div><div class="d" id="dTrap"></div></div>
           <div class="stat"><div class="k">Finishes in</div><div class="v" id="vGear">–</div><div class="d" id="dGear"></div></div>
         </div>
+        <div class="lc" id="lcTip" hidden></div>
         <div class="warn" id="warn"></div>
         <div class="chartbox">
           <div class="chart-tabs"><div class="seg" id="chartSeg" style="width:100%"><button data-v="rpm">RPM vs speed</button><button data-v="time">Speed vs time</button></div></div>
@@ -269,7 +282,7 @@ const STORE = 'pcr-gear-tuner-v3';
 
 /* ---------------- state ---------------- */
 const defaults = () => ({
-  car: { redline: 8200, peakHp: 450, weight: 2800, boost: 0, disp: 3.0, launch: 7900, grip: 1300, drive: 'rwd', heat: 1, shiftGap: 0.3, nos: 0, nosAt: 0 },
+  car: { redline: 8200, peakHp: 450, weight: 2800, boost: 0, disp: 3.0, launch: 7900, grip: 1300, drive: 'rwd', heat: 1, shiftGap: 0.3, nos: 0, nosAt: 0, cls: '' },
   track: 'quarter', shiftMode: 'auto', shiftRpm: 8100, units: 'mph', chart: 'rpm', slot: 'A',
   slots: {
     A: { mode: 'ladder', ratios: P.DEFAULT_TUNE.ratios.slice(), fd: P.DEFAULT_TUNE.fd, ladderShift: 8100, ladderAfter: 6900 },
@@ -321,11 +334,20 @@ const carFields = { redline: 'redline', peakHp: 'peakHp', weight: 'weight', boos
 const carSelects = { drive: 'drive', heat: 'heat', shiftGap: 'shiftGap', nosAt: 'nosAt' };
 for (const [id, key] of Object.entries(carSelects)) $(id).addEventListener('change', () => { const v = $(id).value; S.car[key] = key === 'drive' ? v : parseFloat(v); update(); });
 for (const [id, key] of Object.entries(carFields)) {
-  $(id).addEventListener('input', () => { const v = parseFloat($(id).value); if (Number.isFinite(v)) { S.car[key] = v; update(); } });
+  $(id).addEventListener('input', () => { const v = parseFloat($(id).value); if (Number.isFinite(v)) { S.car[key] = v; if (S.car.cls && ['redline', 'peakHp', 'weight', 'boost', 'nos'].includes(key)) { S.car.cls = ''; paintCls(); } update(); } });
 }
 $('shiftRpm').addEventListener('input', () => { const v = parseFloat($('shiftRpm').value); if (Number.isFinite(v)) { S.shiftRpm = v; update(); } });
 $('ladderShift').addEventListener('input', () => { const v = parseFloat($('ladderShift').value); if (Number.isFinite(v)) { slot().ladderShift = v; applyLadder(); refreshGearInputs(); update(); } });
 $('ladderAfter').addEventListener('input', () => { const v = parseFloat($('ladderAfter').value); if (Number.isFinite(v)) { slot().ladderAfter = v; applyLadder(); refreshGearInputs(); update(); } });
+
+/* ---------------- class icon (only for builds sent over from the planner) ---------------- */
+const CLASS_LETTERS = ['A', 'B', 'C', 'D', 'F', 'S', 'R', 'R1', 'R2', 'X'];
+const clsIcon = (L, big) => (CLASS_LETTERS.includes(L) ? `<img class="cls${big ? ' lg' : ''}" src="assets/class/${L}.png" alt="${L}" title="Class ${L}">` : '');
+function paintCls() {
+  const L = S.car.cls || '';
+  $('carChip').innerHTML = L ? `${clsIcon(L)}Class ${L} build` : 'from the dyno';
+  $('resTrack').innerHTML = (L ? clsIcon(L) : '') + P.TRACKS[S.track].label;
+}
 
 function syncInputs() {
   for (const [id, key] of Object.entries(carFields)) if (document.activeElement !== $(id)) $(id).value = S.car[key];
@@ -336,7 +358,7 @@ function syncInputs() {
   $('ladderBox').style.display = slot().mode === 'ladder' ? '' : 'none';
   $('otherSlot').textContent = S.slot === 'A' ? 'B' : 'A';
   $('unitBtn').textContent = S.units === 'mph' ? 'mph' : 'km/h';
-  paintTrack(); paintShift(); paintSlot(); paintMode(); paintChart();
+  paintTrack(); paintShift(); paintSlot(); paintMode(); paintChart(); paintCls();
 }
 
 /* ---------------- gear rows ---------------- */
@@ -412,6 +434,27 @@ const tuneOf = (s) => ({ ratios: s.ratios.slice(), fd: s.fd });
 /* ---------------- results ---------------- */
 let last = null, raf = 0;
 function update() { if (!raf) { raf = 1; queueMicrotask(() => { raf = 0; render(); }); } save(); }
+/* ---------------- launch control ---------------- */
+let lcBest = null;
+function renderLaunch(c, tune) {
+  const el = $('lcTip');
+  lcBest = S.track === 'top' ? null : P.bestLaunch(c, tune, { ...simOpts(), preferRpm: S.car.launch + 300 });
+  if (!lcBest) { el.hidden = true; return; }
+  el.hidden = false;
+  if (lcBest.gain < 0.002) {
+    el.className = 'lc off';
+    el.innerHTML = `<div class="txt"><div class="k">Launch control</div><div class="v">Not needed</div><div class="d">This setup launches best off the rev limiter.</div></div>`;
+    return;
+  }
+  el.className = 'lc';
+  const using = Math.abs(S.car.launch - (lcBest.rpm - 300)) < 60;
+  el.innerHTML = `<div class="txt"><div class="k">Launch control</div><div class="v">${f0(lcBest.rpm)}<small>rpm</small></div>
+    <div class="d"><b>${lcBest.gain.toFixed(3)} s</b> quicker than launching off the limiter · needs a +2STEP or FLUX ECU</div></div>
+    ${using ? '<span class="used">In this prediction</span>' : '<button class="btn sm ghost" id="lcUse" title="Race the prediction with this launch">Use in prediction</button>'}`;
+  const b = $('lcUse');
+  if (b) b.addEventListener('click', () => { S.car.launch = lcBest.rpm - 300; syncInputs(); update(); });
+}
+
 function render() {
   const c = car();
   const valid = c.redline > 1500 && c.power > 0 && c.weight > 0;
@@ -430,7 +473,7 @@ function render() {
 
   const sameish = S.shiftMode === 'auto' ? `Shifts where the next gear pulls harder (usually near the limiter).` : `Shifts at ${f0(S.shiftRpm)} rpm. In PCR, shifting late almost never costs time.`;
   $('shiftNote').textContent = sameish;
-  $('resTrack').textContent = P.TRACKS[S.track].label;
+  $('resTrack').innerHTML = (S.car.cls ? clsIcon(S.car.cls) : '') + P.TRACKS[S.track].label;
 
   const isTop = S.track === 'top';
   $('k1').textContent = isTop ? 'Top speed' : 'Time';
@@ -451,6 +494,7 @@ function render() {
   }
   $('dockA').textContent = isTop ? `${f1(spd(res.topMph))} ${uLbl()}` : (res.et != null ? `${f3(res.et)} s` : 'DNF');
   $('dockB').textContent = isTop ? 'top speed' : `${f1(spd(res.trap))} ${uLbl()} · ${P.TRACKS[S.track].label}`;
+  renderLaunch(c, tune);
   $('vGear').textContent = GEAR_NAMES[res.finishedGear - 1];
   $('dGear').textContent = `${f0(res.finishRpm)} rpm`;
 
@@ -636,6 +680,7 @@ $('exportBtn').addEventListener('click', () => {
   L.push(`PCR Gear Tuner — Setup ${S.slot}`, new Date().toLocaleString(), '');
   const cs = S.car, heatName = { 1: 'Perfect burnout', 0.9: 'Good burnout', 0.333: 'No burnout' }[cs.heat] || `tire heat ${cs.heat}`;
   L.push('[Car]',
+    ...(cs.cls ? [`Class: ${cs.cls}`] : []),
     `Rev limiter: ${f0(cs.redline)} rpm`,
     `Peak HP (dyno): ${f0(cs.peakHp)}  (model peak @ ${f0(c.peakHpRpm)} rpm)`,
     `Weight: ${f0(cs.weight)} lbs`,

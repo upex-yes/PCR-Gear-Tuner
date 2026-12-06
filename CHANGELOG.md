@@ -1,5 +1,28 @@
 # PCR Gear Tuner – Changelog
 
+## [v3.3.0] – December 6, 2026
+*Your build, saved builds, target class, launch control*
+
+### New
+- **Your build** on the planner: searchable fields for the car and every part, boost and gear tune, plus parts you own. Shows garage HP, dyno, class, weight and predicted time. Share links carry the whole build and tune
+- **Saved builds**: name a build and keep it in your browser to load, share or delete later
+- **Planner uses what you own**: owned parts can count as free, or the search can use only owned parts. **Use as my build** loads a result back into Your build
+- **Target class**: pick a class (A to X) and get the quickest build that stays in it. Class letters and icons come from the game (each letter covers 100 class points)
+- **Launch control setting**: the tuner and planner show what RPM to set launch control to, or say to launch off the rev limiter when that's quicker
+
+### Fixes
+- Class-capped searches returned no builds; weaker parts are now kept as candidates under a class cap
+- Duplicate results removed
+
+### Look
+- Cleaner, more consistent styling on both pages; dark-themed form controls
+
+### Docs
+- `docs/PCR-physics-reference.md`: a complete technical reference of the race physics decoded from the game
+- Validation section updated with an independent 1-mile check (19.426 s predicted, 19.421 s real)
+
+---
+
 ## [v3.2.0] – December 5, 2026
 *Build planner, full car and parts database, community car naming*
 

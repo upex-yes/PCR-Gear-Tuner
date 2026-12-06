@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0f17">
-<meta name="description" content="Find the best Pixel Car Racer car and parts for a track, under your own restrictions.">
+<meta name="description" content="Plan, share and improve Pixel Car Racer builds: your car and parts, the best upgrades for a track, and the gear tune to go with them.">
 <title>PCR Build Planner</title>
 <style>
 :root{
+  color-scheme:dark;
   --bg:#0b0f17; --bg2:#0f1520; --card:#141b28; --card2:#1a2333; --line:#253045;
   --text:#e8edf5; --muted:#8b97ab; --faint:#5b6679;
   --accent:#ff7a1a; --accent2:#ffb347; --good:#3ddc97; --bad:#ff5d6c; --blue:#5ab0ff;
@@ -121,9 +122,26 @@ footer a{color:var(--muted)}
 @media(max-width:959px){.wrap{padding-bottom:90px}}
 @media(max-width:420px){.stat .v{font-size:20px}.seg button{font-size:13px;padding:9px 4px}}
 .pl-grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:700px){.pl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text);padding:8px 0}
+@media(min-width:700px){.pl-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.full{grid-column:1/-1}
+#resMeta:empty{display:none}
+.intro{color:var(--muted);font-size:14px;margin:-4px 0 14px;max-width:70ch}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text);padding:6px 0}
 .check input{width:20px;height:20px;accent-color:var(--accent)}
+.sub2{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px}
+.ac-wrap{position:relative}
+.ac-wrap input.picked{border-color:#3a4862}
+.ac{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:10px;max-height:300px;overflow:auto;box-shadow:0 12px 30px #000a}
+.ac div{padding:8px 11px;cursor:pointer;font-size:14px;border-bottom:1px solid #1d2638}
+.ac div:last-child{border-bottom:0}
+.ac div.on,.ac div:hover{background:var(--card2)}
+.ac div small{display:block;color:var(--muted);font-size:12px}
+.ac div b{color:var(--accent2);font-weight:700}
+.ac .tag{font-size:10px;border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:6px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ochip{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 10px}
+.ochip small{color:var(--muted)}
+.ochip button{border:0;background:#253045;color:var(--muted);border-radius:999px;width:20px;height:20px;cursor:pointer;line-height:1}
 .progress{height:6px;border-radius:6px;background:#263044;overflow:hidden;margin-top:12px;display:none}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#ff4f3a);transition:width .2s}
 .build{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
@@ -132,16 +150,39 @@ footer a{color:var(--muted)}
 .build .et{font-size:22px;font-weight:750;font-variant-numeric:tabular-nums}
 .build .et small{font-size:13px;color:var(--muted);font-weight:600}
 .build .car{color:var(--muted);font-size:13px}
-.build .tie{font-size:11px;color:var(--good);border:1px solid #3ddc9755;border-radius:999px;padding:1px 7px}
+.tie,.better{font-size:11px;color:var(--good);border:1px solid #3ddc9755;border-radius:999px;padding:1px 7px}
 .parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-top:8px;font-size:13px}
 @media(min-width:700px){.parts{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .parts div{min-width:0;overflow-wrap:anywhere}
 .parts b{color:var(--faint);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em;display:block}
+.parts .own{color:var(--good);font-size:11px;margin-left:4px}
+.parts .chg{color:var(--accent2)}
 .tune{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
-.empty{color:var(--muted);text-align:center;padding:30px 10px}
-.ac-wrap{position:relative}.ac{position:absolute;left:0;right:0;top:calc(100% - 18px);z-index:20;background:var(--card);border:1px solid var(--line);border-radius:10px;max-height:320px;overflow:auto;box-shadow:0 12px 30px #000a}.ac div{padding:9px 11px;cursor:pointer;font-size:14px;border-bottom:1px solid #1d2638}.ac div:last-child{border-bottom:0}.ac div.on,.ac div:hover{background:var(--card2)}.ac div small{display:block;color:var(--muted);font-size:12px}.ac div b{color:var(--accent2)}
-.navlink{color:var(--muted);text-decoration:none;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
-.navlink:hover{border-color:#3a4862}
+.empty{color:var(--muted);text-align:center;padding:26px 10px}
+.mine-sum{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px}
+.mine-sum .et{font-size:20px;font-weight:750;font-variant-numeric:tabular-nums}
+.mine-sum .et small{font-size:13px;color:var(--muted);font-weight:600}
+.tune-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}
+.tune-grid input{padding:8px 4px;text-align:center;font-size:15px}
+.tune-grid label{font-size:11px;color:var(--muted);text-align:center;display:block}
+@media(max-width:480px){.tune-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cls{width:21px;height:20px;image-rendering:pixelated;image-rendering:crisp-edges;vertical-align:middle;display:inline-block}
+.cls.lg{width:30px;height:28px}
+.clspick{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.clspick button{display:flex;align-items:center;justify-content:center;height:36px;padding:0;border-radius:9px;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.clspick button:hover{background:#ffffff08}
+.clspick button[aria-pressed=true]{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
+.clspick button:focus-visible{outline:2px solid var(--accent2);outline-offset:1px}
+.clspick .cls.lg{width:22px;height:21px}
+@media(max-width:520px){.clspick{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.clsrange{font-size:12px;color:var(--muted);margin-top:6px}
+.lcrow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:8px;padding:7px 10px;border-radius:10px;font-size:13px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--accent)}
+.lcrow b{color:var(--text);font-weight:650;font-variant-numeric:tabular-nums}.lcrow small{color:var(--faint);font-size:12px}
+.lcrow.off{border-left-color:var(--line)}
+.saveform{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.saveform input{flex:1;min-width:180px}.saveform[hidden]{display:none}
+.saved{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #1d2638;flex-wrap:wrap}
+.saved:last-child{border-bottom:0}.saved .nm{flex:1;min-width:160px}.saved .nm b{display:block;font-size:14px;overflow-wrap:anywhere}
+.saved .nm small{color:var(--muted);font-size:12px}.saved .acts{display:flex;gap:6px}
 </style>
 </head>
 <body>
@@ -150,99 +191,100 @@ footer a{color:var(--muted)}
     <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.5-5"/></svg></div>
     <div>
       <h1>PCR Build Planner</h1>
-      <p class="sub">Best car and parts for a track, from the game's full parts list</p>
+      <p class="sub">Save and share your build, then find the quickest upgrades for any track</p>
     </div>
-    <div class="hdr-actions"><a class="navlink" href="names.html">Name the cars</a> <a class="navlink" href="index.html">Gear tuner →</a></div>
+    <div class="hdr-actions"><a class="btn ghost" href="names.html">Name the cars</a><a class="btn ghost" href="index.html">Tuner</a></div>
   </header>
 
   <div class="layout">
     <div>
-      <section class="card">
-        <h2><span class="n">1</span> Race</h2>
-        <div class="seg" id="trackSeg" role="group" aria-label="Track">
-          <button data-v="quarter" class="hot">¼ mile</button><button data-v="half" class="hot">½ mile</button><button data-v="mile" class="hot">1 mile</button><button data-v="top" class="hot">Top speed</button>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2><span class="n">2</span> Car</h2>
-        <div class="pl-grid">
-          <div class="field ac-wrap" style="grid-column:1/-1"><label for="carSearch">Car</label>
-            <input id="carSearch" type="text" autocomplete="off" spellcheck="false" placeholder="Any car. Type a name, number or region" role="combobox" aria-expanded="false" aria-controls="acList">
-            <input id="carSel" type="hidden">
-            <div class="ac" id="acList" role="listbox" hidden></div>
-            <div class="hint" id="carHint">Searching all cars</div></div>
-          <div class="field"><label for="region">Dealership region</label><select id="region"><option value="">Any</option><option value="NA">North America</option><option value="EU">Europe</option><option value="Asia">Asia</option></select></div>
-                    <div class="field"><label for="drive">Drivetrain</label><select id="drive"><option value="">Any</option><option value="rwd">RWD</option><option value="fwd">FWD</option><option value="awd">AWD</option></select></div>
-          <div class="field"><label for="maxWeight">Max weight (lbs)</label><input id="maxWeight" type="number" inputmode="numeric" placeholder="No limit"></div>
-          <div class="field"><label for="maxClass">Max class</label><input id="maxClass" type="number" inputmode="numeric" placeholder="No limit"></div>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2><span class="n">3</span> Parts &amp; budget</h2>
-        <div class="pl-grid">
-          <div class="field"><label for="budget">Budget ($)</label><input id="budget" type="number" inputmode="numeric" placeholder="No limit"></div>
-          <div class="field"><label for="maxPart">Max price per part ($)</label><input id="maxPart" type="number" inputmode="numeric" placeholder="No limit"></div>
-          <div class="field"><label for="induction">Induction</label><select id="induction"><option value="any">Any</option><option value="turbo">Turbo only</option><option value="supercharger">Supercharger only</option><option value="na">No turbo / supercharger</option></select></div>
-        </div>
-        <label class="check"><input type="checkbox" id="includeCar"> Car price counts toward the budget</label>
-        <label class="check"><input type="checkbox" id="shopOnly"> Shop parts only (no crate / special items)</label>
-        <label class="check"><input type="checkbox" id="noSwap"> Keep the stock engine</label>
-        <label class="check"><input type="checkbox" id="noNitrous"> No nitrous</label>
-      </section>
-
-      <section class="card">
-        <h2><span class="n">4</span> How you drive</h2>
-        <div class="pl-grid">
-          <div class="field"><label for="heat">Launch</label><select id="heat"><option value="1">Perfect burnout</option><option value="0.9">Good burnout</option><option value="0.333">No burnout</option></select></div>
-          <div class="field"><label for="shiftGap">Your shifting</label><select id="shiftGap"><option value="0">Instant</option><option value="0.2" selected>Quick (0.2 s)</option><option value="0.3">Normal (0.3 s)</option><option value="0.5">Relaxed (0.5 s)</option></select></div>
-          <div class="field"><label for="nosAt">Hit nitrous</label><select id="nosAt"><option value="-0.5">0.5 s before launch</option><option value="0">At launch</option><option value="1">1 s in</option></select></div>
-        </div>
-        <div class="row-actions"><button class="btn primary" id="goBtn">⚡ Find best builds</button></div>
-        <div class="progress" id="prog"><i></i></div>
-        <div class="note" id="progText"></div>
-      </section>
-
       <section class="card" id="mine">
-        <h2><span class="n">5</span> Your build <span class="right chip">compare with the game</span></h2>
-        <p class="note" style="margin-top:0">Enter the car and parts you actually run. The model's numbers appear underneath. Add what the game shows, then export and send it.</p>
+        <h2><span class="n">1</span> Your build <span class="right"><button class="btn sm ghost" id="mineClear">Clear</button></span></h2>
+        <details class="adv" id="savedBox" style="margin:0 0 10px">
+          <summary id="savedSum">Saved builds</summary>
+          <div id="savedList"></div>
+        </details>
         <div class="pl-grid">
-          <div class="field" style="grid-column:1/-1"><label for="myCar">Car</label><input id="myCar" type="text" list="myCarList" autocomplete="off" placeholder="Type a name or number, e.g. ghia or 93"><datalist id="myCarList"></datalist></div>
+          <div class="field full ac-wrap"><label for="myCar">Car</label><input id="myCar" type="text" autocomplete="off" spellcheck="false" placeholder="Type a name or number, e.g. miata or 93"></div>
         </div>
         <div class="pl-grid" id="mySlots" style="margin-top:10px"></div>
         <div class="pl-grid" style="margin-top:10px">
-          <div class="field"><label for="myBoost">Boost slider (psi, as shown)</label><input id="myBoost" type="number" inputmode="decimal" min="0" max="60" step="1" placeholder="Turbo max"></div>
-          <div class="field"><label for="myTires">Tires</label><select id="myTires"><option value="350">Slicks (+350 grip)</option><option value="200">Low Pro 17 (+200)</option><option value="100">Low Pro 16 (+100)</option><option value="0">Stock</option></select></div>
-          <div class="field"><label for="myRide">Ride height setting</label><input id="myRide" type="number" inputmode="decimal" step="0.5" placeholder="0"></div>
+          <div class="field" id="boostField"><label for="myBoost">Boost (psi, as the game shows it)</label><input id="myBoost" type="number" inputmode="decimal" min="0" max="60" step="1" placeholder="Turbo's max"></div>
         </div>
-        <div class="derived" id="myStats"></div>
-        <h2 style="margin-top:16px">What the game shows</h2>
+        <details class="adv" id="tuneBox">
+          <summary>Gear tune (optional)</summary>
+          <div class="tune-grid" id="tuneGrid"></div>
+          <div class="note">Leave it empty and the tuner finds one. Results you pick below fill it in.</div>
+        </details>
+        <div class="sub2">Other parts you own</div>
+        <div class="ac-wrap"><input id="ownAdd" type="text" autocomplete="off" spellcheck="false" placeholder="Add a part you own but isn't on this car"></div>
+        <div class="chips" id="ownChips"></div>
+        <div class="mine-sum" id="mineSum"></div>
+        <div class="saveform" id="saveForm" hidden>
+          <input id="saveName" type="text" maxlength="60" placeholder="Name this build" aria-label="Build name">
+          <button class="btn primary" id="saveOk">Save</button><button class="btn ghost" id="saveCancel">Cancel</button>
+        </div>
+        <div class="row-actions">
+          <button class="btn primary" id="mineSave">Save build</button>
+          <button class="btn" id="mineShare">Share build</button>
+          <button class="btn" id="mineTuner">Open in tuner</button>
+          <button class="btn ghost" id="mineExport">Export .txt</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">2</span> Find a better build</h2>
+        <div class="seg" id="trackSeg" role="group" aria-label="Track">
+          <button data-v="quarter" class="hot">¼ mile</button><button data-v="half" class="hot">½ mile</button><button data-v="mile" class="hot">1 mile</button><button data-v="top" class="hot">Top speed</button>
+        </div>
+        <div class="sub2">Car</div>
+        <div class="seg" id="carMode" role="group" aria-label="Which car"><button data-v="mine">My car</button><button data-v="any">Any car</button><button data-v="pick">Pick a car</button></div>
+        <div class="field ac-wrap" id="pickWrap" style="margin-top:8px"><input id="pickCar" type="text" autocomplete="off" spellcheck="false" placeholder="Type a name or number"></div>
+        <div class="sub2">Target class</div>
+        <div class="clspick" id="targetPick" role="group" aria-label="Target class"></div>
+        <div class="clsrange" id="targetRange"></div>
+        <div class="sub2">Parts and budget</div>
         <div class="pl-grid">
-          <div class="field"><label for="gHp">Garage HP</label><input id="gHp" type="number" inputmode="numeric"></div>
-          <div class="field"><label for="gWeight">Garage weight</label><input id="gWeight" type="number" inputmode="numeric"></div>
-          <div class="field"><label for="gClass">Class</label><input id="gClass" type="number" inputmode="numeric"></div>
-          <div class="field"><label for="gGrip">Garage grip</label><input id="gGrip" type="number" inputmode="numeric"></div>
-          <div class="field"><label for="gDyno">Dyno peak HP (no nitrous)</label><input id="gDyno" type="number" inputmode="numeric"></div>
-          <div class="field"><label for="gDynoN">Dyno peak HP (with nitrous)</label><input id="gDynoN" type="number" inputmode="numeric"></div>
-          <div class="field"><label for="gRev">Rev limiter (dyno)</label><input id="gRev" type="number" inputmode="numeric"></div>
-          <div class="field"><label for="gEt">Best ¼ mile time</label><input id="gEt" type="number" inputmode="decimal" step="0.001"></div>
-          <div class="field"><label for="gTrap">Trap speed (mph)</label><input id="gTrap" type="number" inputmode="decimal"></div>
-          <div class="field" style="grid-column:1/-1"><label for="gNotes">Notes (seats, tune, anything else)</label><input id="gNotes" type="text"></div>
+          <div class="field full"><label for="ownedMode">Parts I own</label><select id="ownedMode"><option value="free">Count as free (cost $0)</option><option value="only">Use only parts I own</option><option value="ignore">Ignore what I own</option></select></div>
+          <div class="field"><label for="budget">Budget ($)</label><input id="budget" type="number" inputmode="numeric" placeholder="No limit"></div>
+          <div class="field"><label for="induction">Induction</label><select id="induction"><option value="any">Any</option><option value="turbo">Turbo only</option><option value="supercharger">Supercharger only</option><option value="na">None (NA)</option></select></div>
         </div>
-        <div class="row-actions"><button class="btn primary" id="myExport">Export build .txt</button><button class="btn" id="myCopy">Copy as text</button></div>
+        <label class="check"><input type="checkbox" id="shopOnly"> Shop parts only (no crate items you don't own)</label>
+        <label class="check"><input type="checkbox" id="noSwap"> Keep the stock engine</label>
+        <label class="check"><input type="checkbox" id="noNitrous"> No nitrous</label>
+        <details class="adv">
+          <summary>More filters</summary>
+          <div class="pl-grid" style="margin-top:10px">
+            <div class="field"><label for="maxPart">Max price per part ($)</label><input id="maxPart" type="number" inputmode="numeric" placeholder="No limit"></div>
+            <div class="field"><label for="region">Dealership region</label><select id="region"><option value="">Any</option><option value="NA">North America</option><option value="EU">Europe</option><option value="Asia">Asia</option></select></div>
+            <div class="field"><label for="drive">Drivetrain</label><select id="drive"><option value="">Any</option><option value="rwd">RWD</option><option value="fwd">FWD</option><option value="awd">AWD</option></select></div>
+            <div class="field"><label for="maxWeight">Max weight (lbs)</label><input id="maxWeight" type="number" inputmode="numeric" placeholder="No limit"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="includeCar"> A new car's price counts toward the budget</label>
+        </details>
+        <details class="adv">
+          <summary>How you drive</summary>
+          <div class="pl-grid three" style="margin-top:10px">
+            <div class="field"><label for="heat">Launch</label><select id="heat"><option value="1">Perfect burnout</option><option value="0.9">Good burnout</option><option value="0.333">No burnout</option></select></div>
+            <div class="field"><label for="shiftGap">Shifting</label><select id="shiftGap"><option value="0">Instant</option><option value="0.2" selected>Quick (0.2 s)</option><option value="0.3">Normal (0.3 s)</option><option value="0.5">Relaxed (0.5 s)</option></select></div>
+            <div class="field"><label for="nosAt">Hit nitrous</label><select id="nosAt"><option value="-0.5">0.5 s before launch</option><option value="0">At launch</option><option value="1">1 s in</option></select></div>
+          </div>
+        </details>
+        <div class="row-actions"><button class="btn primary" id="goBtn">⚡ Find best builds</button></div>
+        <div class="progress" id="prog"><i></i></div>
+        <div class="note" id="progText"></div>
       </section>
     </div>
 
     <div class="sticky">
       <section class="card" id="results">
-        <h2>Best builds <span class="right chip" id="resMeta">–</span></h2>
-        <div id="list"><div class="empty">Set your restrictions and press <b>Find best builds</b>.</div></div>
-        <p class="note">Predicted with the same race model as the gear tuner (about ±0.1 s). Builds within 0.05 s of the leader are marked as a tie. Weight under 2,500 lbs gives no extra acceleration in PCR, and tires don't change launch grip, so those don't show up as advantages. Each build comes with its own gear tune; open it in the tuner to fine-tune.</p>
+        <h2>Best builds <span class="right chip" id="resMeta"></span></h2>
+        <div id="list"><div class="empty">Set up <b>Your build</b>, choose a track, and press <b>Find best builds</b>.</div></div>
+        <p class="note">Predicted with the gear tuner's race model (about ±0.1 s). Builds within 0.05 s of #1 are marked as ties. Parts you own are tagged and cost nothing. <b>Use as my build</b> loads a result, with its tune, into section 1.</p>
       </section>
     </div>
   </div>
-  <footer>Car and part data read from the game's code · Car names by the community (<a href="names.html">help name them</a>) · <a href="docs/decompile-findings.md">How it works</a> · Not affiliated with Studio Furukawa</footer>
+  <footer>Car and part data read from the game's code · Car names by the community (<a href="names.html">help name them</a>) · Not affiliated with Studio Furukawa</footer>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -256,196 +298,359 @@ footer a{color:var(--muted)}
 const $ = (id) => document.getElementById(id);
 const DB = window.PCR_DB, P = window.PCR, PL = window.PCRPlanner;
 for (const c of DB.cars) c.name = (window.PCR_CAR_NAMES || {})[c.id] || null;
-const STORE = 'pcr-planner-v1';
-const SLOT_LABEL = { engine: 'Engine', turbo: 'Turbo / SC', intercooler: 'Intercooler', intake: 'Intake', pistons: 'Pistons', exhaust: 'Exhaust', nos: 'Nitrous', ecu: 'ECU' };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt$ = (n) => '$' + Math.round(n).toLocaleString();
-const carLabel = (c) => `#${c.id}${c.name ? ' ' + c.name : ''}${c.region ? ' (' + c.region + ')' : ''} · ${c.drive.toUpperCase()} · ${c.hp} hp · ${c.weight.toLocaleString()} lbs${c.price ? ' · ' + fmt$(c.price) : ''}`;
-
-let track = 'quarter';
-const seg = $('trackSeg');
-const paint = () => seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === track)));
-seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { track = b.dataset.v; paint(); save(); } });
-
-// car list
-// searchable car picker: type part of a name, a car number, a region or a drivetrain
-const searchText = (c) => `#${c.id} ${c.name || ''} ${c.region || 'not sold'} ${c.drive} ${c.hp}hp`.toLowerCase();
-let acItems = [], acOn = -1;
-function setCar(id) {
-  const c = DB.cars.find((x) => x.id === id);
-  $('carSel').value = c ? String(c.id) : '';
-  $('carSearch').value = c ? `#${c.id}${c.name ? ' ' + c.name : ''}` : '';
-  $('carHint').textContent = c ? carLabel(c) : 'Searching all cars';
-  closeAc(); save();
+const shownPsi = (psi) => Math.max(0, psi - 3);
+const STORE = 'pcr-planner-v2';
+const SLOTS = [['engine', 'Engine', 'Stock engine'], ['turbo', 'Turbo / supercharger', 'None'], ['intercooler', 'Intercooler', 'None'], ['intake', 'Intake', 'None'], ['pistons', 'Pistons', 'None'], ['exhaust', 'Exhaust', 'None'], ['nos', 'Nitrous', 'None'], ['ecu', 'ECU', 'None']];
+const LABEL = Object.fromEntries(SLOTS.map(([s, l]) => [s, l]));
+const statOf = (slot, p) => slot === 'engine' ? `${p.hp} hp · ${p.rev} rpm` : slot === 'turbo' ? `${shownPsi(p.psi)} psi · ${p.weight} lbs${p.supercharger ? ' · supercharger' : ''}` : slot === 'nos' ? `${p.shot} hp shot` : slot === 'ecu' ? `+${p.rev} rpm${p.launchControl ? ' · launch control' : ''}` : `+${p.hp} hp · ${p.weight} lbs`;
+const carLabel = (c) => `#${c.id}${c.name ? ' ' + c.name : ''}`;
+const carSub = (c) => [c.region || 'not sold', c.drive.toUpperCase(), c.hp + ' hp', c.weight.toLocaleString() + ' lbs', c.price ? fmt$(c.price) : ''].filter(Boolean).join(' · ');
+const findCar = (id) => DB.cars.find((c) => c.id === id) || null;
+const findPart = (slot, id, name) => (DB.parts[slot] || []).find((p) => p.id === id && (name == null || p.name === name)) || (DB.parts[slot] || []).find((p) => p.id === id) || null;
+const clsIcon = (L, big) => (L ? `<img class="cls${big ? ' lg' : ''}" src="assets/class/${L}.png" alt="${L}" title="Class ${L}">` : '');
+const clsBadge = (n) => clsIcon(PL.classLetter(n));
+// launch control line for a build: the setting, or why there isn't one
+function lcLine(spec, launch) {
+  if (S.track === 'top') return '';
+  if (!spec.launchControl) return '<div class="lcrow off">Launch control <small>not available on this ECU (needs +2STEP or FLUX)</small></div>';
+  if (!launch || launch.gain < 0.002) return '<div class="lcrow off">Launch control <b>off</b> <small>launches best off the rev limiter</small></div>';
+  return `<div class="lcrow">Launch control <b>${Math.round(launch.rpm).toLocaleString()} rpm</b> <small>${launch.gain.toFixed(3)} s quicker than the limiter</small></div>`;
 }
-function closeAc() { $('acList').hidden = true; $('carSearch').setAttribute('aria-expanded', 'false'); acOn = -1; }
-function openAc() {
-  const q = $('carSearch').value.trim().toLowerCase();
-  const words = q.split(/\s+/).filter(Boolean);
-  const ranked = DB.cars.filter((c) => words.every((w) => searchText(c).includes(w.replace(/^#/, '#'))))
-    .sort((a, b) => {
-      const exact = (c) => (words.length === 1 && words[0].replace('#', '') === String(c.id) ? 1 : 0);
-      return exact(b) - exact(a) || (!!b.name - !!a.name) || a.id - b.id;
-    }).slice(0, 60);
-  acItems = [{ id: null }, ...ranked];
-  $('acList').innerHTML = acItems.map((c, i) => c.id == null
-    ? `<div data-i="${i}"><b>Any car</b><small>Search all ${DB.cars.length} cars</small></div>`
-    : `<div data-i="${i}"><b>#${c.id}</b> ${esc(c.name || 'Unnamed')}<small>${esc([c.region || 'not sold', c.drive.toUpperCase(), c.hp + ' hp', c.weight.toLocaleString() + ' lbs', c.price ? fmt$(c.price) : ''].filter(Boolean).join(' · '))}</small></div>`).join('')
-    + (ranked.length ? '' : '<div><small>No cars match. Try a number like 93, or a word like ghia.</small></div>');
-  $('acList').hidden = false; $('carSearch').setAttribute('aria-expanded', 'true'); acOn = -1;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
+
+let S = { car: null, parts: {}, boost: null, tune: null, owned: [], track: 'quarter', carMode: 'mine', pick: null, target: '' };
+const FIELDS = ['ownedMode', 'budget', 'induction', 'maxPart', 'region', 'drive', 'maxWeight', 'heat', 'shiftGap', 'nosAt'];
+const CHECKS = ['shopOnly', 'noSwap', 'noNitrous', 'includeCar'];
+function save() { try { const f = {}; FIELDS.forEach((k) => f[k] = $(k).value); CHECKS.forEach((k) => f[k] = $(k).checked); localStorage.setItem(STORE, JSON.stringify({ ...S, f })); } catch (e) {} }
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s) { const { f, ...rest } = s; Object.assign(S, rest); if (f) { FIELDS.forEach((k) => { if (f[k] != null) $(k).value = f[k]; }); CHECKS.forEach((k) => { if (f[k] != null) $(k).checked = f[k]; }); } } } catch (e) {}
 }
-$('carSearch').addEventListener('input', openAc);
-$('carSearch').addEventListener('focus', () => { $('carSearch').select(); openAc(); });
-$('carSearch').addEventListener('keydown', (e) => {
-  const rows = [...$('acList').querySelectorAll('div[data-i]')];
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-    e.preventDefault(); if ($('acList').hidden) openAc();
-    acOn = Math.max(0, Math.min(rows.length - 1, acOn + (e.key === 'ArrowDown' ? 1 : -1)));
-    rows.forEach((r, i) => r.classList.toggle('on', i === acOn)); rows[acOn] && rows[acOn].scrollIntoView({ block: 'nearest' });
-  } else if (e.key === 'Enter') {
-    e.preventDefault(); const pick = acItems[acOn >= 0 ? acOn : (acItems.length > 1 ? 1 : 0)]; if (pick) setCar(pick.id);
-  } else if (e.key === 'Escape') { closeAc(); }
+
+function searchBox(input, { items, onPick, emptyLabel, display }) {
+  const list = document.createElement('div'); list.className = 'ac'; list.hidden = true; list.setAttribute('role', 'listbox');
+  input.parentNode.appendChild(list);
+  input.setAttribute('role', 'combobox'); input.setAttribute('aria-expanded', 'false');
+  let rows = [], on = -1;
+  const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); on = -1; };
+  const open = () => {
+    const q = input.value.trim().toLowerCase();
+    rows = items(q);
+    if (emptyLabel) rows.unshift({ value: null, title: emptyLabel });
+    list.innerHTML = rows.map((r, i) => `<div data-i="${i}"><b>${esc(r.title)}</b>${r.tag ? `<span class="tag">${esc(r.tag)}</span>` : ''}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</div>`).join('')
+      || '<div><small>Nothing matches. Try fewer letters.</small></div>';
+    list.hidden = false; input.setAttribute('aria-expanded', 'true'); on = -1;
+  };
+  const refresh = () => { input.value = display(); input.classList.toggle('picked', !!input.value); };
+  const pick = (r) => { onPick(r ? r.value : null); close(); refresh(); };
+  input.addEventListener('input', open);
+  input.addEventListener('focus', () => { input.select(); open(); });
+  input.addEventListener('keydown', (e) => {
+    const els = [...list.querySelectorAll('div[data-i]')];
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); if (list.hidden) open();
+      on = Math.max(0, Math.min(els.length - 1, on + (e.key === 'ArrowDown' ? 1 : -1)));
+      els.forEach((el, i) => el.classList.toggle('on', i === on)); els[on] && els[on].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const first = emptyLabel && rows.length > 1 && input.value.trim() ? 1 : 0;
+      const r = rows[on >= 0 ? on : first]; if (r) pick(r);
+    } else if (e.key === 'Escape') { close(); refresh(); input.blur(); }
+  });
+  list.addEventListener('mousedown', (e) => { const el = e.target.closest('div[data-i]'); if (el) { e.preventDefault(); pick(rows[+el.dataset.i]); } });
+  input.addEventListener('blur', () => setTimeout(() => { close(); refresh(); }, 150));
+  refresh();
+  return { refresh };
+}
+const words = (q) => q.split(/\s+/).filter(Boolean).map((w) => w.replace(/^#/, ''));
+function carItems(q) {
+  const ws = words(q);
+  const hay = (c) => `${c.id} ${c.name || ''} ${c.region || 'not sold'} ${c.drive} ${c.hp}hp`.toLowerCase();
+  const exact = (c) => (ws.length === 1 && ws[0] === String(c.id) ? 1 : 0);
+  return DB.cars.filter((c) => ws.every((w) => hay(c).includes(w)))
+    .sort((a, b) => exact(b) - exact(a) || (!!b.name - !!a.name) || a.id - b.id)
+    .slice(0, 60).map((c) => ({ value: c.id, title: carLabel(c) + (c.name ? '' : ' (unnamed)'), sub: carSub(c) }));
+}
+function partItems(slot, q) {
+  const ws = words(q);
+  const strength = (p) => p.hp ?? p.psi ?? p.shot ?? p.rev ?? 0;
+  return (DB.parts[slot] || []).filter((p) => ws.every((w) => `${p.name} ${statOf(slot, p)}`.toLowerCase().includes(w)))
+    .sort((a, b) => strength(b) - strength(a) || a.price - b.price).slice(0, 60)
+    .map((p) => ({ value: { id: p.id, name: p.name }, title: p.name, sub: `${statOf(slot, p)} · ${p.price ? fmt$(p.price) : 'free'}`, tag: p.inShop ? '' : 'crate' }));
+}
+
+/* ---------------- 1. your build ---------------- */
+const boxes = {};
+$('mySlots').innerHTML = SLOTS.map(([slot, label]) => `<div class="field ac-wrap"><label for="my_${slot}">${label}</label><input id="my_${slot}" type="text" autocomplete="off" spellcheck="false"></div>`).join('');
+boxes.car = searchBox($('myCar'), { items: carItems, onPick: (v) => { if (v != null) { S.car = v; changed(); } }, emptyLabel: null, display: () => { const c = findCar(S.car); return c ? carLabel(c) : ''; } });
+for (const [slot, , none] of SLOTS) {
+  $('my_' + slot).placeholder = none;
+  boxes[slot] = searchBox($('my_' + slot), {
+    items: (q) => partItems(slot, q), emptyLabel: none,
+    onPick: (v) => { if (v) S.parts[slot] = v; else delete S.parts[slot]; if (slot === 'turbo') S.boost = null; changed(); },
+    display: () => { const v = S.parts[slot]; return v ? v.name : ''; },
+  });
+}
+const TN = ['1st', '2nd', '3rd', '4th', '5th', '6th', 'FD'];
+$('tuneGrid').innerHTML = TN.map((n, i) => `<div><label for="tn${i}">${n}</label><input id="tn${i}" type="number" inputmode="decimal" step="0.01" min="0" max="${i === 6 ? 5 : 4}"></div>`).join('');
+function readTune() { const v = TN.map((_, i) => parseFloat($('tn' + i).value)); return v.every(Number.isFinite) ? { ratios: v.slice(0, 6), fd: v[6] } : null; }
+function writeTune(t) { TN.forEach((_, i) => $('tn' + i).value = t ? (i < 6 ? t.ratios[i] : t.fd).toFixed(2) : ''); }
+TN.forEach((_, i) => $('tn' + i).addEventListener('input', () => { S.tune = readTune(); changed(false); }));
+$('myBoost').addEventListener('input', () => { const v = parseFloat($('myBoost').value); S.boost = Number.isFinite(v) ? v : null; changed(false); });
+
+boxes.own = searchBox($('ownAdd'), {
+  items: (q) => SLOTS.flatMap(([slot]) => partItems(slot, q).map((r) => ({ ...r, value: { slot, ...r.value }, sub: LABEL[slot] + ' · ' + r.sub }))).slice(0, 60),
+  onPick: (v) => { if (v) { const k = PL.partKey(v.slot, v); if (!S.owned.includes(k)) S.owned.push(k); changed(false); } },
+  emptyLabel: null, display: () => '',
 });
-$('acList').addEventListener('mousedown', (e) => { const r = e.target.closest('div[data-i]'); if (r) { e.preventDefault(); setCar(acItems[+r.dataset.i].id); } });
-$('carSearch').addEventListener('blur', () => setTimeout(() => {
-  closeAc();
-  const id = $('carSel').value === '' ? null : +$('carSel').value;
-  if (!$('carSearch').value.trim()) setCar(null); else setCar(id);   // snap the text back to the chosen car
-}, 150));
+const ownedPart = (k) => { const [slot, id, ...nm] = k.split('#'); return { slot, p: findPart(slot, +id, nm.join('#')) }; };
+function renderOwned() {
+  $('ownChips').innerHTML = S.owned.map((k, i) => { const { slot, p } = ownedPart(k); return p ? `<span class="ochip">${esc(p.name)} <small>${esc(LABEL[slot])}</small><button data-i="${i}" aria-label="Remove ${esc(p.name)}">×</button></span>` : ''; }).join('');
+}
+$('ownChips').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) { S.owned.splice(+b.dataset.i, 1); changed(false); } });
 
-const FIELDS = ['carSel', 'region', 'drive', 'maxWeight', 'maxClass', 'budget', 'maxPart', 'induction', 'heat', 'shiftGap', 'nosAt'];
-const CHECKS = ['includeCar', 'shopOnly', 'noSwap', 'noNitrous'];
-function save() { try { const s = { track }; FIELDS.forEach((f) => s[f] = $(f).value); CHECKS.forEach((f) => s[f] = $(f).checked); localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {} }
-try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s) { track = s.track || track; FIELDS.forEach((f) => { if (s[f] != null) $(f).value = s[f]; }); CHECKS.forEach((f) => { if (s[f] != null) $(f).checked = s[f]; }); } } catch (e) {}
-paint();
-[...FIELDS, ...CHECKS].filter((f) => f !== 'carSel').forEach((f) => $(f).addEventListener('change', save));
-setCar($('carSel').value === '' ? null : +$('carSel').value);
+function myBuild() {
+  const car = findCar(S.car); if (!car) return null;
+  const b = {};
+  for (const [slot] of SLOTS) { const v = S.parts[slot]; const p = v && findPart(slot, v.id, v.name); if (p) b[slot] = p; }
+  const spec = PL.buildSpec(car, b);
+  if (spec.turboPsiMax && S.boost != null) spec.boostMax = Math.max(3, Math.min(S.boost + 3, spec.turboPsiMax));
+  return { car, b, spec };
+}
+function ownedKeys() { const keys = new Set(S.owned); for (const [slot] of SLOTS) { const v = S.parts[slot]; if (v) keys.add(PL.partKey(slot, v)); } return [...keys]; }
+function driveOpts(spec) {
+  return { track: S.track, shift: 'auto', tireHeat: spec.awd ? 1 : +$('heat').value, minShiftGap: +$('shiftGap').value,
+    nosAt: spec.nos ? +$('nosAt').value : null, launchRpm: spec.launchControl ? Math.max(5000, spec.redline - 700) : spec.redline - 300 };
+}
+let sumTimer = 0, lastMine = null;
+function renderMine() {
+  $('boostField').style.display = S.parts.turbo ? '' : 'none';
+  const t = S.parts.turbo && findPart('turbo', S.parts.turbo.id, S.parts.turbo.name);
+  $('myBoost').placeholder = t ? `Max ${shownPsi(t.psi)}` : '';
+  if (document.activeElement !== $('myBoost')) $('myBoost').value = S.boost ?? '';
+  renderOwned();
+  const m = myBuild();
+  if (!m) { $('mineSum').innerHTML = '<span class="note">Pick a car to see its numbers and predicted time.</span>'; lastMine = null; return; }
+  const s = m.spec, model = PL.makeModelCar(s);
+  const peak = (nos) => { let best = 0; for (let r = 1000; r <= s.redline; r += 25) best = Math.max(best, P.engineAt(model, r, s.boostMax, nos).HP); return best; };
+  const chips = [
+    `Garage HP <b>${Math.round(PL.garageHp(s)).toLocaleString()}</b>`, `Dyno <b>${Math.round(peak(0)).toLocaleString()}</b> hp${s.nos ? ` (${Math.round(peak(s.nos)).toLocaleString()} with nitrous)` : ''}`,
+    `Class <b>${PL.classRating(s)}</b> ${clsBadge(PL.classRating(s))}`, `<b>${s.weight.toLocaleString()}</b> lbs`, `Rev limiter <b>${s.redline.toLocaleString()}</b>`,
+    s.turboPsiMax ? `Boost <b>${shownPsi(s.boostMax)}</b> psi` : 'No boost',
+  ].filter(Boolean).map((h) => `<span class="chip">${h}</span>`).join('');
+  $('mineSum').innerHTML = `<div class="et" id="mineEt">Working it out…</div><div class="note" id="mineEtNote" style="margin-top:0"></div><div class="derived">${chips}</div><div id="mineLc"></div>`;
+  clearTimeout(sumTimer);
+  sumTimer = setTimeout(() => {
+    const o = driveOpts(s);
+    let tune = S.tune, auto = false, res, launch = null;
+    if (tune) res = P.simulate(model, tune, o);
+    else { const opt = P.optimize(model, { ...o, restarts: 6 }); tune = opt.tune; res = opt.result; auto = true; }
+    let opts = o;
+    if (s.launchControl && S.track !== 'top') {
+      launch = P.bestLaunch(model, tune, o);
+      if (launch && launch.gain > 0.001) { opts = { ...o, launchRpm: launch.rpm - 300 }; res = P.simulate(model, tune, opts); }
+    }
+    lastMine = { ...m, tune, res, auto, opts, launch };
+    if ($('mineLc')) $('mineLc').innerHTML = lcLine(s, launch);
+    const isTop = S.track === 'top';
+    if (!$('mineEt')) return;
+    $('mineEt').innerHTML = isTop ? `${res.topMph.toFixed(1)}<small> mph top speed</small>` : `${(res.et ?? 0).toFixed(3)}<small> s · ${res.trap.toFixed(0)} mph · ${P.TRACKS[S.track].label}</small>`;
+    $('mineEtNote').textContent = auto ? 'With the best gear tune for this build. Set your own under "Gear tune".' : 'With your gear tune.';
+  }, 250);
+}
+function changed(rerenderBoxes = true) { if (rerenderBoxes) Object.values(boxes).forEach((b) => b.refresh()); renderMine(); save(); }
+$('mineClear').addEventListener('click', () => { if (!confirm('Clear your build and owned parts?')) return; S.car = null; S.parts = {}; S.boost = null; S.tune = null; S.owned = []; writeTune(null); changed(); });
 
+const b64 = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const unb64 = (s) => JSON.parse(decodeURIComponent(escape(atob(s))));
+function buildShare(car, parts, boost, tune) { return { c: car, p: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, [v.id, v.name]])), b: boost, t: tune ? [...tune.ratios, tune.fd] : null }; }
+const shareUrl = (o) => location.origin + location.pathname + '#b=' + b64(o);
+async function shareLink(url, title) {
+  try { if (navigator.share && matchMedia('(pointer:coarse)').matches) { await navigator.share({ title, url }); return; } await navigator.clipboard.writeText(url); toast('Link copied'); }
+  catch (e) { prompt('Copy this link:', url); }
+}
+$('mineShare').addEventListener('click', () => { if (!findCar(S.car)) { toast('Pick a car first'); return; } shareLink(shareUrl(buildShare(S.car, S.parts, S.boost, S.tune || (lastMine && lastMine.tune))), 'My PCR build'); });
+function tunerUrl(spec, tune, o) {
+  const m = PL.makeModelCar(spec);
+  const share = {
+    car: { redline: spec.redline, peakHp: Math.round(P.dyno(m).peakHp.v), weight: spec.weight, boost: spec.boostMax ? shownPsi(spec.boostMax) : 0, disp: +(spec.liter * 10).toFixed(1), grip: spec.grip,
+      drive: spec.awd ? 'awd' : 'rwd', cls: PL.classLetter(PL.classRating(spec)) || '', nos: spec.nos, nosAt: spec.nos ? o.nosAt : -99, heat: o.tireHeat, shiftGap: o.minShiftGap, launch: o.launchRpm },
+    track: S.track, shiftMode: 'auto', slots: { A: { mode: 'manual', ratios: tune.ratios, fd: tune.fd } }, slot: 'A',
+  };
+  return 'index.html#t=' + b64(share);
+}
+$('mineTuner').addEventListener('click', () => {
+  const m = myBuild(); if (!m) { toast('Pick a car first'); return; }
+  const o = (lastMine && lastMine.opts) || driveOpts(m.spec); const tune = S.tune || (lastMine && lastMine.tune) || P.optimize(PL.makeModelCar(m.spec), { ...o, restarts: 6 }).tune;
+  location.href = tunerUrl(m.spec, tune, o);
+});
+$('mineExport').addEventListener('click', () => {
+  const m = myBuild(); if (!m) { toast('Pick a car first'); return; }
+  const L = ['PCR Build Planner: my build', new Date().toLocaleString(), '', `Car: ${carLabel(m.car)} (${carSub(m.car)})`];
+  for (const [slot, label, none] of SLOTS) { const p = m.b[slot]; L.push(`${(label + ':').padEnd(22)} ${p ? `${p.name} (${statOf(slot, p)})` : none}`); }
+  if (m.spec.turboPsiMax) L.push(`${'Boost:'.padEnd(22)} ${shownPsi(m.spec.boostMax)} psi (as shown in game)`);
+  const t = S.tune || (lastMine && lastMine.tune);
+  if (t) L.push('', `Gear tune: ${t.ratios.map((x) => x.toFixed(2)).join(' / ')} · FD ${t.fd.toFixed(2)}`);
+  if (lastMine && lastMine.launch && lastMine.launch.gain >= 0.002) L.push(`Launch control: ${lastMine.launch.rpm} rpm`);
+  L.push('', `Garage HP ${Math.round(PL.garageHp(m.spec))} · Class ${PL.classRating(m.spec)} · ${m.spec.weight} lbs · Rev limiter ${m.spec.redline}`);
+  if (lastMine) L.push(`Predicted ${P.TRACKS[S.track].label}: ${S.track === 'top' ? lastMine.res.topMph.toFixed(1) + ' mph' : lastMine.res.et.toFixed(3) + ' s at ' + lastMine.res.trap.toFixed(0) + ' mph'}`);
+  if (S.owned.length) L.push('', 'Also owned: ' + S.owned.map((k) => (ownedPart(k).p || {}).name).filter(Boolean).join(', '));
+  L.push('', 'Share link: ' + shareUrl(buildShare(S.car, S.parts, S.boost, t)));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\n')], { type: 'text/plain' }));
+  a.download = `PCR_Build_car${m.car.id}.txt`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+/* ---------------- 2. find a better build ---------------- */
+function seg(id, get, set) {
+  const el = $(id);
+  const paint = () => el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === get())));
+  el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { set(b.dataset.v); paint(); save(); } });
+  return paint;
+}
+const paintTrack = seg('trackSeg', () => S.track, (v) => { S.track = v; renderMine(); });
+const paintCarMode = seg('carMode', () => S.carMode, (v) => { S.carMode = v; $('pickWrap').style.display = v === 'pick' ? '' : 'none'; });
+boxes.pick = searchBox($('pickCar'), { items: carItems, onPick: (v) => { if (v != null) { S.pick = v; save(); } }, emptyLabel: null, display: () => { const c = findCar(S.pick); return c ? carLabel(c) : ''; } });
+[...FIELDS, ...CHECKS].forEach((k) => $(k).addEventListener('change', () => { save(); if (['heat', 'shiftGap', 'nosAt'].includes(k)) renderMine(); }));
 const num = (id) => { const v = parseFloat($(id).value); return Number.isFinite(v) ? v : null; };
 function restrictions() {
+  const carId = S.carMode === 'mine' ? S.car : S.carMode === 'pick' ? S.pick : null;
   return {
-    track, carId: $('carSel').value === '' ? null : +$('carSel').value, region: $('region').value || null, drive: $('drive').value || null,
-    maxWeight: num('maxWeight'), maxClass: num('maxClass'), budget: num('budget'), maxPartPrice: num('maxPart'),
-    includeCarPrice: $('includeCar').checked, shopOnly: $('shopOnly').checked, noSwap: $('noSwap').checked, noNitrous: $('noNitrous').checked,
-    induction: $('induction').value, tireHeat: +$('heat').value, minShiftGap: +$('shiftGap').value, nosAt: +$('nosAt').value,
+    track: S.track, carId: carId ?? null, myCarId: S.car,
+    region: $('region').value || null, drive: $('drive').value || null, maxWeight: num('maxWeight'),
+    budget: num('budget'), maxPartPrice: num('maxPart'), includeCarPrice: $('includeCar').checked,
+    shopOnly: $('shopOnly').checked, noSwap: $('noSwap').checked, noNitrous: $('noNitrous').checked, induction: $('induction').value,
+    owned: ownedKeys(), ownedMode: $('ownedMode').value, targetLetter: S.target || null,
+    tireHeat: +$('heat').value, minShiftGap: +$('shiftGap').value, nosAt: +$('nosAt').value,
   };
 }
-
-function tunerLink(r) {
-  const s = r.spec, m = PL.makeModelCar(s);
-  const peakHp = Math.round(P.dyno(m).peakHp.v);
-  const share = {
-    car: { redline: s.redline, peakHp, weight: s.weight, boost: s.boostMax ? s.boostMax - 3 : 0, disp: +(s.liter * 10).toFixed(1), grip: s.grip, drive: s.awd ? 'awd' : 'rwd', nos: s.nos, nosAt: s.nos ? +$('nosAt').value : -99, heat: s.awd ? 1 : +$('heat').value, shiftGap: +$('shiftGap').value, launch: r.opts.launchRpm },
-    track, shiftMode: 'auto', slots: { A: { mode: 'manual', ratios: r.tune.ratios, fd: r.tune.fd } }, slot: 'A',
-  };
-  return 'index.html#t=' + btoa(unescape(encodeURIComponent(JSON.stringify(share))));
-}
-
+let lastResults = [];
 function render(out) {
+  lastResults = out.results;
   const res = out.results;
-  if (!res.length) { $('list').innerHTML = '<div class="empty">No build fits those restrictions. Try loosening the budget or class limit.</div>'; $('resMeta').textContent = '0 builds'; return; }
-  const lead = res[0].sc, isTop = track === 'top';
-  $('resMeta').textContent = `${P.TRACKS[track].label} · ${out.evaluated.toLocaleString()} builds scored`;
+  if (!res.length) { $('list').innerHTML = '<div class="empty">No build fits those restrictions. Try a bigger budget, fewer filters, or "Count as free" for owned parts.</div>'; $('resMeta').textContent = '0 builds'; return; }
+  const lead = res[0].sc, isTop = S.track === 'top';
+  const mineSc = lastMine ? (isTop ? -lastMine.res.topMph : lastMine.res.et) : null;
+  $('resMeta').textContent = `${P.TRACKS[S.track].label} · ${out.evaluated.toLocaleString()} builds scored`;
   $('list').innerHTML = res.map((r, i) => {
     const t = r.res;
     const main = isTop ? `${t.topMph.toFixed(1)}<small> mph</small>` : `${(t.et ?? 0).toFixed(3)}<small> s · ${t.trap.toFixed(0)} mph</small>`;
     const tie = i > 0 && Math.abs(r.sc - lead) <= (isTop ? 1 : 0.05) ? '<span class="tie">tie with #1</span>' : '';
-    const parts = PL.SLOTS.map((s) => { const p = r.parts[s]; return `<div title="${p && !p.none ? esc(p.name) : ''}"><b>${SLOT_LABEL[s]}</b>${p && !p.none ? esc(p.name) : '—'}</div>`; }).join('');
+    const gain = mineSc != null && r.sc < mineSc - 0.005 ? `<span class="better">${isTop ? '+' + (mineSc - r.sc).toFixed(1) + ' mph' : '−' + (mineSc - r.sc).toFixed(3) + ' s'} vs your build</span>` : '';
+    const mineParts = r.car.id === S.car ? S.parts : null;
+    const parts = SLOTS.map(([s]) => {
+      const p = r.parts[s]; const has = p && !p.none;
+      const chg = mineParts && ((mineParts[s] && mineParts[s].id) !== (has ? p.id : undefined));
+      return `<div title="${has ? esc(p.name) : ''}"><b>${s === 'turbo' ? 'Turbo / SC' : LABEL[s]}</b><span class="${chg ? 'chg' : ''}">${has ? esc(p.name) : '—'}</span>${has && p.owned ? '<span class="own">owned</span>' : ''}</div>`;
+    }).join('');
     const sp = r.spec;
     return `<div class="build">
-      <div class="top"><span class="rank">#${i + 1}</span><span class="et">${main}</span>${tie}</div>
-      <div class="car">${esc(carLabel(r.car))}</div>
-      <div class="derived">${[
-        `<b>${sp.power}</b> hp base`, sp.boostMax ? `<b>${Math.max(0, sp.boostMax - 3)}</b> psi${sp.bigTurbo ? ' (big)' : ''}` : 'no boost', sp.nos ? `<b>${sp.nos}</b> nitrous` : '',
-        `<b>${sp.redline.toLocaleString()}</b> rpm`, `<b>${sp.weight.toLocaleString()}</b> lbs`, `class <b>${r.classRating}</b>`, r.cost ? fmt$(r.cost) : '',
-      ].filter(Boolean).map((h) => `<span class="chip">${h}</span>`).join('')}</div>
+      <div class="top"><span class="rank">#${i + 1}</span><span class="et">${main}</span>${tie}${gain}</div>
+      <div class="car">${esc(carLabel(r.car))} · ${esc(carSub(r.car))}${r.car.id === S.car ? ' · <b>your car</b>' : ''}</div>
+      <div class="derived">${[`<b>${Math.round(PL.garageHp(sp)).toLocaleString()}</b> garage HP`, sp.boostMax ? `<b>${shownPsi(sp.boostMax)}</b> psi` : 'no boost', sp.nos ? `<b>${sp.nos}</b> nitrous` : '', `<b>${sp.redline.toLocaleString()}</b> rpm`, `<b>${sp.weight.toLocaleString()}</b> lbs`, `class <b>${r.classRating}</b> ${clsBadge(r.classRating)}`, r.cost ? fmt$(r.cost) + ' to buy' : 'nothing to buy'].filter(Boolean).map((h) => `<span class="chip">${h}</span>`).join('')}</div>
       <div class="parts">${parts}</div>
       <div class="tune">Gears ${r.tune.ratios.map((x) => x.toFixed(2)).join(' / ')} · FD ${r.tune.fd.toFixed(2)}</div>
-      <div class="row-actions"><a class="btn sm" href="${tunerLink(r)}">Open in tuner →</a></div>
+      ${lcLine(sp, r.launch)}
+      <div class="row-actions"><button class="btn sm primary" data-use="${i}">Use as my build</button><button class="btn sm" data-tuner="${i}">Open in tuner</button><button class="btn sm ghost" data-share="${i}">Share</button></div>
     </div>`;
   }).join('');
 }
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-/* ---------------- Your build ---------------- */
-const MY_KEY = 'pcr-my-build-v1';
-const MY_SLOTS = [['engine', 'Engine'], ['turbo', 'Turbo / supercharger'], ['intercooler', 'Intercooler'], ['intake', 'Intake'], ['pistons', 'Pistons'], ['exhaust', 'Exhaust'], ['nos', 'Nitrous'], ['ecu', 'ECU']];
-const shownPsi = (psi) => Math.max(0, psi - 3); // the game displays boost as psi − 3
-const statOf = (slot, p) => slot === 'engine' ? `${p.hp} hp, ${p.rev} rpm` : slot === 'turbo' ? `${shownPsi(p.psi)} psi, ${p.weight} lbs` : slot === 'nos' ? `${p.shot} shot` : slot === 'ecu' ? `+${p.rev} rpm${p.launchControl ? ', launch control' : ''}` : `+${p.hp} hp, ${p.weight} lbs`;
-const keyOfPart = (p) => p.name + '#' + p.id;
-$('myCarList').innerHTML = DB.cars.slice().sort((a, b) => a.id - b.id).map((c) => `<option value="#${c.id}${c.name ? ' ' + esc(c.name) : ''}">${esc((c.region || 'not sold') + ' · ' + c.drive.toUpperCase() + ' · ' + c.hp + ' hp')}</option>`).join('');
-$('mySlots').innerHTML = MY_SLOTS.map(([slot, label]) => {
-  const list = (DB.parts[slot] || []).slice().sort((a, b) => (PL.buildSpec && 0) || ((b.hp ?? b.psi ?? b.shot ?? b.rev ?? 0) - (a.hp ?? a.psi ?? a.shot ?? a.rev ?? 0)) || a.price - b.price);
-  return `<div class="field"><label for="my_${slot}">${label}</label><select id="my_${slot}"><option value="">${slot === 'engine' ? 'Stock engine' : 'None'}</option>${list.map((p) => `<option value="${esc(keyOfPart(p))}">${esc(p.name)} (${esc(statOf(slot, p))})${p.inShop ? '' : ' · crate'}</option>`).join('')}</select></div>`;
-}).join('');
-const MY_FIELDS = ['myCar', 'myBoost', 'myTires', 'myRide', 'gHp', 'gWeight', 'gClass', 'gGrip', 'gDyno', 'gDynoN', 'gRev', 'gEt', 'gTrap', 'gNotes', ...MY_SLOTS.map(([s2]) => 'my_' + s2)];
-try { const m = JSON.parse(localStorage.getItem(MY_KEY) || 'null'); if (m) MY_FIELDS.forEach((f) => { if (m[f] != null) $(f).value = m[f]; }); } catch (e) {}
-const myCar = () => { const m = /#?(\d+)/.exec($('myCar').value); return m ? DB.cars.find((c) => c.id === +m[1]) : null; };
-const myPart = (slot) => { const v = $('my_' + slot).value; return v ? (DB.parts[slot] || []).find((p) => keyOfPart(p) === v) : null; };
-function myCompute() {
-  const car = myCar(); if (!car) return null;
-  const b = {}; MY_SLOTS.forEach(([s2]) => { const p = myPart(s2); if (p) b[s2] = p; });
-  const spec = PL.buildSpec(car, b);
-  const boost = parseFloat($('myBoost').value);
-  if (spec.turboPsiMax && Number.isFinite(boost)) spec.boostMax = Math.min(boost + 3, spec.turboPsiMax);
-  const tire = +$('myTires').value, ride = parseFloat($('myRide').value) || 0;
-  const m = PL.makeModelCar(spec);
-  const peak = (nos) => { let best = 0; for (let r = 1000; r <= spec.redline; r += 25) best = Math.max(best, P.engineAt(m, r, spec.boostMax, nos).HP); return best; };
-  return { car, b, spec, tire, ride, garageHp: PL.garageHp(spec), cls: PL.classRating(spec, tire, ride), dyno: peak(0), dynoN: spec.nos ? peak(spec.nos) : null };
-}
-function myRender() {
-  const r = myCompute();
-  if (!r) { $('myStats').innerHTML = '<span class="chip">Pick your car to see the model\'s numbers</span>'; return; }
-  const s2 = r.spec;
-  $('myStats').innerHTML = [
-    `Garage HP <b>${Math.round(r.garageHp).toLocaleString()}</b>`, `Parts HP <b>${s2.power}</b>`, `Class <b>${r.cls}</b>`,
-    `Weight <b>${s2.weight.toLocaleString()}</b> lbs`, `Grip <b>${s2.grip + r.tire}</b> (race uses ${s2.grip})`, `Rev limiter <b>${s2.redline.toLocaleString()}</b>`,
-    s2.turboPsiMax ? `Boost <b>${shownPsi(s2.boostMax)}</b> of ${shownPsi(s2.turboPsiMax)} psi` : 'No boost',
-    `Model dyno <b>${Math.round(r.dyno).toLocaleString()}</b> hp`, r.dynoN ? `with nitrous <b>${Math.round(r.dynoN).toLocaleString()}</b>` : '',
-  ].filter(Boolean).map((h) => `<span class="chip">${h}</span>`).join('');
-}
-function mySave() { try { const m = {}; MY_FIELDS.forEach((f) => m[f] = $(f).value); localStorage.setItem(MY_KEY, JSON.stringify(m)); } catch (e) {} }
-MY_FIELDS.forEach((f) => { $(f).addEventListener('input', () => { mySave(); myRender(); }); $(f).addEventListener('change', () => { mySave(); myRender(); }); });
-// picking a turbo fills the boost box with its max if it's empty
-$('my_turbo').addEventListener('change', () => { const p = myPart('turbo'); if (p && !$('myBoost').value) { $('myBoost').value = shownPsi(p.psi); mySave(); myRender(); } });
-function myText() {
-  const r = myCompute(); const L = [];
-  L.push('PCR Build Planner — my build', new Date().toLocaleString(), '');
-  if (!r) { L.push('(no car picked)'); return L.join('\n'); }
-  L.push('[Car]', `#${r.car.id}${r.car.name ? ' ' + r.car.name : ''} · ${r.car.region || 'not sold'} · ${r.car.drive.toUpperCase()} · stock ${r.car.hp} hp · ${r.car.weight} lbs · base grip ${r.car.grip} · base revs ${r.car.rev}`, '');
-  L.push('[Parts]');
-  MY_SLOTS.forEach(([s2, label]) => { const p = r.b[s2]; L.push(`${label.padEnd(22)} ${p ? `${p.name} (${statOf(s2, p)})${p.inShop ? '' : ' [crate]'} id ${p.id}` : (s2 === 'engine' ? 'Stock' : 'None')}`); });
-  L.push(`${'Boost slider'.padEnd(22)} ${$('myBoost').value || '(max)'} psi`, `${'Tires'.padEnd(22)} +${r.tire} grip`, `${'Ride height'.padEnd(22)} ${$('myRide').value || '0'}`, '');
-  L.push('[Model says]', `Garage HP ${Math.round(r.garageHp)} · Parts HP ${r.spec.power} · Class ${r.cls} · Weight ${r.spec.weight} lbs · Rev limiter ${r.spec.redline}`,
-    `Dyno ${Math.round(r.dyno)} hp (no nitrous)${r.dynoN ? ` · ${Math.round(r.dynoN)} hp with nitrous` : ''} · boost ${shownPsi(r.spec.boostMax)}/${shownPsi(r.spec.turboPsiMax)} psi (as shown in game)`, '');
-  const g = (id) => $(id).value || '—';
-  L.push('[Game shows]', `Garage HP ${g('gHp')} · Weight ${g('gWeight')} · Class ${g('gClass')} · Grip ${g('gGrip')}`, `Dyno ${g('gDyno')} (no nitrous) · ${g('gDynoN')} (with nitrous) · Rev limiter ${g('gRev')}`, `Best ¼ mile ${g('gEt')} s @ ${g('gTrap')} mph`, `Notes: ${g('gNotes')}`);
-  return L.join('\n');
-}
-$('myExport').addEventListener('click', () => {
-  const r = myCompute();
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([myText()], { type: 'text/plain' }));
-  a.download = `PCR_MyBuild_${r ? 'car' + r.car.id : 'nocar'}.txt`; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+$('list').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const r = lastResults[+(b.dataset.use ?? b.dataset.tuner ?? b.dataset.share)]; if (!r) return;
+  const parts = {}; for (const [s] of SLOTS) { const p = r.parts[s]; if (p && !p.none) parts[s] = { id: p.id, name: p.name }; }
+  if (b.dataset.use != null) {
+    // parts you're swapping out are still yours: move them to "other parts you own"
+    for (const [s] of SLOTS) { const v = S.parts[s]; if (v && (!parts[s] || parts[s].id !== v.id)) { const k = PL.partKey(s, v); if (!S.owned.includes(k)) S.owned.push(k); } }
+    for (const [s, v] of Object.entries(parts)) { const k = PL.partKey(s, v); S.owned = S.owned.filter((x) => x !== k); }
+    S.car = r.car.id; S.parts = parts; S.boost = null; S.tune = r.tune; writeTune(r.tune); $('tuneBox').open = true; changed();
+    $('mine').scrollIntoView({ behavior: 'smooth' }); toast('Loaded into Your build');
+  } else if (b.dataset.tuner != null) location.href = tunerUrl(r.spec, r.tune, r.opts);
+  else shareLink(shareUrl(buildShare(r.car.id, parts, null, r.tune)), 'PCR build');
 });
-$('myCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(myText()); toastMsg('Copied'); } catch (e) { prompt('Copy this:', myText()); } });
-function toastMsg(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastMsg.t); toastMsg.t = setTimeout(() => t.classList.remove('show'), 1800); }
-myRender();
-
 $('goBtn').addEventListener('click', () => {
+  if (S.carMode === 'mine' && !findCar(S.car)) { toast('Pick your car in section 1, or choose "Any car"'); return; }
+  if (S.carMode === 'pick' && !findCar(S.pick)) { toast('Pick a car to search'); return; }
   const btn = $('goBtn'); btn.classList.add('busy'); btn.textContent = 'Searching…';
   $('prog').style.display = 'block'; $('prog').firstElementChild.style.width = '0';
-  const R = restrictions();
-  // run in slices so the progress bar can update
   setTimeout(() => {
     try {
-      const out = PL.plan(DB, R, (f, msg) => { $('prog').firstElementChild.style.width = Math.round(f * 100) + '%'; $('progText').textContent = msg; });
-      render(out);
+      render(PL.plan(DB, restrictions(), (f, msg) => { $('prog').firstElementChild.style.width = Math.round(f * 100) + '%'; $('progText').textContent = msg; }));
       if (matchMedia('(max-width:959px)').matches) $('results').scrollIntoView({ behavior: 'smooth' });
     } catch (e) { $('list').innerHTML = '<div class="empty">Something went wrong: ' + esc(e.message) + '</div>'; }
     btn.classList.remove('busy'); btn.textContent = '⚡ Find best builds'; $('prog').style.display = 'none'; $('progText').textContent = '';
   }, 30);
 });
+
+/* ---------------- target class picker ---------------- */
+$('targetPick').innerHTML = `<button data-v="">Any</button>` + PL.CLASS_LETTERS.map((L) => `<button data-v="${L}" aria-label="Class ${L}">${clsIcon(L, true)}</button>`).join('');
+function paintTarget() {
+  $('targetPick').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === (S.target || ''))));
+  const i = PL.CLASS_LETTERS.indexOf(S.target);
+  $('targetRange').textContent = i < 0 ? 'Any class. Pick one to get the quickest build that stays in it.' : `Class ${S.target}: ${i * 100 + 1}${i === 9 ? ' and up' : '–' + (i + 1) * 100}. Finds the quickest build that stays in this class.`;
+}
+$('targetPick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.target = b.dataset.v; paintTarget(); save(); });
+
+/* ---------------- saved builds ---------------- */
+const SAVED = 'pcr-saved-builds';
+const getSaved = () => { try { return JSON.parse(localStorage.getItem(SAVED) || '[]'); } catch (e) { return []; } };
+const putSaved = (list) => { try { localStorage.setItem(SAVED, JSON.stringify(list)); } catch (e) { toast("Couldn't save: browser storage is full or blocked"); } };
+function renderSaved() {
+  const list = getSaved();
+  $('savedSum').textContent = `Saved builds (${list.length})`;
+  $('savedList').innerHTML = list.length ? list.map((b, i) => {
+    const c = findCar(b.car);
+    const sub = [c ? carLabel(c) : 'Car #' + b.car, b.result, new Date(b.savedAt).toLocaleDateString()].filter(Boolean).join(' · ');
+    return `<div class="saved"><div class="nm"><b>${esc(b.name)} ${clsBadge(b.cls)}</b><small>${esc(sub)}</small></div>
+      <div class="acts"><button class="btn sm primary" data-load="${i}">Load</button><button class="btn sm" data-share="${i}">Share</button><button class="btn sm ghost" data-del="${i}" aria-label="Delete ${esc(b.name)}">Delete</button></div></div>`;
+  }).join('') : '<div class="note">Nothing saved yet. Set up a build and press <b>Save build</b>.</div>';
+}
+function defaultName() {
+  const m = myBuild(); if (!m) return '';
+  const base = m.car.name || 'Car #' + m.car.id;
+  return lastMine ? `${base} ${S.track === 'top' ? lastMine.res.topMph.toFixed(0) + ' mph' : lastMine.res.et.toFixed(2) + 's ' + P.TRACKS[S.track].label}` : base;
+}
+$('mineSave').addEventListener('click', () => {
+  if (!findCar(S.car)) { toast('Pick a car first'); return; }
+  $('saveForm').hidden = false; $('saveName').value = defaultName(); $('saveName').focus(); $('saveName').select();
+});
+$('saveCancel').addEventListener('click', () => { $('saveForm').hidden = true; });
+$('saveName').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('saveOk').click(); if (e.key === 'Escape') $('saveCancel').click(); });
+$('saveOk').addEventListener('click', () => {
+  const name = $('saveName').value.trim(); if (!name) { toast('Give it a name'); return; }
+  const m = myBuild(); if (!m) return;
+  const list = getSaved(); const i = list.findIndex((b) => b.name.toLowerCase() === name.toLowerCase());
+  if (i >= 0 && !confirm(`Replace the saved build "${list[i].name}"?`)) return;
+  const tune = S.tune || (lastMine && lastMine.tune) || null;
+  const entry = { name, savedAt: Date.now(), car: S.car, parts: S.parts, boost: S.boost, tune, track: S.track, cls: PL.classRating(m.spec),
+    result: lastMine ? (S.track === 'top' ? lastMine.res.topMph.toFixed(1) + ' mph' : lastMine.res.et.toFixed(3) + ' s ' + P.TRACKS[S.track].label) : '' };
+  if (i >= 0) list[i] = entry; else list.unshift(entry);
+  putSaved(list); $('saveForm').hidden = true; $('savedBox').open = true; renderSaved(); toast('Build saved');
+});
+$('savedList').addEventListener('click', (e) => {
+  const btn = e.target.closest('button'); if (!btn) return;
+  const list = getSaved(); const i = +(btn.dataset.load ?? btn.dataset.share ?? btn.dataset.del); const b = list[i]; if (!b) return;
+  if (btn.dataset.load != null) {
+    S.car = b.car; S.parts = JSON.parse(JSON.stringify(b.parts || {})); S.boost = b.boost ?? null; S.tune = b.tune || null;
+    if (b.track && P.TRACKS[b.track]) { S.track = b.track; paintTrack(); }
+    writeTune(S.tune); if (S.tune) $('tuneBox').open = true; changed(); toast(`Loaded "${b.name}"`);
+  } else if (btn.dataset.share != null) shareLink(shareUrl(buildShare(b.car, b.parts || {}, b.boost, b.tune)), b.name);
+  else if (confirm(`Delete "${b.name}"?`)) { list.splice(i, 1); putSaved(list); renderSaved(); }
+});
+
+/* ---------------- init ---------------- */
+load();
+if (location.hash.startsWith('#b=')) {
+  try {
+    const o = unb64(location.hash.slice(3));
+    S.car = o.c; S.parts = {}; for (const [k, v] of Object.entries(o.p || {})) S.parts[k] = { id: v[0], name: v[1] };
+    S.boost = o.b ?? null; S.tune = o.t ? { ratios: o.t.slice(0, 6), fd: o.t[6] } : null; S.carMode = 'mine';
+    history.replaceState(null, '', location.pathname); toast('Shared build loaded');
+  } catch (e) { toast("Couldn't read that link"); }
+}
+writeTune(S.tune); if (S.tune) $('tuneBox').open = true;
+paintTrack(); paintCarMode(); paintTarget(); renderSaved(); $('pickWrap').style.display = S.carMode === 'pick' ? '' : 'none';
+changed();
 })();
 </script>
 </body>

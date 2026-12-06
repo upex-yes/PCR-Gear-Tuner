@@ -9,6 +9,7 @@ A gear tuner for *Pixel Car Racer*, built on the game's own drivetrain math. Pic
 * **Real game physics.** RPM, speed, final drive, power curve and drag all use the formulas from the game itself. Tire diameter is gone because PCR doesn't use one. See [docs/GAME_PHYSICS.md](docs/GAME_PHYSICS.md).
 * **Track-aware tuning.** Choose ¼ mile, ½ mile, 1 mile or top speed. The tuner predicts your time and the speed you'll cross the line at.
 * **⚡ Best tune for track** searches 1st gear, gear spacing and final drive for the quickest run.
+* **Launch control setting.** The tuner and planner tell you what RPM to set launch control to for your tune (or that you're better off launching from the rev limiter).
 * **Best final drive** keeps your ratios and finds the quickest final drive for the track.
 * **Target speed** sets the final drive so top gear tops out at a speed you choose.
 * **Run chart.** See RPM vs speed (the shift "sawtooth" over your power band) or speed vs time, with Setup B overlaid.
@@ -28,7 +29,9 @@ Want more control? Use **Auto spacing**. Set 1st gear plus the RPM you shift fro
 
 **[Find the best build →](https://upex-yes.github.io/PCR-Gear-Tuner/planner.html)**
 
-The planner searches every car and performance part in the game (all read from the game's code: 189 cars, 16 engines, 26 turbos and superchargers, and every bolt-on) for the quickest build on a track. Add restrictions like a budget, a dealership region, a drivetrain, a class limit, shop parts only, or keeping the stock engine. Each build comes with its own gear tune, and **Open in tuner** sends the build over for fine-tuning.
+**Your build:** type your car and each part (every field is searchable), set boost and your gear tune, and see garage HP, class, dyno and predicted time. **Share build** gives a link that loads the whole build and tune for someone else. **Open in tuner** sends it over for fine-tuning. Add other parts you own too.
+
+**Find a better build** searches every car and performance part in the game (all read from the game's code: 189 cars, 16 engines, 26 turbos and superchargers, and every bolt-on) for the quickest build on a track. It can stick to your car, count parts you own as free, or use only parts you own. Add restrictions like a budget, a dealership region, a drivetrain, a class limit, shop parts only, or keeping the stock engine. Pick a **target class** (A through X) to get the quickest build that stays in that class. Each result comes with its own gear tune. **Use as my build** loads it back into Your build. **Save build** keeps named builds in your browser to come back to.
 
 ## Help name the cars
 

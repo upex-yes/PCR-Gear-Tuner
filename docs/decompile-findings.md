@@ -88,20 +88,37 @@ What this means for tuning:
 
 ## Validation
 
-Real ¼-mile runs on one car (3,622 hp dyno, 9,300 rev limiter, 1,355 lbs, 31 psi, grip 950, 200 hp nitrous) against the current model:
+### Calibration car: Karmann Ghia, ¼ mile
 
-| Run | Real ET | Model |
+Build: LT5, XR Blower (31 psi as shown), PR X Silver, Hilborn Scoop G, VX Titan, MAXPower Titanium-R, 200 hp nitrous, SF Type R +VX FLUX. That's 1,083 parts HP, 3,595 garage HP, and a dyno of 3,419 hp (3,622 with nitrous), all matched exactly by the model. Weight 1,999 lbs, base grip 1,250, rev limiter 9,300. Instant launches, perfect burnout.
+
+| Run | Real ET | Model | Error |
+|---|---|---|---|
+| No nitrous | 6.369 | 6.30 | −0.07 |
+| 1st 1.20 | 6.727 | 6.60 | −0.13 |
+| 1st 1.75 | 6.250 | 6.28 | +0.03 |
+| 1st 2.10 | 6.370 | 6.49 | +0.12 |
+| FD 3.00 (one frame late, corrected) | 6.497 | 6.46 | −0.04 |
+| FD 4.00 | 6.149 | 6.18 | +0.03 |
+| Planner tune 1.45 / 1.09 / 0.88 / 0.82 / 0.67 / 0.55, FD 3.46 | 6.217 | 6.23 | +0.01 |
+| Spreadsheet tune, FD 4.23 | 6.165 | 6.14 | −0.02 |
+| Very tall 1st (1.15), FD 3.67 | 6.642 | 6.55 | −0.10 |
+| 3.26 / FD 2.20 | 6.283 | 6.15 | −0.13 |
+| Optimizer pick 2.31 / 1.93 / 1.63 / 1.40 / 1.21, FD 2.39 | 6.113 | 6.16 | +0.05 |
+| Documented 5.8 tune 2.95 / 2.32 / 1.91 / 1.58 / 1.34, FD 2.10 (video) | 6.048 | 6.12 | +0.07 |
+
+Average error over these 12 runs is about **0.08 s**, with no systematic bias. Each run is a single attempt, and the same tune varied about 0.07 s between attempts, so the model is close to the limit of what single runs can show. The launch's speed *shape* still differs: in the video, the real car holds its kick speed for about 0.4 s while it scrubs off wheelspin, and the model accelerates sooner. Total times match anyway. Getting under 0.05 s is still in progress.
+
+### Independent check: Miata, 1 mile
+
+A completely separate test that shares nothing with the calibration but the model. The **build planner** chose the car and every part (Miata, 1 mile, $3M budget, shop parts only). The parts were bought in game, and the gears were tuned in the tuner. The car is about 1,900 hp on the dyno, with a 10,600 rev limiter, 2,293 lbs, 27 psi as shown, 200 hp nitrous, tuned 3.25 / 2.11 / 1.49 / 1.18 / 0.96 / 0.80, FD 3.55.
+
+| | Predicted | Real (3rd attempt) |
 |---|---|---|
-| No nitrous | 6.369 | 6.35 |
-| 1st 1.20 | 6.727 | 6.62 |
-| 1st 1.75 | 6.250 | 6.38 |
-| 1st 2.10 | 6.370 | 6.58 |
-| FD 3.00 (one frame late, corrected) | 6.497 | 6.48 |
-| FD 4.00 | 6.149 | 6.26 |
-| Optimizer pick (2.31 / 1.93 / 1.63 / 1.40 / 1.21 / 0.65, FD 2.39) | **6.113** @ 213 mph | 6.25 @ 217 |
-| Five more tunes | 6.13–6.64 | within 0.1 |
+| Time | 19.426 s | **19.421 s** |
+| Trap speed | 257.6 mph | **258 mph** |
 
-With the start position included, average error over 12 real runs is about **0.08 s**, with no systematic bias. The launch's speed *shape* still differs: the real car holds its kick speed for about 0.4 s while it scrubs off wheelspin, and the model accelerates sooner. Total times match, though. Getting under 0.05 s is still in progress. The same tune varied about 0.07 s between attempts, so the model is close to the limit of what can be measured.
+It's one run, and 0.005 s is below what a single run can resolve (one frame is 0.033 s), so it isn't a claim of 0.005 s accuracy. It does show that the parts database, the parts-to-power math, the 745-unit start position and the top-end physics hold up on a different car, power level and track length from the ones they were tuned on.
 
 ## Cars and parts
 
@@ -121,6 +138,7 @@ The full list is in [`data/pcr-db.json`](../data/pcr-db.json).
 
 ## Open questions
 
-* **Trap speeds** come out 4–7 mph high on turbo cars. Something about boost at high speed isn't right yet.
-* **Very short 1st gears** (effective ratio over 2) are still predicted about 0.2 s slow.
-* **The "6.2 s limit" was the track length.** Before the start-position fix, every prediction carried about 0.24 s of track that doesn't exist. The best build now predicts 5.98 s, and the documented 5.8 s Ghia tune predicts 6.12 s against a real 6.048 s run.
+* **The launch shape.** In the video, the car holds its kick speed for about 0.4 s while scrubbing off wheelspin before it pulls. The model accelerates sooner but loses more distance, and the totals come out the same. Finding the exact launch rule would tighten the early part of the run.
+* **The 5.8 s Ghia run.** The documented tune predicts 6.12 s on the calibration car, and a filmed run did 6.048 s. Best-ever runs of 5.8 s on the same build are reported, so up to about 0.2 s is still unexplained, possibly ideal launch inputs the model doesn't capture.
+* **Gearing extremes.** Very short 1st gears (effective ratio over 2) come out about 0.1 s slow, and very tall ones about 0.1 s fast.
+* **Solved: the "6.2 s limit".** It was the track length. Before the start-position fix, every prediction carried about 0.24 s of track that doesn't exist. Trap speeds now match within about 1–2 mph.
