@@ -366,6 +366,7 @@ else { nos_hp = lerp(nos_hp, 0, 0.3); nos_boot = 0 }           // refills +0.1 p
 | Hemi / Hemi 24K | 707 | 7,100 | 0.62 |
 | LT5 | 755 | 7,000 | 0.62 |
 
+- **Intake fitment** (`ob_tune_buttons` Draw_64, garage equip button): when `shop_parttype == "intake"`, an intake with `shop_partweight >= 14` can only be equipped if `0 < car_s[17] <= 55` (the turbo-slot part's weight: superchargers are 53–55 lbs, and the three Reddy gem turbos are 20 lbs). With a heavier turbo or no forced induction the button greys out (`col = 4210752`, `equip = 0`). **[decoded]**
 - **Parts catalog:** `db_shop_items` makes calls to `db_query_insert(table, type, name, float, hp, weight, value, subimage, equiped)`. The `table` is `"shop"` (buyable) or `"items"` (master list), and `hp` is boost psi for turbos, the rev gain for ECUs and the grip for tires. Only **+2STEP** and **FLUX** ECUs have launch control. The full extracted catalog is in this repo at `data/pcr-db.json`.
 
 ---

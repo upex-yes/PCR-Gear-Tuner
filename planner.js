@@ -36,6 +36,15 @@
     };
   }
 
+  /**
+   * Intake fitment (ob_tune_buttons Draw_64, the garage equip button): an intake weighing 14 lbs
+   * or more can only be equipped when the part in the turbo slot weighs 1-55 lbs (superchargers,
+   * plus the 20 lb gem turbos). With a heavier turbo or no forced induction it can't be fitted.
+   */
+  const heavyIntake = (p) => !!(p && !p.none && (p.weight || 0) >= 14);
+  const allowsHeavyIntake = (t) => !!(t && !t.none && (t.weight || 0) > 0 && t.weight <= 55);
+  const intakeFits = (b) => !heavyIntake(b.intake) || allowsHeavyIntake(b.turbo);
+
   /** Garage HP: parts HP plus the turbo's HP stat (rated at the turbo's max psi). */
   function garageHp(spec) {
     const turboHp = spec.turboPsiMax ? Math.min(4000, Math.max(0, Math.round((spec.turboPsiMax - 3) * 0.1360544217687075 * spec.power * 0.55))) : 0;
@@ -194,6 +203,7 @@
 
     const cand = Object.fromEntries(SLOTS.map((s) => [s, allowedParts(db, s, R)]));
     const okBuild = (car, b, spec) =>
+      intakeFits(b) &&
       (R.budget == null || cost(car, b, R.includeCarPrice, R.myCarId) <= R.budget) &&
       (R.maxClass == null || classRating(spec) <= R.maxClass) &&
       (R.maxWeight == null || spec.weight <= R.maxWeight);
@@ -216,6 +226,14 @@
     const fill = Object.fromEntries(SLOTS.map((s) => [s, R.budget != null || R.maxClass != null || R.maxWeight != null ? cand[s][0] : strongest(s)]));
     // with a class cap, pick from more finalists so near-target builds aren't crowded out
 
+    // fill unchosen slots with stand-ins; if the stand-in intake can't fit this turbo, use the best one that can
+    const lightIntake = cand.intake.filter((p) => !heavyIntake(p)).reduce((a, p) => (!a || (R.budget != null ? (p.price || 0) < (a.price || 0) : PERF.intake(p)[0] > PERF.intake(a)[0]) ? p : a), null);
+    const fillIn = (full) => {
+      const intakeChosen = !!full.intake;
+      for (const s of ordered) if (!full[s]) full[s] = fill[s];
+      if (!intakeChosen && !intakeFits(full) && lightIntake) full.intake = lightIntake;
+      return full;
+    };
     // 0) pre-screen: score every car with a greedy build and keep the most promising ones
     if (cars.length > (R.screen ?? 20)) {
       const greedy = (car) => {
@@ -224,7 +242,7 @@
           let bestP = null, bestSc = Infinity;
           for (const p of cand[slot]) {
             const full = { ...b, [slot]: p };
-            for (const s of ordered) if (!full[s]) full[s] = fill[s];
+            fillIn(full);
             const r = quick(car, full);
             if (r && r.sc < bestSc) { bestSc = r.sc; bestP = p; }
           }
@@ -249,7 +267,7 @@
           const b = { ...st.b, [slot]: p };
           // fill unchosen slots with their strongest allowed option for a fair partial score
           const full = { ...b };
-          for (const s of ordered) if (!full[s]) full[s] = fill[s];
+          fillIn(full);
           const r = quick(car, full);
           if (r) next.push({ b, sc: r.sc });
         }
@@ -270,6 +288,7 @@
     // 1b) improve each car's best builds by swapping one part at a time (fixes greedy budget choices)
     const improve = (car, b) => {
       let cur = { ...b }; for (const s2 of ordered) if (!cur[s2]) cur[s2] = cand[s2][0];
+      if (!intakeFits(cur) && lightIntake) cur.intake = lightIntake;
       let best = quick(car, cur); if (!best) return null;
       for (let pass = 0; pass < 4; pass++) {
         let changed = false;
@@ -316,7 +335,7 @@
     return { results: results.slice(0, R.top ?? 10), evaluated: evalCache.size, candidates: Object.fromEntries(SLOTS.map((s) => [s, cand[s].length])) };
   }
 
-  const api = { SLOTS, fullEval, CLASS_LETTERS, classLetter, partKey, buildSpec, classRating, garageHp, cost, plan, allowedParts, makeModelCar, raceOpts };
+  const api = { SLOTS, intakeFits, heavyIntake, allowsHeavyIntake, fullEval, CLASS_LETTERS, classLetter, partKey, buildSpec, classRating, garageHp, cost, plan, allowedParts, makeModelCar, raceOpts };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PCRPlanner = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
