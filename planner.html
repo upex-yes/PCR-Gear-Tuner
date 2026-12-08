@@ -179,6 +179,7 @@ footer a{color:var(--muted)}
 .lcrow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:8px;padding:7px 10px;border-radius:10px;font-size:13px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--accent)}
 .lcrow b{color:var(--text);font-weight:650;font-variant-numeric:tabular-nums}.lcrow small{color:var(--faint);font-size:12px}
 .lcrow.off{border-left-color:var(--line)}
+.fitwarn{margin-top:8px;padding:7px 10px;border-radius:10px;font-size:13px;color:var(--accent2);background:#ff7a1a14;border:1px solid #ff7a1a40}
 .saveform{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.saveform input{flex:1;min-width:180px}.saveform[hidden]{display:none}
 .saved{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #1d2638;flex-wrap:wrap}
 .saved:last-child{border-bottom:0}.saved .nm{flex:1;min-width:160px}.saved .nm b{display:block;font-size:14px;overflow-wrap:anywhere}
@@ -377,7 +378,7 @@ function partItems(slot, q) {
   const strength = (p) => p.hp ?? p.psi ?? p.shot ?? p.rev ?? 0;
   return (DB.parts[slot] || []).filter((p) => ws.every((w) => `${p.name} ${statOf(slot, p)}`.toLowerCase().includes(w)))
     .sort((a, b) => strength(b) - strength(a) || a.price - b.price).slice(0, 60)
-    .map((p) => ({ value: { id: p.id, name: p.name }, title: p.name, sub: `${statOf(slot, p)} · ${p.price ? fmt$(p.price) : 'free'}`, tag: p.inShop ? '' : 'crate' }));
+    .map((p) => ({ value: { id: p.id, name: p.name }, title: p.name, sub: `${statOf(slot, p)} · ${p.price ? fmt$(p.price) : 'free'}`, tag: [p.inShop ? '' : 'crate', slot === 'intake' && PL.heavyIntake(p) ? 'supercharger only' : ''].filter(Boolean).join(' · ') }));
 }
 
 /* ---------------- 1. your build ---------------- */
@@ -439,7 +440,7 @@ function renderMine() {
     `Class <b>${PL.classRating(s)}</b> ${clsBadge(PL.classRating(s))}`, `<b>${s.weight.toLocaleString()}</b> lbs`, `Rev limiter <b>${s.redline.toLocaleString()}</b>`,
     s.turboPsiMax ? `Boost <b>${shownPsi(s.boostMax)}</b> psi` : 'No boost',
   ].filter(Boolean).map((h) => `<span class="chip">${h}</span>`).join('');
-  $('mineSum').innerHTML = `<div class="et" id="mineEt">Working it out…</div><div class="note" id="mineEtNote" style="margin-top:0"></div><div class="derived">${chips}</div><div id="mineLc"></div>`;
+  $('mineSum').innerHTML = `<div class="et" id="mineEt">Working it out…</div><div class="note" id="mineEtNote" style="margin-top:0"></div><div class="derived">${chips}</div>${PL.intakeFits(m.b) ? '' : `<div class="fitwarn">The game won't let you fit the <b>${esc(m.b.intake.name)}</b> ${m.b.turbo ? `with the ${esc(m.b.turbo.name)}` : 'without forced induction'}. Intakes weighing 14 lbs or more need a supercharger.</div>`}<div id="mineLc"></div>`;
   clearTimeout(sumTimer);
   sumTimer = setTimeout(() => {
     const o = driveOpts(s);
