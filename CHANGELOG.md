@@ -1,5 +1,18 @@
 # PCR Gear Tuner – Changelog
 
+## [v4.2.0] – December 10, 2026
+*Tournament odds, rate my run, head to head, and share cards*
+
+### New
+- **Tournament odds** (Race page): your chance of winning each round of a Light, King or Pro tournament, and the whole thing, for your exact build and tune. Pick how consistent your driving is. It also shows how much a zeroed 6th (glitch tune) helps or hurts, with a one-click "Zero 6th" when it helps.
+  - The opponent model was measured in real tournament rounds with the opponent car logged every frame: it's a copy of your car with a random power roll each round, instant shifts at your limiter − 500, and **its time counts from its own launch two frames after the green, so it effectively starts 0.067 s ahead.** That's why you can cross the line first and still lose.
+- **Rate my run** (Race page): enter your real time (and trap speed if you have it) to see how far you are from a clean run and the most likely reasons: launch, tires, nitrous timing or shifting. It also lists what each common mistake costs on your build.
+- **Head to head:** race any preset or saved build in the replay, not just your other setup, with a side-by-side table (time, trap, class, power, weight, shifts) and who wins by how much. Both run with your driving settings.
+- **Share card:** turns your build and tune into an image for Discord or Reddit: car, class, predicted time, gear ratios, final drive, launch settings, parts and the app's link. On a phone it opens the share sheet.
+
+### Fixed
+- The model no longer shifts you into a zeroed 6th gear right before the line.
+
 ## [v4.1.0] – December 10, 2026
 *A race model measured inside the real game*
 

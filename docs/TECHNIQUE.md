@@ -121,11 +121,17 @@ On the launch frame the car gets the kick and nothing else: **[code, runs]**
 Tournaments are always **¼ mile**. They don't race you against a fixed opponent. **The opponent is built from your own car.** **[code]**
 
 ### What the opponent copies from you
-| Copied | Not copied |
+| Copied | Different |
 |---|---|
-| Engine and bolt-on HP | Your wheelspin: **the opponent has perfect traction** |
-| Boost, turbo type, nitrous | Your shifting: it shifts 500 RPM before your limiter, with random delays |
-| Rev limiter, displacement, weight | Your exact gearing: it copies your ratios with **different limits** (below) |
+| Engine and bolt-on HP | Power × (1 + a random roll each round) |
+| Boost, turbo type, nitrous | Its launch: its own random burnout sets its kick (88–100%) |
+| Rev limiter, displacement, weight | Shifting: once RPM sits at your limiter − 500 for a rolled 0–3 frames, and **instantly** (no lost frame) |
+| Grip and wheelspin in 1st | From 2nd gear up it skips one of the wheelspin penalties |
+| Gearing | Same ratios, but with **different limits** (below) |
+
+Measured in real Pro tournament rounds with every frame of the opponent logged: **[runs]**
+- **Its time is counted from its own launch, two frames after the green.** You're timed from the green. So it effectively starts **0.067 s ahead**, and you can cross the line first and still lose. That happened in our test final: 6.361 against its 6.312 on the board, though it physically crossed later.
+- It hits nitrous before the green too (about 246 of a 250 shot at launch).
 
 ### The power roll
 Each round, the opponent's power is multiplied by `1 + r`, with r rolled once per round: **[code]**
@@ -139,7 +145,7 @@ Each round, the opponent's power is multiplied by `1 + r`, with r rolled once pe
 Early rounds are easy, but **a Pro final can give the opponent 3% more power than you.**
 
 ### Why a fast car can still lose
-Your car is quick partly because you launch it well. The opponent has **the same power and weight with no wheelspin at all**, so your launch losses are exactly what it doesn't have. A car that runs 6.0 s for you can still lose to a copy of itself. Gearing for your own launch doesn't help here; gearing against the opponent does.
+The opponent is your own car with instant shifts and a 0.067 s head start on the clock. Late rounds can give it more power than you. A car that runs 6.36 s for you can lose a Pro final to a copy of itself running 6.31. The tuner's **Tournament odds** card (on the Race page) simulates every round for your exact build and tune.
 
 ### How the opponent's gearing differs
 The opponent copies your ratios and FD, but clamps them: **[code]**
@@ -159,7 +165,7 @@ The opponent copies your ratios and FD, but clamps them: **[code]**
 ### Glitch tunes: how they work
 A "glitch tune" sets **6th gear to (nearly) zero**:
 - **You** finish the ¼ mile in 5th and never touch 6th.
-- **The opponent's** 6th is clamped up to an effective 0.25, which is far too tall. When it shifts into 6th (500 RPM before the limiter in 5th), RPM collapses and it stops accelerating.
+- **The opponent's** 6th is clamped up to an effective 0.25, which is far too tall. When it shifts into 6th (500 RPM before the limiter in 5th), RPM collapses to about 3,000 and it stops accelerating. It drops back to 5th about 20 frames later. **[runs]**
 - The same idea works with the final drive. Set it under 2 and the opponent's is raised to 2, making all its gears shorter. It reaches the limiter, and its dead 6th, sooner.
 
 The documented "5.8 tune" for the Karmann Ghia (2.95 / 2.32 / 1.91 / 1.58 / 1.34 / **0**, FD 2.10) has exactly this zeroed 6th.
@@ -169,7 +175,7 @@ To build one:
 2. Set 6th to the minimum.
 3. Check in the tuner that you finish in 5th: the result card shows "Finishes in".
 
-These rules are read from the code but not yet timed in a real tournament. If you try one, the round-by-round results would be worth sharing.
+In our logged Pro rounds with a zeroed 6th, the opponent shifted into the dead gear just before the line. A glitch tune helps most when your gearing makes the opponent reach the 5th-gear limiter well before the finish. The Tournament odds card shows the difference for your tune. **[runs, model]**
 
 ---
 

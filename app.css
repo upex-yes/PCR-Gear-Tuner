@@ -273,3 +273,7 @@ footer a{color:var(--muted)}
   .carbar .res b{font-size:18px}
   .carbar .go{display:none}
 }
+
+.verdict{border-radius:12px;padding:10px 12px;border:1px solid var(--line2);background:var(--card2);font-size:14px;line-height:1.45}
+.verdict.good{border-color:#2ecc7155}.verdict.ok{border-color:#f5b04155}.verdict.bad{border-color:#e74c3c55}
+.hint{font-size:13px;line-height:1.45;margin:6px 0;padding-left:10px;border-left:2px solid var(--accent)}

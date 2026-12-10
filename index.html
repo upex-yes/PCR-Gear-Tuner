@@ -214,6 +214,15 @@
     <div class="cols" style="margin-top:16px">
       <div class="stack">
         <div class="card" id="raceResult"></div>
+        <div class="card" id="h2hCard" hidden><h2>Head to head</h2><div id="h2hBody"></div></div>
+        <div class="card" id="rateCard">
+          <h2><svg class="ico"><use href="#i-play"/></svg>Rate my run</h2>
+          <div class="row" style="margin-top:0;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <div class="field" style="margin:0"><label for="rateTime">Your time (s)</label><input id="rateTime" type="number" inputmode="decimal" step="0.001" min="1" placeholder="e.g. 6.361"></div>
+            <div class="field" style="margin:0"><label for="rateTrap" id="rateTrapLbl">Trap speed (optional)</label><input id="rateTrap" type="number" inputmode="decimal" step="0.1" min="1"></div>
+          </div>
+          <div id="rateBody"></div>
+        </div>
         <div class="card">
           <h2>Speed vs time</h2>
           <div class="chartbox" style="margin-top:0"><canvas id="timeChart" aria-label="Speed vs time chart"></canvas><div class="tip" id="timeTip"></div><div class="legend" id="timeLegend"></div></div>
@@ -221,11 +230,20 @@
       </div>
       <div class="stack">
         <div class="card" id="shiftCard"></div>
+        <div class="card" id="tournCard">
+          <h2><svg class="ico"><use href="#i-flag"/></svg>Tournament odds</h2>
+          <div class="row" style="margin-top:0;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <div class="field" style="margin:0"><label>League</label><div class="seg" id="tLeague" role="group" aria-label="League"></div></div>
+            <div class="field" style="margin:0"><label for="tSkill">Your driving</label><select id="tSkill"><option value="0.01">Near perfect (±0.01 s)</option><option value="0.03">Good (±0.03 s)</option><option value="0.06">Casual (±0.06 s)</option></select></div>
+          </div>
+          <div id="tournBody"></div>
+        </div>
         <div class="card">
           <h2>Take it with you</h2>
           <div class="row" style="margin-top:0">
             <button class="btn primary" id="shareBtn"><svg><use href="#i-share"/></svg>Share build + tune</button>
             <button class="btn" id="saveBtn2"><svg><use href="#i-save"/></svg>Save</button>
+            <button class="btn" id="cardBtn"><svg><use href="#i-share"/></svg>Share card (image)</button>
             <button class="btn ghost" id="exportBtn">Export .txt</button>
           </div>
           <p class="note">A share link opens this exact car, parts, tune and driving setup.</p>

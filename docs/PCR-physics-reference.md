@@ -418,6 +418,15 @@ In tournaments (`global.tournament_mode == 1`) the opponent is **built from your
 | king | −0.25 … −0.05 | −0.15 … 0 | −0.09 … +0.02 |
 | pro | −0.19 … −0.09 | −0.10 … 0 | −0.06 … +0.03 |
 
+**Measured in real tournament rounds (v4.2), opponent logged every frame:**
+- Power: the model's engine matches the opponent's `hp` within 0.2% with `power × (1 + roll)`.
+- Launch: moves on frame 2 after the green; kick `hp × 40 × heat factor` (0.90 and 1.00 seen, from its random burnout); boost × 0.6 like a clutch drop; nitrous already at ~246/250.
+- Traction: same `no_traction` / `current_car_xpos` build-up as the player; it skips the −0.125 traction-recovery penalty (best fit; the 1st-gear wheelspin scrub still applies).
+- Shifting: instant (drive continues through the shift frame); after RPM has been ≥ REV_LIMIT − 500 for `difficulty_offset_shift` frames (1–2 seen). Boost path as the player (×0.1 then rebuild).
+- Dead gear: from a 0.25 6th it drops back to 5th about 20–25 frames later.
+- **Displayed time = its crossing time minus 2 frames** (counted from its own launch). The winner is decided on displayed times, so it effectively starts 0.067 s ahead.
+- Model vs logged rounds: 6.403 vs 6.438 and 6.343 vs 6.312. The quarterfinal model median (6.595) sits between two real Pro quarterfinals (6.570, 6.646).
+
 Consequence: you're racing a near-copy of your own car with perfect traction. A tune that's only fast because of your own launch and shifting can lose, and a tune with a near-zero 6th gear (clamped to 0.25 for the opponent) leaves the opponent stuck in a dead top gear (the "glitch tune").
 
 ## 16. Measured in the real game (v4.1) **[verified per frame]**
