@@ -57,12 +57,12 @@ What this means for tuning:
 
 ## Traction and wheelspin
 
-* While the tires slip, the car **covers less ground** (distance × traction) and **loses speed every frame**. The loss is up to 0.45 internal units from slip, plus 0.125 more whenever traction is below 1.
-* Grip recovers faster at high RPM in 1st, and much faster from 2nd gear on.
-* **A 1st gear with an effective ratio under 2.5** (ratio × (FD+0.01)/3.55) triggers an extra 1st-gear grip rule that also scrubs speed in every gear while traction recovers.
-* Above 180 mph, grip is forced to full.
+* **Wheelspin costs speed, not distance.** The code appears to scale distance by traction, but two filmed runs (a 6.048 s Ghia run and the 5.796 s world record) both get full distance for their speed: integrating the HUD speed lands exactly on the finish line.
+* What really happens after the kick: **speed holds for a couple of frames, then drive builds back to full over a few more.** The model does this for hard launches (HP + TQ at launch above about 4,500), with a weaker version for less powerful cars and a longer one for low-grip cars.
+* **The weight factor only applies once traction has hooked up**, exactly as the code says. Heavy cars launch harder than their weight suggests. This was confirmed against 19 community runs on cars from 1,900 to 5,200 lbs.
+* Grip recovers faster at high RPM in 1st, and much faster from 2nd gear on. Above 180 mph, grip is forced to full.
 
-**What the real runs showed:** on a ~3,600 hp car, an **effective 1st gear around 1.6–1.9** was quickest. Taller 1st gears spend too long slipping and scrubbing. Shorter ones waste the launch kick on the limiter.
+**What the real runs showed:** on a ~3,600 hp car, an **effective 1st gear around 1.6–2.2** is quickest. The world-record car runs 2.19 and shifts to 2nd at 81 mph.
 
 ## Nitrous
 
@@ -94,20 +94,61 @@ Build: LT5, XR Blower (31 psi as shown), PR X Silver, Hilborn Scoop G, VX Titan,
 
 | Run | Real ET | Model | Error |
 |---|---|---|---|
-| No nitrous | 6.369 | 6.30 | −0.07 |
-| 1st 1.20 | 6.727 | 6.60 | −0.13 |
-| 1st 1.75 | 6.250 | 6.28 | +0.03 |
-| 1st 2.10 | 6.370 | 6.49 | +0.12 |
-| FD 3.00 (one frame late, corrected) | 6.497 | 6.46 | −0.04 |
-| FD 4.00 | 6.149 | 6.18 | +0.03 |
-| Planner tune 1.45 / 1.09 / 0.88 / 0.82 / 0.67 / 0.55, FD 3.46 | 6.217 | 6.23 | +0.01 |
-| Spreadsheet tune, FD 4.23 | 6.165 | 6.14 | −0.02 |
-| Very tall 1st (1.15), FD 3.67 | 6.642 | 6.55 | −0.10 |
-| 3.26 / FD 2.20 | 6.283 | 6.15 | −0.13 |
-| Optimizer pick 2.31 / 1.93 / 1.63 / 1.40 / 1.21, FD 2.39 | 6.113 | 6.16 | +0.05 |
-| Documented 5.8 tune 2.95 / 2.32 / 1.91 / 1.58 / 1.34, FD 2.10 (video) | 6.048 | 6.12 | +0.07 |
+| No nitrous | 6.369 | 6.32 | −0.05 |
+| 1st 1.20 | 6.727 | 6.78 | +0.06 |
+| 1st 1.75 | 6.250 | 6.19 | −0.06 |
+| 1st 2.10 | 6.370 | 6.41 | +0.04 |
+| FD 3.00 (one frame late, corrected) | 6.497 | 6.63 | +0.14 |
+| FD 4.00 | 6.149 | 6.12 | −0.03 |
+| Planner tune 1.45 / 1.09 / 0.88 / 0.82 / 0.67 / 0.55, FD 3.46 | 6.217 | 6.24 | +0.02 |
+| Spreadsheet tune, FD 4.23 | 6.165 | 6.07 | −0.09 |
+| Very tall 1st (1.15), FD 3.67 | 6.642 | 6.73 | +0.09 |
+| 3.26 / FD 2.20 | 6.283 | 6.09 | −0.19 |
+| Optimizer pick 2.31 / 1.93 / 1.63 / 1.40 / 1.21, FD 2.39 | 6.113 | 6.14 | +0.03 |
+| Documented 5.8 tune 2.95 / 2.32 / 1.91 / 1.58 / 1.34, FD 2.10 (video) | 6.048 | 6.08 | +0.03 |
 
-Average error over these 12 runs is about **0.08 s**, with no systematic bias. Each run is a single attempt, and the same tune varied about 0.07 s between attempts, so the model is close to the limit of what single runs can show. The launch's speed *shape* still differs: in the video, the real car holds its kick speed for about 0.4 s while it scrubs off wheelspin, and the model accelerates sooner. Total times match anyway. Getting under 0.05 s is still in progress.
+RMS error over these 12 runs is **0.08 s**, with no bias. Each run is a single attempt, and the same tune varied about 0.07 s between attempts. The filmed run (6.048 s) is predicted within 0.03 s.
+
+### Community runs (PCR Discord tuning forum), 11 cars
+
+Tunes and result screens posted by top players. Parts are the forum's pinned max-parts list unless noted; every build reproduces the class in its screenshot (within the ride-height term). These are personal bests, so a clean-run model should land slightly slower.
+
+| Build | Weight (lbs) | Player | Real | Model | Error |
+|---|---|---|---|---|---|
+| Peugeot 205 GTI, LT5 | 2,072 | Cruiser | 5.830 | 5.94 | +0.11 |
+| Karmann Ghia, LT5 | 1,943 | Cruiser | 5.826 | 5.95 | +0.12 |
+| Dodge Charger (Hellcat), stock engine | 4,718 | Cruiser | 5.930 | 6.07 | +0.14 |
+| Karmann Ghia, Hemi | 1,943 | mowonkey | 5.982 | 5.99 | +0.01 |
+| Lexus LFA, stock engine | 3,706 | Sadderslit | 6.015 | 6.19 | +0.17 |
+| GT-R R35 Nismo, stock engine | 3,983 | mowonkey | 6.028 | 6.07 | +0.04 |
+| Karmann Ghia, FR9 | 1,943 | mowonkey | 6.099 | 6.12 | +0.02 |
+| Karmann Ghia, LS | 1,943 | mowonkey | 6.132 | 6.23 | +0.10 |
+| BMW M5 F90, stock engine | 3,703 | Sadderslit | 6.146 | 6.03 | −0.12 |
+| Toyota Supra A80, stock engine | 3,331 | Cruiser | 6.224 | 6.38 | +0.16 |
+| Ford GT, stock engine | 3,628 | Sadderslit | 6.234 | 6.39 | +0.15 |
+| Jaguar F-Type R, stock engine | 4,231 | Sadderslit | 6.300 | 6.17 | −0.13 |
+| Nissan Skyline R34, stock engine | 3,399 | Sadderslit | 6.408 | 6.51 | +0.10 |
+| Karmann Ghia, LSX | 1,943 | mowonkey | 6.451 | 6.41 | −0.04 |
+| Karmann Ghia, SR20 | 1,943 | mowonkey | 6.505 | 6.79 | +0.28 |
+| Mazda RX-7 FD, stock engine | 2,543 | Sadderslit | 6.595 | 6.53 | −0.06 |
+| Peugeot 205 GTI, K20 | 2,072 | mowonkey | 6.698 | 6.53 | −0.17 |
+| Toyota Alphard, stock engine | 5,249 | Cruiser | 6.944 | 7.03 | +0.09 |
+| Toyota Prius, stock engine | 3,185 | Cruiser | 7.179 | 7.37 | +0.19 |
+| Mitsubishi Eclipse ($152K tournament build) | 3,335 | Leto | 8.942 | 9.10 | +0.16 |
+
+RMS **0.13 s**; the model is on average about 0.06 s slower than these personal bests. Before this data the model ran 0.2–0.4 s slow on every heavy car. Fitting it confirmed the decoded rule that the weight factor (like drag) only applies once traction has fully hooked up.
+
+### World records (Speedrun.com, video-verified)
+
+The model's best possible build for each track, against the verified records:
+
+| Track | Record | Model's best build |
+|---|---|---|
+| ¼ mile | 5.796 s (Peugeot 205 GTI, class X 1158) | 5.928 s (the same car, same garage HP, weight and class) |
+| ½ mile | 10.101 s | 10.145 s |
+| 1 mile | 17.771 s | 17.767 s |
+
+The ¼-mile record was analysed frame by frame: see `docs/runs/` and §6d of the [physics reference](PCR-physics-reference.md). The ½ and 1-mile in-game leaderboards contain impossible times (a 6.033 s ½ mile), most likely runs from shorter tracks posted to the wrong board.
 
 ### Independent check: Miata, 1 mile
 
@@ -136,9 +177,20 @@ The full list is in [`data/pcr-db.json`](../data/pcr-db.json).
 * Boost and launch-control RPM are tuning sliders. Only the **+2STEP** and **FLUX** ECUs have launch control.
 * **Class rating** = round(HP × 0.26 + (rev limiter − 7,000) × 0.057 + nitrous × 0.15 + garage grip × 0.0095 + ride height × 2).
 
+## Tournaments
+
+Tournament opponents are **a copy of your own car**: your engine and bolt-on HP, your boost, turbo type, nitrous, rev limiter, weight and your gear ratios. The differences:
+
+* **Their power is rolled each round:** quarterfinal −30% to 0% (light) down to −19 to −9% (pro). By the final it's up to +2% (light/king) or **+3% (pro)** more than yours.
+* **They have perfect traction**: no wheelspin at all.
+* **Their gears are clamped differently:** final drive 2–6, and the effective ratios have minimums of 2 / 1.5 / 1 / 0.75 / 0.5 / 0.25.
+* They shift at 500 RPM below your limiter, with random delays.
+
+This is why a quick car can still lose a tournament: the opponent has your power with no wheelspin. It's also how "glitch tunes" work. A near-zero 6th gear is clamped up to 0.25 for the opponent, which then shifts into a dead gear and stops accelerating, while you finish the ¼ mile in 5th.
+
 ## Open questions
 
-* **The launch shape.** In the video, the car holds its kick speed for about 0.4 s while scrubbing off wheelspin before it pulls. The model accelerates sooner but loses more distance, and the totals come out the same. Finding the exact launch rule would tighten the early part of the run.
-* **The 5.8 s Ghia run.** The documented tune predicts 6.12 s on the calibration car, and a filmed run did 6.048 s. Best-ever runs of 5.8 s on the same build are reported, so up to about 0.2 s is still unexplained, possibly ideal launch inputs the model doesn't capture.
-* **Gearing extremes.** Very short 1st gears (effective ratio over 2) come out about 0.1 s slow, and very tall ones about 0.1 s fast.
-* **Solved: the "6.2 s limit".** It was the track length. Before the start-position fix, every prediction carried about 0.24 s of track that doesn't exist. Trap speeds now match within about 1–2 mph.
+* **The last 0.125 s of the ¼-mile record.** The model's best build for the record car (same parts, same class) runs 5.928 s against 5.796 s. From 1 s on, the speeds match within 2–4 mph, but the real car pulls harder in 2nd gear right after the shift, while boost is still rebuilding. The record car is front-wheel drive; the calibration cars are rear-wheel drive.
+* **The launch rule itself.** The hold-and-ramp after the kick is measured from video, not found in the code. The decoded distance formula would discount distance during wheelspin, but real runs show no discount.
+* **The 5.8 s Ghia, narrowed.** With the launch fix, the documented tune predicts 6.06 s (filmed: 6.048), and the model's best tune for that build is about 5.93 s. The remaining ~0.13 s matches the ¼-mile record gap, so it's probably the same missing effect.
+* **Solved: the "6.2 s limit".** It was the track length: cars start 745 units down the strip.

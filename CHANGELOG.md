@@ -1,5 +1,33 @@
 # PCR Gear Tuner – Changelog
 
+## [v4.0.0] – December 9, 2026
+*One app: presets, garage, tune and race*
+
+### New
+- **One app instead of two pages.** Presets, Garage, Tune and Race share one car, so a build flows straight into the tuner and the race with no hand-off. Your car, class and predicted time stay visible in a bar at the top. On phones the sections are tabs along the bottom.
+- **Presets:** one-click builds that set up the car, parts, boost, tune and driving settings.
+  - **Proven tunes:** the ¼-mile world-record build plus 20+ tunes from the official PCR Discord tuning forum, with their real times and credit to their authors.
+  - The quickest build in every class (A–X) for the ¼, ½ and 1 mile.
+  - Budget tournament setups from the Discord and glitch-tuned tournament cars, budget builds from $250K to $10M, and top-speed builds including a 400 mph drafting car.
+- **Garage:** your car on a lift using the game's own sprite, with stat bars, class and dyno. Searchable car and part lists show sprites, there's a dyno-numbers mode for any car, and saved builds and share links work as before.
+- **Race replay:** watch your run against the world record or your other setup. **How to drive it** lists the burnout, launch control RPM, nitrous timing and every shift point for the run.
+- **Drafting:** a top-speed option for street runs behind another car. The game adds up to +0.8 to the drag factor, and **400 mph is its hard speed cap**.
+- The car naming page is gone now that every car is named.
+
+### Model
+- **Launch fixed against real video:** wheelspin costs speed, not distance. After the kick, speed holds for a few frames and drive builds back over about 10 frames, matching two frame-by-frame videos including the 5.796 s ¼-mile record. Low-grip cars take proportionally longer to hook up.
+- **Ride height** is maxed by default in builds. It raises the aero ceiling and matches the record car's class (1158) and 266 mph garage speed exactly.
+- **Weight factor only once traction hooks up** (decoded rule, now confirmed): heavy cars were 0.2–0.4 s too slow before.
+- Validation: 12 real runs at 0.08 s RMS, and 20 community personal bests on 11 cars at 0.13 s RMS.
+- Respects the game's intake rule: heavy intakes (scoops, barrels) only fit with a supercharger.
+
+### Docs
+- **Driving guides** (quick and complete): burnout, staging, nitrous, launch control, shifting, gearing, building, tournaments and drafting.
+- **Tournament opponents decoded:** a copy of your car with perfect traction, a per-round power roll (up to +3% in a Pro final) and differently clamped gears, which is how glitch tunes work.
+- World-record run speed trace in `docs/runs/`.
+
+---
+
 ## [v3.3.0] – December 6, 2026
 *Your build, saved builds, target class, launch control*
 

@@ -1,0 +1,611 @@
+{
+ "source": "Official Pixel Car Racer Discord, tuning forum (exported December 9, 2026). Gear ratios read off the posted screenshots; real times from the posted result screens. Parts: 'max' is the forum's pinned max-parts list (Reddy T60D Diamond, PR X Black, Hilborn Scoop, VX Concept X, Short Pipe (Hood), Demon 250 Shot, SF Type R +VX FLUX); every max build reproduces the class shown in its screenshot. Credits are the in-game names on the result screens, or the Discord poster.",
+ "maxParts": {
+  "turbo": 27,
+  "intercooler": 13,
+  "intake": 12,
+  "pistons": 8,
+  "exhaust": 48,
+  "nos": 7,
+  "ecu": 8
+ },
+ "tunes": [
+  {
+   "id": "c-205-lt5",
+   "cat": "record",
+   "car": 140,
+   "engine": "LT5",
+   "parts": "max",
+   "g": [
+    2.96,
+    2.32,
+    1.89,
+    1.58,
+    1.36,
+    0,
+    2.1
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 5.83,
+    "trap": 217
+   },
+   "cls": 1156,
+   "credit": "Cruiser",
+   "title": "Peugeot 205 GTI · LT5",
+   "note": "The FWD LT5 tune. Launch control 8,500 rpm, ride height −4.5 in. 5-gear tune: never shift into 6th."
+  },
+  {
+   "id": "c-ghia-lt5",
+   "cat": "record",
+   "car": 93,
+   "engine": "LT5",
+   "parts": "max",
+   "g": [
+    2.95,
+    2.32,
+    1.91,
+    1.58,
+    1.34,
+    0,
+    2.1
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 5.826,
+    "trap": 217
+   },
+   "cls": 1156,
+   "credit": "Cruiser",
+   "title": "Karmann Ghia · LT5",
+   "note": "The RWD LT5 tune. Launch control 8,500 rpm, ride height −4.5 in. 5-gear tune."
+  },
+  {
+   "id": "c-charger",
+   "cat": "record",
+   "car": 114,
+   "engine": null,
+   "parts": "max",
+   "g": [
+    2.81,
+    2.32,
+    1.95,
+    1.66,
+    1.46,
+    0,
+    2.21
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 5.93,
+    "trap": 210
+   },
+   "cls": 1154,
+   "credit": "Cruiser",
+   "title": "Dodge Charger (Hellcat) · stock engine",
+   "note": "No engine swap needed. Launch control 9,000 rpm, ride height −4.5 in. 5-gear tune."
+  },
+  {
+   "id": "c-ghia-hemi",
+   "cat": "record",
+   "car": 93,
+   "engine": "Hemi",
+   "parts": "max",
+   "g": [
+    2.77,
+    2.08,
+    1.69,
+    1.39,
+    1.15,
+    0,
+    2.58
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 5.982,
+    "trap": 215
+   },
+   "cls": 1122,
+   "credit": "mowonkey",
+   "title": "Karmann Ghia · Hemi",
+   "note": "Launch control at peak torque + 300 rpm."
+  },
+  {
+   "id": "c-lfa",
+   "cat": "record",
+   "car": 101,
+   "engine": null,
+   "parts": "max",
+   "g": [
+    2.67,
+    2.16,
+    1.77,
+    1.5,
+    1.27,
+    0,
+    2.63
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 6.015,
+    "trap": 210
+   },
+   "cls": 1042,
+   "credit": "Sadderslit",
+   "title": "Lexus LFA · stock engine",
+   "note": "Launch control 9,400 rpm, ride height −1.5 in. 5-gear tune."
+  },
+  {
+   "id": "c-nismo",
+   "cat": "record",
+   "car": 95,
+   "engine": null,
+   "parts": "max",
+   "g": [
+    3.64,
+    2.56,
+    2.1,
+    1.78,
+    1.51,
+    1.34,
+    2.46
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 6.028,
+    "trap": null
+   },
+   "cls": 1074,
+   "credit": "mowonkey",
+   "title": "GT-R R35 Nismo · stock engine",
+   "note": "AWD. Neutral launch with nitrous."
+  },
+  {
+   "id": "c-ghia-fr9",
+   "cat": "record",
+   "car": 93,
+   "engine": "FR9",
+   "parts": "max",
+   "g": [
+    2.77,
+    2.15,
+    1.64,
+    1.31,
+    1.13,
+    0,
+    2.58
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 6.099,
+    "trap": 211
+   },
+   "cls": 1071,
+   "credit": "mowonkey",
+   "title": "Karmann Ghia · FR9",
+   "note": ""
+  },
+  {
+   "id": "c-ghia-ls",
+   "cat": "record",
+   "car": 93,
+   "engine": "LS",
+   "parts": "max",
+   "g": [
+    2.77,
+    2.15,
+    1.64,
+    1.37,
+    1.19,
+    0,
+    2.58
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 6.132,
+    "trap": 213
+   },
+   "cls": 966,
+   "credit": "mowonkey",
+   "title": "Karmann Ghia · LS",
+   "note": ""
+  },
+  {
+   "id": "c-m5",
+   "cat": "record",
+   "car": 121,
+   "engine": null,
+   "parts": "max",
+   "g": [
+    2.26,
+    1.77,
+    1.43,
+    1.2,
+    1.01,
+    0,
+    3.25
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 6.146,
+    "trap": 207.5
+   },
+   "cls": 1060,
+   "credit": "Sadderslit",
+   "title": "BMW M5 F90 · stock engine",
+   "note": "AWD. 5-gear tune: never shift into 6th."
+  },
+  {
+   "id": "c-supra",
+   "cat": "record",
+   "car": 34,
+   "engine": null,
+   "parts": "max",
+   "g": [
+    3.1,
+    2.43,
+    2.0,
+    1.63,
+    1.37,
+    1.16,
+    2.73
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 6.224,
+    "trap": 207
+   },
+   "cls": 919,
+   "credit": "Cruiser",
+   "title": "Toyota Supra A80 · stock engine",
+   "note": ""
+  },
+  {
+   "id": "c-fordgt",
+   "cat": "record",
+   "car": 186,
+   "engine": null,
+   "parts": "max",
+   "g": [
+    2.07,
+    1.64,
+    1.32,
+    1.09,
+    0.92,
+    0,
+    3.55
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 6.234,
+    "trap": 203.8
+   },
+   "cls": 1003,
+   "credit": "Sadderslit",
+   "title": "Ford GT · stock engine",
+   "note": "Launch control 9,000 rpm, ride height −2.5 in. 5-gear tune."
+  },
+  {
+   "id": "c-ftype",
+   "cat": "record",
+   "car": 115,
+   "engine": null,
+   "parts": "max",
+   "g": [
+    2.73,
+    2.12,
+    1.69,
+    1.39,
+    1.15,
+    0,
+    2.88
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 6.3,
+    "trap": 203.8
+   },
+   "cls": 1016,
+   "credit": "Sadderslit",
+   "title": "Jaguar F-Type R · stock engine",
+   "note": "AWD. 5-gear tune."
+  },
+  {
+   "id": "c-r34",
+   "cat": "record",
+   "car": 6,
+   "engine": null,
+   "parts": "max",
+   "g": [
+    2.47,
+    1.93,
+    1.54,
+    1.27,
+    1.07,
+    0.91,
+    3.9
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 6.408,
+    "trap": 202
+   },
+   "cls": 848,
+   "credit": "Sadderslit",
+   "title": "Nissan Skyline R34 · stock engine",
+   "note": "AWD."
+  },
+  {
+   "id": "c-ghia-lsx",
+   "cat": "record",
+   "car": 93,
+   "engine": "LSX",
+   "parts": "max",
+   "g": [
+    2.77,
+    2.08,
+    1.69,
+    1.39,
+    1.16,
+    0,
+    2.58
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 6.451,
+    "trap": 198
+   },
+   "cls": 1017,
+   "credit": "mowonkey",
+   "title": "Karmann Ghia · LSX",
+   "note": ""
+  },
+  {
+   "id": "c-ghia-sr20",
+   "cat": "record",
+   "car": 93,
+   "engine": "SR20",
+   "parts": "max",
+   "g": [
+    2.65,
+    1.99,
+    1.59,
+    1.33,
+    1.14,
+    0,
+    3.0
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 6.505,
+    "trap": 207
+   },
+   "cls": 770,
+   "credit": "mowonkey",
+   "title": "Karmann Ghia · SR20 / 1JZ",
+   "note": "The same tune works for the 1JZ."
+  },
+  {
+   "id": "c-rx7",
+   "cat": "record",
+   "car": 36,
+   "engine": null,
+   "parts": "max",
+   "g": [
+    2.4,
+    1.89,
+    1.56,
+    1.31,
+    1.11,
+    0.94,
+    3.69
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 6.595,
+    "trap": 197.6
+   },
+   "cls": 802,
+   "credit": "Sadderslit",
+   "title": "Mazda RX-7 FD · stock engine",
+   "note": "Also works for the FB and FC RX-7 and the RX-8."
+  },
+  {
+   "id": "c-205-2ar",
+   "cat": "record",
+   "car": 140,
+   "engine": "2AR",
+   "parts": "max",
+   "g": [
+    2.78,
+    2.28,
+    1.96,
+    1.67,
+    1.34,
+    1.13,
+    3.09
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 6.698,
+    "trap": 203
+   },
+   "cls": 719,
+   "credit": "mowonkey",
+   "title": "Peugeot 205 GTI · 2AR (also K20 / Spoon)",
+   "note": "One tune for the small engines. The posted run (class 719) matches the 2AR."
+  },
+  {
+   "id": "c-alphard",
+   "cat": "record",
+   "car": 180,
+   "engine": null,
+   "parts": "max",
+   "g": [
+    3.55,
+    2.64,
+    2.09,
+    1.71,
+    1.42,
+    0,
+    2.57
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 6.944,
+    "trap": 183
+   },
+   "cls": 780,
+   "credit": "Cruiser",
+   "title": "Toyota Alphard · stock engine",
+   "note": "The AWD minivan. 5-gear tune."
+  },
+  {
+   "id": "c-prius",
+   "cat": "record",
+   "car": 69,
+   "engine": null,
+   "parts": "max",
+   "g": [
+    3.45,
+    2.66,
+    2.11,
+    1.73,
+    1.44,
+    0,
+    2.61
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 7.179,
+    "trap": 187
+   },
+   "cls": 633,
+   "credit": "Cruiser",
+   "title": "Toyota Prius · stock engine",
+   "note": "Yes, the Prius. 5-gear tune."
+  },
+  {
+   "id": "c-22b-f1x",
+   "cat": "record",
+   "car": 83,
+   "engine": "F1X",
+   "parts": "max",
+   "g": [
+    3.66,
+    2.75,
+    2.21,
+    1.81,
+    1.54,
+    1.34,
+    2.42
+   ],
+   "track": "quarter",
+   "real": null,
+   "cls": 1018,
+   "credit": "Cruiser",
+   "title": "Subaru 22B · F1X (AWD)",
+   "note": "Cruiser's official F1X 22B tune. No time posted."
+  },
+  {
+   "id": "c-tourn-m5",
+   "cat": "tournament",
+   "car": 121,
+   "engine": null,
+   "parts": {
+    "intake": 4,
+    "exhaust": 22,
+    "pistons": 2,
+    "ecu": 5,
+    "intercooler": 3,
+    "turbo": 10,
+    "nos": 2
+   },
+   "g": [
+    3.13,
+    2.34,
+    1.9,
+    1.54,
+    1.27,
+    1.06,
+    3.22
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 7.0,
+    "trap": null,
+    "approx": true
+   },
+   "cls": 801,
+   "credit": null,
+   "title": "Pro League · BMW M5 F90",
+   "sub": "$772K budget tournament build",
+   "note": "Runs a consistent 7.0 s with a neutral launch. Semi Slicks and Vortex Reds complete the build."
+  },
+  {
+   "id": "c-tourn-eclipse",
+   "cat": "tournament",
+   "car": 87,
+   "engine": null,
+   "parts": {
+    "intake": 1,
+    "exhaust": 22,
+    "pistons": 3,
+    "ecu": 3,
+    "intercooler": 2,
+    "turbo": 6
+   },
+   "g": [
+    3.17,
+    2.55,
+    2.08,
+    1.69,
+    1.4,
+    1.18,
+    3.38
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 8.942,
+    "trap": 155
+   },
+   "cls": 402,
+   "credit": "Leto",
+   "title": "Semi-Pro Kings · Mitsubishi Eclipse",
+   "sub": "$152K budget tournament build",
+   "note": "Consistent 8.9–9.0 s with a neutral launch. Semi Slicks and Vortex Reds complete the build."
+  },
+  {
+   "id": "c-tourn-stagea",
+   "cat": "tournament",
+   "car": 64,
+   "engine": "F1X",
+   "parts": {
+    "turbo": 20,
+    "intercooler": 13,
+    "nos": 7,
+    "intake": 15,
+    "pistons": 8,
+    "exhaust": 40,
+    "ecu": 7
+   },
+   "boost": 24,
+   "g": [
+    2.65,
+    2.1,
+    1.75,
+    1.45,
+    1.2,
+    1.0,
+    3.3
+   ],
+   "track": "quarter",
+   "real": null,
+   "cls": 933,
+   "credit": "fomahaultcoredemshau",
+   "title": "Pro League starter kit · Nissan Stagea",
+   "sub": "Pro tournaments (R2/X)",
+   "note": "Wipple at 24 psi, Drag Slicks, no 2-step. The gearing lands near peak torque on most engines. Proven over 120 hours of play."
+  }
+ ]
+}

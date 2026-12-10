@@ -1,80 +1,71 @@
-# PCR Gear Tuner
+# PCR Tuner
 
-A gear tuner for *Pixel Car Racer*, built on the game's own drivetrain math. Pick a track and it works out your gearing, predicts your time and trap speed, and shows every shift before you race.
+Build, tune and race your *Pixel Car Racer* car with the game's own physics. Pick a proven build in one click, put your own car together from real parts, tune the gears, and watch a replay against the world record.
 
-**[Open the tuner →](https://upex-yes.github.io/PCR-Gear-Tuner/)** Works on phones and desktop.
+**[Open PCR Tuner →](https://upex-yes.github.io/PCR-Gear-Tuner/)** Works on phones and desktop.
 
-## What's new in v3
+## What's in it
 
-* **Real game physics.** RPM, speed, final drive, power curve and drag all use the formulas from the game itself. Tire diameter is gone because PCR doesn't use one. See [docs/GAME_PHYSICS.md](docs/GAME_PHYSICS.md).
-* **Track-aware tuning.** Choose ¼ mile, ½ mile, 1 mile or top speed. The tuner predicts your time and the speed you'll cross the line at.
-* **⚡ Best tune for track** searches 1st gear, gear spacing and final drive for the quickest run.
-* **Launch control setting.** The tuner and planner tell you what RPM to set launch control to for your tune (or that you're better off launching from the rev limiter).
-* **Best final drive** keeps your ratios and finds the quickest final drive for the track.
-* **Target speed** sets the final drive so top gear tops out at a speed you choose.
-* **Run chart.** See RPM vs speed (the shift "sawtooth" over your power band) or speed vs time, with Setup B overlaid.
-* **A/B setups**, share links, export to `.txt`, and your inputs are saved between visits.
-* **Built for phones**, with big touch controls and a live result bar.
+**Presets.** One-click builds that set up everything: car, parts, boost, gear tune and driving settings.
+* **Proven tunes:** the ¼-mile world-record build (5.796 s on Speedrun.com) and 20+ tunes from the official PCR Discord tuning forum with their real times, credited to their authors (Cruiser, Sadderslit, mowonkey and more).
+* **Best per class:** the quickest A through X build for the ¼, ½ and 1 mile.
+* **Tournament cars:** budget tournament setups from the Discord, plus glitch-tuned builds (see below).
+* **Budget builds:** shop parts only, car price included, from $250K to $10M.
+* **Top speed:** including a drafting setup for the game's 400 mph cap.
 
-## Quick start
+**Garage.** Pick any of the 189 cars and see it on the lift, with garage-style stat bars. Fit parts from searchable lists, set boost and ride height, and see class, garage HP, dyno and launch control. Don't know your parts? Switch to **Dyno numbers** and enter what the in-game dyno shows.
+* **Find a better build:** searches every car and part for your track, with a target class (A–X), a budget, shop parts only, parts you already own counted as free, and more.
+* **Saved builds** stay in your browser, and **Share** gives a link that opens your exact car and tune.
 
-1. **Dyno your car in-game.** Note the **rev limiter** (where the needle settles) and **peak HP**. Take **weight** and **grip** from the garage stats. If you're running a turbo, add the boost. Set whether you do a burnout and how quickly you shift.
-2. Check the chip that says *Model peak HP @ … rpm*. It should land near the peak RPM your dyno showed.
-3. **Pick a track** and tap **⚡ Best tune for track**.
-4. Enter the ratios on the game's tuning screen.
+**Tune.** Gear ratios and final drive with **Best tune for track**, **Best final drive**, **Target speed**, auto-spaced gears, and A/B setups. Also your launch (burnout, launch control), nitrous timing, shifting style and drafting. It shows live RPM vs speed and the gear table.
 
-Want more control? Use **Auto spacing**. Set 1st gear plus the RPM you shift from and the RPM you want to land at, and every shift will land in the same place. Or switch to **Manual** and set each gear yourself.
+**Race.** The predicted time and trap speed. A **replay** of your run against the world record or your other setup. **How to drive it:** burnout, launch control RPM, when to hit nitrous, and every shift point. Plus share, save and export.
 
-## Build planner
+## Things the game's code reveals
 
-**[Find the best build →](https://upex-yes.github.io/PCR-Gear-Tuner/planner.html)**
+* MPH = (RPM − 1300) ÷ (45 × ratio × (FD + 0.01)/3.55). A final drive above **5.31** does nothing.
+* **400 mph is the game's hard speed limit.** Internal speed is clamped at 200 and the HUD doubles it. With a full draft behind another car, drag nearly disappears and only the cap stops you.
+* **Tournament opponents are a copy of your own car**: your power, weight, boost, nitrous and gears, but with perfect traction and a random power roll each round (up to +3% in a Pro final). They raise your near-zero 6th gear to 0.25 and shift into it. That's how **glitch tunes** work.
+* **Reaction times under 0.034 are random.** The timer starts at the green, so a late launch is in your time.
+* **Hit nitrous before the green.** Its 1-second delay counts down while you're staged.
+* **Scoops and other heavy intakes need a supercharger.** The game blocks them with a turbo.
 
-**Your build:** type your car and each part (every field is searchable), set boost and your gear tune, and see garage HP, class, dyno and predicted time. **Share build** gives a link that loads the whole build and tune for someone else. **Open in tuner** sends it over for fine-tuning. Add other parts you own too.
-
-**Find a better build** searches every car and performance part in the game (all read from the game's code: 189 cars, 16 engines, 26 turbos and superchargers, and every bolt-on) for the quickest build on a track. It can stick to your car, count parts you own as free, or use only parts you own. Add restrictions like a budget, a dealership region, a drivetrain, a class limit, shop parts only, or keeping the stock engine. Pick a **target class** (A through X) to get the quickest build that stays in that class. Each result comes with its own gear tune. **Use as my build** loads it back into Your build. **Save build** keeps named builds in your browser to come back to.
-
-## Help name the cars
-
-Pixel Car Racer never names its cars, so they're identified by number. **[Name the cars →](https://upex-yes.github.io/PCR-Gear-Tuner/names.html)**: click a car, type what it is, and send your suggestions as a GitHub issue. Accepted names show up in the planner.
-
-## A few things the game's code reveals
-
-* MPH = (RPM − 1300) ÷ (45 × ratio × (FD + 0.01)/3.55)
-* A final drive above **5.31** does nothing. The game caps its effect.
-* Holding the throttle adds about 500 RPM. That's why the needle dips a little more than expected right after a shift.
-* HP starts tapering at 87% of the rev limiter.
-* Acceleration is multiplied by the gear ratio and fades as you approach the car's aero ceiling. Lighter cars (under 3,000 lbs) get up to a 1.2× boost.
-* **Reaction times under 0.034 are random.** Launch on the first frame and the game shows a made-up number from 0 to 0.033. The ET timer starts at the green, so a late launch is in your time.
-* **Hit nitrous before the green.** It has a 1-second boot delay that counts down while you're staged.
-
-More in [docs/decompile-findings.md](docs/decompile-findings.md).
+More in the [driving guide](docs/TECHNIQUE.md), the [decompile findings](docs/decompile-findings.md) and the full [physics reference](docs/PCR-physics-reference.md).
 
 ## Accuracy
 
-The simulator steps through the race at the game's 30 frames per second, using the game's own acceleration, limiter, shift bog, wheelspin and launch logic. That includes the clutch-drop "kick", which can put a high-power car at 60+ mph on the first frame. It also models nitrous, turbo spool and the speed lost to wheelspin, and assumes you shift no faster than the time you set.
+The simulator runs the race at the game's 30 frames per second with the game's own acceleration, limiter, shift bog, turbo spool, nitrous and launch kick. The launch was checked frame by frame against real videos, including the ¼-mile world record.
 
-Tested against 12 real runs (including a frame-by-frame video) on a 3,600 hp Karmann Ghia, predictions average about **0.08 s** off with no bias. **Getting accuracy under 0.05 s is still in progress.** If yours are off, please [open an issue](https://github.com/upex-yes/PCR-Gear-Tuner/issues) with your dyno numbers, tune and real time.
+* **12 real runs** on a 3,600 hp Karmann Ghia: about **0.08 s** RMS.
+* **20 community personal bests** from the PCR Discord, 11 cars from a 1,900 lb Ghia to a 5,200 lb Alphard: about **0.13 s** RMS, with the model slightly slower than the players' best runs.
+* **World records** ([Speedrun.com](https://www.speedrun.com/pixel_car_racer)): the best builds run 10.18 s on the ½ mile (record 10.101) and 17.81 s on the mile (record 17.771). On the ¼ mile it's 5.91 s against the record's 5.796, so about 0.1 s is still unexplained at the very top.
 
-**Tip for fast cars:** the launch kick doesn't depend on the gear, so a short 1st gear that tops out below the kick speed just hits the limiter. Tall 1st gears win.
+If yours are off, please [open an issue](https://github.com/upex-yes/PCR-Gear-Tuner/issues) with your build, tune and real time.
 
-## Other games
+## Driving guides
 
-v3 is tuned specifically for Pixel Car Racer. The previous multi-game version, with tire diameter and up to 10 gears, is still here: **[Classic v2](https://upex-yes.github.io/PCR-Gear-Tuner/PCRGearTunerv2.0.html)**.
+* **[Quick guide](docs/TECHNIQUE-QUICK.md)**: the essentials on one page.
+* **[Complete guide](docs/TECHNIQUE.md)**: burnout, staging, nitrous timing, launch control, shifting, gearing, building, tournaments and drafting.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | The tuner (v3) |
+| `index.html`, `app.js`, `app.css` | The app |
 | `physics.js` | Game model and race simulator (also works in Node) |
-| `planner.html`, `planner.js` | Build planner |
-| `names.html` | Car naming page |
+| `planner.js` | Build search over every car and part |
 | `data/pcr-db.json` | Every car and performance part, read from the game's code |
-| `data/car-names.json` | Community car names, by car number |
-| `assets/cars/` | Car body sprites (© Studio Furukawa) |
-| `docs/GAME_PHYSICS.md` | The formulas, explained |
-| `docs/decompile-findings.md` | What the game's code revealed (reaction time, launch, nitrous, traction, turbo) and how it was checked against real runs |
-| `PCRGearTunerv2.0.html`, `PCRGearTunerv1.0.html` | Older versions |
-| `PCR.xlsx` | The original spreadsheet prototype |
+| `data/presets.json` | The one-click presets (generated by `scripts/gen-presets.js`) |
+| `data/community-tunes.json` | Tunes from the PCR Discord tuning forum, with real times and credits |
+| `data/car-names.json` | Car names, by car number |
+| `data/runs.js`, `docs/runs/` | Real run speed traces used for validation and the replay ghost |
+| `assets/cars/`, `assets/class/` | Car sprites and class icons (© Studio Furukawa) |
+| `docs/TECHNIQUE.md`, `docs/TECHNIQUE-QUICK.md` | How to launch, shift, tune and win tournaments |
+| `docs/PCR-physics-reference.md` | Full technical reference of the race physics |
+| `docs/decompile-findings.md` | What the game's code revealed and how it was checked against real runs |
+| `planner.html` | Old address of the build planner; forwards to the Garage |
+| `PCRGearTunerv2.0.html`, `PCRGearTunerv1.0.html` | Older multi-game versions |
 
-*Not affiliated with Studio Furukawa. Pixel Car Racer is their game. The car sprites in `assets/cars/` are their art, included only so players can identify cars. They will be removed on request.*
+Community tunes are credited to their authors and come from the official Pixel Car Racer Discord's tuning forum. If you're an author and want your tune removed or credited differently, [open an issue](https://github.com/upex-yes/PCR-Gear-Tuner/issues).
+
+*Not affiliated with Studio Furukawa. Pixel Car Racer is their game. The car sprites and class icons in `assets/` are their art, included only so players can identify cars. They will be removed on request.*
