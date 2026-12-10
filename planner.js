@@ -130,11 +130,16 @@
   }
 
   function raceOpts(spec, R) {
+    // AWD can't do a burnout, so it neutral-launches (rev on the limiter in N, into 1st on the green);
+    // 2WD does a burnout to warm the tires and clutch-launches against launch control.
+    const neutral = (R.launch ?? (spec.awd ? 'neutral' : 'clutch')) === 'neutral';
     return {
-      track: R.track || 'quarter', shift: 'auto',
-      tireHeat: spec.awd ? 1 : (R.tireHeat ?? 1), minShiftGap: R.minShiftGap ?? 0.2,
-      nosAt: spec.nos ? (R.nosAt ?? -0.5) : null,
-      launchRpm: spec.launchControl ? Math.max(5000, spec.redline - 700) : spec.redline - 300,
+      track: R.track || 'quarter', shift: 'auto', neutral,
+      tireHeat: neutral ? 1 : (spec.awd ? 86 / 180 : (R.tireHeat ?? 1)), minShiftGap: R.minShiftGap ?? 0.2,
+      // nitrous pressed ~1.7 s before the green is already at full strength when the lights drop
+      nosAt: spec.nos ? (R.nosAt ?? -1.7) : null,
+      launchRpm: neutral ? spec.redline - 200 : spec.launchControl ? Math.max(5000, spec.redline - 700) : spec.redline - 300,
+      startX: neutral ? 749.9 : 751.6, // where the car actually sits when staged (after a burnout: 751.6)
       drafting: R.drafting ?? 0,
     };
   }

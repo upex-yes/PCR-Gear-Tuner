@@ -3,7 +3,7 @@
 Everything we know about driving a PCR drag race fast: launching, shifting, nitrous, gearing, building the car, and tournaments. It comes from three sources, marked throughout:
 
 - **[code]**: read from the game's own code (see [decompile-findings.md](decompile-findings.md) and the [physics reference](PCR-physics-reference.md)).
-- **[runs]**: measured from real runs, including frame-by-frame breakdowns of a 6.048 s run and the 5.796 s ¼-mile world record.
+- **[runs]**: measured in the real game: scripted, frame-perfect runs of 9 builds with every internal variable logged each frame, plus videos of a 6.048 s run and the 5.796 s ¼-mile world record.
 - **[model]**: what the tuner's race model predicts. It's checked against those runs, but it's a prediction.
 
 Short on time? Read the [quick guide](TECHNIQUE-QUICK.md).
@@ -12,48 +12,55 @@ Short on time? Read the [quick guide](TECHNIQUE-QUICK.md).
 
 ## 1. Before the green
 
-### Burnout: stop at the green mark
-- Launch strength depends on tire heat. It peaks at a heat of exactly 180, the green mark on the TIRE HEAT bar. **[code]**
-- Cold tires (60) give **one third** of the launch kick. **[code]**
-- **Overheating hurts too:** past 180 the factor falls again (`1 − frac(heat/180)`), so don't keep spinning past the mark. **[code]**
-- Heat drops about 0.2 per frame once you stop, so finish the burnout close to the green. **[code]**
-- **AWD cars always launch as if the tires were perfect.** They can skip the burnout. **[code]**
-- The world-record run stops the burnout right on the green mark. **[runs]**
+### Burnout (2WD): burn until the bar turns red
+- Burn out until the TIRE HEAT bar turns red (a heat of about 223), then let go. Heat keeps climbing for a moment, peaks around 234, then cools about 0.25 per frame. **[runs]**
+- By the green it's back to about **180–190**, the green zone. That's where the launch kick is at full strength. **[runs]**
+- Slightly cooler is slightly better: in three identical runs, 182 at the green beat 189 by 0.03 s. **[runs]**
+- Cold tires (heat 86) cut the clutch-drop kick to about 58%. **[runs]**
 
-### Stage in neutral, revving
-- Revving in neutral builds boost faster than anywhere else: about three times faster in neutral or 1st above 2,500 RPM. **[code]**
-- It also stores a small "launch push" (`RPM / 90,000`), applied for the first 10 frames in 1st. **[code]**
-- The world-record run stages at about **8,000 RPM in neutral**, with boost already at the maximum (32 as shown) before the green. **[runs]**
+### AWD: no burnout, so neutral launch
+- **AWD cars can't do a burnout.** Gas in the box just launches the car, and holding the brake does nothing. **[runs]**
+- So AWD drivers **neutral launch**: shift down into N during the countdown, hold the throttle on the limiter, then shift into 1st on the green *keeping the throttle down*. That launch **ignores tire heat**. **[runs]**
+- On the Nismo, a cold clutch launch ran 6.48 s and a neutral launch ran 6.195 s. **[runs]**
 
-### Hit nitrous before the green
-- Nitrous has a **1-second boot** (30 frames) after you press it, and the boot **counts down while you're staged**. **[code]**
-- Pressing it about 0.5–1 s before the green means it's flowing right after launch instead of a second into the run. **[code]**
-- The shot then ramps in and lasts `round(shot × 0.75) + 90` frames, at most 10 s. A 200 hp shot lasts 8 s, which covers a whole ¼ mile. **[code]**
-- The record run has the NOS bar already charging before the green. **[runs]**
+### The countdown
+- The staging countdown starts when **both** cars have finished their burnouts and stopped. The green comes **129 frames (4.3 s)** later, every time. **[runs]**
+- The AI's burnout is a random length, so sometimes you wait for it. That's why your tires can be a few degrees cooler or hotter from race to race.
+
+### Staging (2WD): clutch in, throttle down
+- Hold the clutch (**C**) in and the throttle down, so the revs sit on your launch control setting. Drop the clutch on the green. **[runs]**
+- Releasing the clutch cuts boost to 60% for a moment. A neutral drop cuts it to 24%. **[runs]**
+
+### Hit nitrous early
+- Nitrous has a **1-second boot** (30 frames) after you press it, and then the shot eases in. Both happen **while you're staged**. **[code, runs]**
+- Press it about **1.7 s before the green** (about a second into the countdown) and a 250 shot is already making about 228 hp when the lights drop. **[runs]**
+- That matters more than it sounds: the launch kick is computed **with the nitrous included**. On a 65 hp class C car with a 250 shot, nitrous is most of the launch. **[runs]**
+- The tank still drains from the moment the shot flows: it lasts `round(shot × 0.75) + 90` frames, at most 10 s. A 250 shot lasts 9.2 s. **[code]**
 
 ---
 
 ## 2. The launch
 
 ### The kick
-When you engage 1st at 5,000 RPM or more, speed jumps instantly: **[code, verified on video]**
+On the launch frame the car gets the kick and nothing else: **[code, runs]**
 
-`kick = drive(RPM) × min(round(RPM / 200), 40) × tire factor`
+`kick = hp × min(round(RPM / 200), 40)`
 
-- **It doesn't depend on the gear.** A 3,700 hp car is at 64–73 mph on the first frame, whatever 1st gear you run. **[runs]**
-- **`round(RPM / 200)` stops growing at 7,900–8,000 RPM.** Above that, only the engine's drive at that RPM matters. Drive peaks below the limiter, because power tapers from 87% of the rev limiter.
-- So there's a **best launch RPM**, usually 600–700 RPM below the limiter on high-revving builds. **[model]**
+- `hp` is the engine's drive that frame **with the pre-green nitrous included**, at the RPM you were sitting at.
+- **It doesn't depend on the gear.** A max-parts LT5 car is at 73 mph on the first frame whatever 1st gear you run; a 235 hp kei car gets 2.7 mph.
+- **`round(RPM / 200)` stops growing at 7,900–8,000 RPM.** Above that, only the engine's drive at that RPM matters.
+- Launch control makes the revs bounce (for example 8,200–8,600). The kick uses wherever the bounce happened to be on the frame before the green.
+- A neutral drop lands its kick one frame later (the shift into 1st takes the green frame), and it isn't reduced by cold tires. **[runs]**
 
 ### Launch control: what to set it to
 - **Only the +2STEP and FLUX ECUs have launch control.** **[code]**
 - With launch control, RPM climbs 400 per frame and drops 600 whenever it reaches the setting, so you actually release a few hundred RPM below the number you set. **[code]**
-- The tuner and planner show the best setting for your build and tune. On a 9,300-limiter build it's about **8,600–8,700 RPM**, worth about 0.02–0.03 s over launching off the limiter. **[model]**
-- For some builds, launching off the limiter is just as good. The tuner tells you when that's the case.
+- The tuner shows the best setting for your build and tune. **[model]**
 
 ### What happens after the kick
-- In the real game, speed **holds for a few frames after the kick** (the record run even dips from 73 to 59 mph for a frame). Drive then **builds back to full over about 10 frames**. **[runs]**
-- **The distance is credited in full:** wheelspin costs speed, not ground covered. **[runs]**
-- On weaker cars (under about 1,500 hp) this barely happens. **[model]**
+- **Wheelspin costs ground, not just speed.** Each frame the car moves `speed × current_car_xpos × no_traction`. Right after the kick both are well under 1, so the car covers only part of its speed. **[code, runs]**
+- Grip (`no_traction`) recovers **+0.07 per frame after a hard launch** (roughly 2,300+ combined HP and torque), and only +0.02 per frame on weaker cars. **[runs]**
+- Dropping the clutch also resets the throttle RPM, which climbs back over the next few frames. **[runs]**
 
 ### Reaction time
 - **The race timer starts at the green, not when you move.** A late launch is in your time. **[code]**
@@ -64,18 +71,20 @@ When you engage 1st at 5,000 RPM or more, speed jumps instantly: **[code, verifi
 ## 3. Shifting
 
 ### Paddles, not the clutch
-- **Paddle upshift:** boost is cut to 10% and has to rebuild. **[code]**
+- **Paddle upshift:** boost is cut to 10% and has to rebuild, about 1.4–1.7 psi per frame. **[code, runs]**
 - **Clutch shift:** boost × 0.4 on press, then × 0.6 on release (24% kept). You're also in neutral, with no drive, for as long as the clutch is held. **[code]**
-- The world-record run uses paddles: on every shift the boost display drops from 32 to about 5, then rebuilds about 1.6 psi per frame. **[runs]**
 - **No clutch is the standard technique**, and the model assumes it.
 
-### When to shift: at or near the limiter
+### Every shift costs a frame
+- **The shift frame has no drive at all,** and the car coasts: speed drops by `gear / 30 + 0.05`. The RPM that frame is still on the old gear. **[code, runs]**
+- **If the RPM is over the limiter when you shift,** the next frame is lost too (no drive above the limiter). On the record build's 1→2 shift that's three coasting frames in a row. **[runs]**
+- **Shifting below about 6,700 RPM bogs the new gear:** its ratio drops by up to 0.3, then recovers by half each frame. **[code, runs]**
+
+### When to shift: at or just before the limiter
 - **There's no "perfect shift" bonus anywhere in the code.** The shift light only means you're within 200 RPM of the limiter. **[code]**
 - At the limiter there's no drive at all, so don't sit on it. **[code]**
-- **Shifting below about 6,700 RPM bogs the new gear:** its ratio drops by up to 0.3, then recovers. **[code]**
-- Power tapers from 87% of the rev limiter, but the next gear is also weaker. On almost every build, shifting **at the limiter or the frame before** is quickest. **[model]**
-- The record run shifts right at the limiter every time: 81, 134, 162 and 189 mph on a 9,300 limiter. **[runs]**
-- In the tuner, "Best" shift mode does this for you. It shifts as soon as the next gear pulls harder, which is usually the limiter.
+- On almost every build, shifting **at the limiter or the frame before** is quickest. **[model]**
+- In the tuner, "Best" shift mode does this for you.
 
 ### Downshifts and limiter tricks
 - None help. There's no hidden reward for anything except keeping drive on as long as possible.
@@ -185,6 +194,6 @@ Tips and setups from the official PCR Discord tuning forum. The tunes themselves
 
 ## 9. Checking your own runs
 
-- **The tuner's prediction** is for a clean run: perfect burnout, instant launch, shifts at the set gap. Your times will vary by about ±0.07 s run to run. **[runs]**
+- **The tuner's prediction** is for a clean run: burnout to red, clutch launch (neutral for AWD), nitrous 1.7 s early, shifts at the set gap. Scripted runs land within about ±0.05 s of it; hand-driven runs vary a little more. **[runs]**
 - **A frame-by-frame video** of a run (the HUD timer and speed) is the best way to find where time goes. Speed vs time from a screen recording can be compared against the tuner's run chart.
 - **Leaderboards:** the in-game ½ and 1-mile boards contain impossible times (a 6.033 s ½ mile), probably runs from shorter tracks posted to the wrong board. [Speedrun.com](https://www.speedrun.com/pixel_car_racer) has video-verified records: ¼ mile **5.796 s**, ½ mile **10.101 s**, 1 mile **17.771 s**.

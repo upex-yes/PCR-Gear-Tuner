@@ -27,18 +27,20 @@ Build, tune and race your *Pixel Car Racer* car with the game's own physics. Pic
 * **400 mph is the game's hard speed limit.** Internal speed is clamped at 200 and the HUD doubles it. With a full draft behind another car, drag nearly disappears and only the cap stops you.
 * **Tournament opponents are a copy of your own car**: your power, weight, boost, nitrous and gears, but with perfect traction and a random power roll each round (up to +3% in a Pro final). They raise your near-zero 6th gear to 0.25 and shift into it. That's how **glitch tunes** work.
 * **Reaction times under 0.034 are random.** The timer starts at the green, so a late launch is in your time.
-* **Hit nitrous before the green.** Its 1-second delay counts down while you're staged.
-* **Scoops and other heavy intakes need a supercharger.** The game blocks them with a turbo.
+* **Hit nitrous about 1.7 s before the green.** Its 1-second delay and ramp-in happen while you're staged, and the launch kick includes it.
+* **AWD cars can't do a burnout, so they neutral launch.** Into N during the countdown, into 1st on the green. That launch ignores tire heat.
+* **Every shift costs a frame with no drive.** Shifting over the limiter costs a second one.
+* **Scoops and other heavy intakes need a supercharger or a 20 lb gem turbo.**
 
 More in the [driving guide](docs/TECHNIQUE.md), the [decompile findings](docs/decompile-findings.md) and the full [physics reference](docs/PCR-physics-reference.md).
 
 ## Accuracy
 
-The simulator runs the race at the game's 30 frames per second with the game's own acceleration, limiter, shift bog, turbo spool, nitrous and launch kick. The launch was checked frame by frame against real videos, including the ¼-mile world record.
+The simulator runs the race at the game's 30 frames per second with the game's own acceleration, limiter, shift frames, turbo spool, nitrous and launch kick.
 
-* **12 real runs** on a 3,600 hp Karmann Ghia: about **0.08 s** RMS.
-* **20 community personal bests** from the PCR Discord, 11 cars from a 1,900 lb Ghia to a 5,200 lb Alphard: about **0.13 s** RMS, with the model slightly slower than the players' best runs.
-* **World records** ([Speedrun.com](https://www.speedrun.com/pixel_car_racer)): the best builds run 10.18 s on the ½ mile (record 10.101) and 17.81 s on the mile (record 17.771). On the ¼ mile it's 5.91 s against the record's 5.796, so about 0.1 s is still unexplained at the very top.
+* **Measured inside the real game (4.1):** the game running in an emulator with every internal variable logged on every frame, driven by a script so each run is identical. On 9 preset builds (235 to 5,700 hp; FWD, RWD and AWD) the model predicts the scripted times with an RMS error of **0.049 s**, and within ±0.02 s when given the exact same inputs.
+* **19 community personal bests** from the PCR Discord, 11 cars from a 1,900 lb Ghia to a 5,200 lb Alphard: about **0.11 s** RMS, with the model a little slower than the players' best runs.
+* **World records** ([Speedrun.com](https://www.speedrun.com/pixel_car_racer)): the record ¼-mile build runs about 6.1 s with a standard launch, against the record's 5.796. The difference is driving technique the model doesn't assume.
 
 If yours are off, please [open an issue](https://github.com/upex-yes/PCR-Gear-Tuner/issues) with your build, tune and real time.
 

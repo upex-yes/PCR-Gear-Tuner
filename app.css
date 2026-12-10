@@ -129,12 +129,13 @@ details.adv[open] summary::before{content:"▾ "}
 .pcard .num span{color:var(--muted);font-size:13px}
 .pcard .car{font-size:13px;color:var(--text)}
 .pcard .credit{font-size:12px;color:var(--muted)}.pcard .credit b{color:var(--accent2);font-weight:650}
+.pcard .fit{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4}
 .pcard .row{margin-top:auto;padding-top:8px}
 
 /* ---------- garage / showroom ---------- */
-.showroom{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+.showroom{position:relative;z-index:5;border-radius:18px;border:1px solid var(--line);/* no overflow:hidden: the car search dropdown must spill out over the cards below */
   background:radial-gradient(ellipse 70% 30% at 50% 92%,#ffffff17,transparent 70%),linear-gradient(180deg,#1b2540 0%,#121a2c 62%,#0d1220 62.2%,#0b0f19 100%)}
-.showroom .stagebox{height:230px;display:grid;place-items:center;position:relative}
+.showroom .stagebox{height:230px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:17px 17px 0 0}
 .showroom .stagebox img.car{width:min(560px,92%);height:auto;aspect-ratio:22/7;filter:drop-shadow(0 14px 12px #000c);animation:roll .5s ease}
 .showroom .stagebox .placeholder{color:var(--muted);text-align:center;font-size:14px}
 .showroom .badge{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:8px;background:#0b0f18cc;border:1px solid var(--line2);border-radius:10px;padding:5px 10px 5px 6px;font-weight:800;font-variant-numeric:tabular-nums}

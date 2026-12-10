@@ -46,7 +46,7 @@ const defaults = () => ({
   build: { car: null, parts: {}, boost: null, ride: 4 },
   manual: { redline: 8200, peakHp: 450, weight: 2800, boost: 0, disp: 3.0, grip: 1300, drive: 'rwd', nos: 0 },
   owned: [],
-  drive: { heat: 1, shiftGap: 0.2, nosAt: -0.5, launch: 'auto', launchRpm: 7900, drafting: false },
+  drive: { heat: 1, shiftGap: 0.2, nosAt: -1.7, launch: 'auto', launchRpm: 7900, drafting: false },
   track: 'quarter', shiftMode: 'auto', shiftRpm: 8100, units: 'mph', slot: 'A',
   slots: { A: defTune(), B: defTune() },
   find: { track: 'quarter', car: 'mine', target: '', budget: '', owned: 'free', shop: false, induction: 'any', region: '', drive: '', maxPart: '', noSwap: false, noNos: false, carPrice: false },
@@ -102,6 +102,8 @@ function modelCar(info = buildInfo()) {
 function baseOpts(c) {
   return {
     track: S.track, shift: S.shiftMode === 'auto' ? 'auto' : S.shiftRpm,
+    // AWD can't do a burnout, so it neutral-launches (that launch ignores tire heat)
+    neutral: !!c.awd, startX: c.awd ? 749.9 : 751.6,
     tireHeat: c.awd ? 1 : +S.drive.heat, minShiftGap: +S.drive.shiftGap,
     nosAt: c.nos > 0 && S.drive.nosAt > -90 ? +S.drive.nosAt : null,
     drafting: S.track === 'top' && S.drive.drafting ? 0.8 : 0,
@@ -116,8 +118,8 @@ function compute() {
   if (c && c.power > 0) {
     const o = baseOpts(c), tune = tuneOf(slot()), tuneB = tuneOf(other());
     const hasLC = S.mode === 'build' ? !!(info && info.spec.launchControl) : null;
-    const lc = S.track === 'top' ? null : P.bestLaunch(c, tune, o);
-    let launchRpm = c.redline - 300, usingLC = false;
+    const lc = S.track === 'top' || c.awd ? null : P.bestLaunch(c, tune, o);
+    let launchRpm = c.awd ? c.redline - 200 : c.redline - 300, usingLC = false;
     if (S.drive.launch === 'custom') launchRpm = clamp(+S.drive.launchRpm || c.redline - 300, 800, c.redline);
     else if (S.drive.launch === 'auto' && hasLC && lc && lc.gain > 0.001) { launchRpm = lc.rpm - 300; usingLC = true; }
     const opts = { ...o, launchRpm };
@@ -223,6 +225,7 @@ function renderPresets() {
         ${p.note ? `<div class="s">${esc(p.note)}</div>` : ''}
         <div class="num">${big}</div>
         <div class="chips">${chips}</div>
+        ${p.track === 'top' ? '' : `<div class="fit">Also fit: 350-grip tires · VX Slams or Bags at −4.5 in · lightest seat if you're over ${f0(r.weight)} lbs</div>`}
         <div class="row"><button class="btn primary sm" data-load="${esc(p.id)}"><svg><use href="#i-play"/></svg>Load &amp; race</button><button class="btn ghost sm" data-loadg="${esc(p.id)}">Open in garage</button></div>
       </div></article>`;
   }).join('') || '<div class="empty">Nothing here yet.</div>';
@@ -463,7 +466,7 @@ $('findBtn').addEventListener('click', () => {
     track: F.track, carId: F.car === 'mine' ? S.build.car : null, myCarId: S.build.car,
     region: F.region || null, drive: F.drive || null, budget: num(F.budget), maxPartPrice: num(F.maxPart), includeCarPrice: !!F.carPrice,
     shopOnly: !!F.shop, noSwap: !!F.noSwap, noNitrous: !!F.noNos, induction: F.induction, owned: ownedKeys(), ownedMode: F.owned,
-    targetLetter: F.target || null, tireHeat: +S.drive.heat, minShiftGap: +S.drive.shiftGap, nosAt: S.drive.nosAt > -90 ? +S.drive.nosAt : -0.5,
+    targetLetter: F.target || null, tireHeat: +S.drive.heat, minShiftGap: +S.drive.shiftGap, nosAt: S.drive.nosAt > -90 ? +S.drive.nosAt : -1.7,
     drafting: F.track === 'top' && S.drive.drafting ? 0.8 : 0,
   };
   const btn = $('findBtn'); btn.classList.add('busy'); btn.lastChild.textContent = 'Searching…';
@@ -774,18 +777,18 @@ function renderRace() {
 /** Step-by-step instructions for driving this exact run. */
 function runSheet(v) {
   const { c, res } = v, steps = [];
-  const heat = c.awd ? 'AWD: no burnout needed.' : +S.drive.heat >= 1 ? 'Burn out until the TIRE HEAT bar reaches the green mark, then stop.' : 'Do a burnout first: warm tires launch much harder.';
-  steps.push(['Burnout', heat]);
+  if (c.awd) steps.push(['Burnout', 'None: AWD cars can\'t do a burnout, so warm tires don\'t matter. Use the neutral launch below.']);
+  else steps.push(['Burnout', +S.drive.heat >= 1 ? 'Burn out until the TIRE HEAT bar turns red, then let go. It cools into the green zone by the time the lights drop.' : 'Do a burnout first: warm tires launch much harder.']);
   if (!isTop()) {
-    const lcText = v.usingLC ? `Set launch control to <b>${f0(v.lc.rpm)} rpm</b>, stage in neutral and hold the throttle.` : `Stage in neutral with the throttle pinned (about <b>${f0(v.launchRpm)} rpm</b>).`;
-    steps.push(['Stage', lcText]);
+    if (c.awd) steps.push(['Stage', `During the countdown, shift down into <b>N</b> and hold the throttle on the limiter (about <b>${f0(v.launchRpm)} rpm</b>).`]);
+    else steps.push(['Stage', v.usingLC ? `Set launch control to <b>${f0(v.lc.rpm)} rpm</b>. Hold the clutch in and the throttle down while the countdown runs.` : `Hold the clutch in and the throttle pinned (about <b>${f0(v.launchRpm)} rpm</b>) while the countdown runs.`]);
   }
-  if (c.nos > 0 && S.drive.nosAt > -90) steps.push(['Nitrous', S.drive.nosAt < 0 ? `Press nitrous about <b>${-S.drive.nosAt} s before the green</b>. It takes 1 s to kick in.` : S.drive.nosAt === 0 ? 'Press nitrous at launch.' : `Press nitrous ${S.drive.nosAt} s into the run.`]);
-  steps.push(['Launch', 'Shift into 1st on the very first frame of green. The timer starts at the green, not when you move.']);
+  if (c.nos > 0 && S.drive.nosAt > -90) steps.push(['Nitrous', S.drive.nosAt < 0 ? `Press nitrous about <b>${-S.drive.nosAt} s before the green</b> (roughly a second into the countdown). It takes 1 s to kick in and is at full strength when the lights drop.` : S.drive.nosAt === 0 ? 'Press nitrous at launch.' : `Press nitrous ${S.drive.nosAt} s into the run.`]);
+  steps.push(['Launch', c.awd ? 'Shift into 1st on the green and keep the throttle down. The timer starts at the green, not when you move.' : 'Drop the clutch on the green. The timer starts at the green, not when you move.']);
   res.shifts.forEach((s) => steps.push([`${GEARS[s.from - 1]} → ${GEARS[s.from]}`, `at <b>${f0(spd(s.mph))} ${uLbl()}</b> · ${f0(s.rpm)} rpm · ${f2(s.t)} s`]));
   steps.push(['Finish', isTop() ? `Hold it flat: ${f1(spd(res.topMph))} ${uLbl()} in ${GEARS[res.finishedGear - 1]}.` : `Cross the line in ${GEARS[res.finishedGear - 1]} at ${f1(spd(res.trap))} ${uLbl()}.`]);
   return `<h2>How to drive it</h2><table style="margin-top:0"><tbody>${steps.map(([k, t]) => `<tr><td style="white-space:nowrap;color:var(--muted);width:1%"><b>${k}</b></td><td style="text-align:left">${t}</td></tr>`).join('')}</tbody></table>
-    <p class="note">Shift with the paddles at the limiter. There's no "perfect shift" bonus in the game, and the clutch keeps you in neutral. Full guide: <a href="docs/TECHNIQUE.md">technique</a>.</p>`;
+    <p class="note">Shift at the limiter. Every shift costs a frame with no drive and drops boost to about 10%, so fewer, well-timed shifts win. The countdown starts once both cars have finished their burnouts (4.3 s). Full guide: <a href="docs/TECHNIQUE.md">technique</a>.</p>`;
 }
 
 /* ---------------- replay */
