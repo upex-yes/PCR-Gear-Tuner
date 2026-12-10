@@ -25,6 +25,7 @@
   const GAS_RPM = 500; // added to RPM while the throttle is held
   const DEFAULT_TUNE = { ratios: [3.25, 1.894, 1.259, 0.937, 0.671, 0.525], fd: 3.55 };
   const START_X = 745; // ob_car Create: xpos = 745, so a ¼ mile is really 14,255 units
+  const LAUNCH_HOLD = 2, LAUNCH_RAMP = 4; // launch traction ramp, fitted to 31 real runs on 11 cars
 
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -110,7 +111,8 @@
    * Simulate a full-throttle pass frame by frame.
    * tune: { ratios: [6], fd }
    * opts: { track: 'quarter'|'half'|'mile'|'top', shift: 'auto' | number | number[],
-   *         launchRpm, warmTires (default true) or tireHeat 0..1, nosAt (s after launch, null = no NOS), minShiftGap (s, default 0.3), maxFrames, trace }
+   *         launchRpm, warmTires (default true) or tireHeat 0..1, nosAt (s after launch, null = no NOS), minShiftGap (s, default 0.3),
+ *         drafting (0..0.8, street top speed behind another car), maxFrames, trace }
    */
   function simulate(car, tune, opts = {}) {
     const track = TRACKS[opts.track || 'quarter'];
@@ -148,6 +150,18 @@
     // the instant kick: drive × round(RPM/200, max 40) × heat
     v = le.drive * Math.round(clamp(launchRpm / 200, 0.5, 40)) * clamp(heat + 0.1, 0.1, 1);
     const launchKick = v;
+    const drafting = clamp(opts.drafting ?? 0, 0, 0.8); // ob_ai_car sets the player's drafting to clamp(0.8 − gap × 0.0004, 0.002, 0.8)
+    // Launch traction ramp (measured, not decoded): after the kick the car holds speed for
+    // LAUNCH_HOLD frames, then drive builds to full over LAUNCH_RAMP frames. Shape from two
+    // frame-by-frame videos; timing fitted to 31 real runs on 11 cars.
+    let launchFrames = 0;
+    // Only hard launches spin: scale the hold/ramp by launch output (HP + TQ). Both filmed cars
+    // (about 4,800 and 5,300) are at full strength; the taper below 4,500 is an assumption.
+    const spin = clamp((le.HP + le.TQ - 1500) / 3000, 0, 1);
+    // Less grip, longer to hook up: scale by the decoded launch grip term, relative to the
+    // filmed cars (grip 1,200-1,250). An assumption for low-grip cars, neutral for the filmed ones.
+    const gripScale = (0.5 + clamp(1250 / 3000, 0, 0.5)) / gripTerm;
+    const hold = LAUNCH_HOLD * spin * gripScale, ramp = Math.max(1e-6, LAUNCH_RAMP * spin * gripScale);
     rpm = Math.round((v / 2) * gear[0] * 180 + IDLE_RPM + curGas);
     const firstEff = eff[0];
     const minGapFrames = Math.round((opts.minShiftGap ?? 0.3) * FPS); // human shift reaction
@@ -183,9 +197,13 @@
       const e = engineAt(car, rpm, boost, nosHp);
       // launch push: counted in 1st, cleared after 10 frames or on reaching 2nd
       if (powerCx > 0) { if (g === 0) powerCount++; if (powerCount > 10 || g >= 1) { powerCx = 0; powerCount = 0; } }
-      const wind = tract >= 1 ? clamp(1 - v / car.maxXspeed, 0, 1) : 1;
+      // drafting (street top-speed runs): the car ahead adds up to +0.8 to the drag factor
+      const wind = tract >= 1 ? clamp(1 - v / car.maxXspeed + drafting, 0, 1) : 1;
       v = clamp(v, -35, 200);
-      let runAcc = (0.1 + e.drive) * wind * car.weightToPower;
+      // [470]-[478]: the weight factor, like drag, only applies once traction has fully hooked up.
+      // Fitting 19 community runs on 11 cars (1,900-5,200 lbs) confirmed this decoded rule.
+      const w2p = tract >= 1 ? car.weightToPower : 1;
+      let runAcc = (0.1 + e.drive) * wind * w2p;
       if (rpm >= car.redline) { runAcc = 0; if (g === n - 1) limiterFramesTop++; } // limiter: no drive
       // ---- traction recovery (wheel_spin / no_traction), in the game's block order
       tus = 1 - clamp((rpm / 7000) * 2, 0, 1) + 0.05;
@@ -205,13 +223,17 @@
       if (v > 90) ws = 1;
       if (nt < 1) nt = clamp(nt + 0.02, 0, 1);
 
+      launchFrames++;
+      if (spin > 0 && launchFrames < hold + ramp) runAcc *= clamp((launchFrames - hold) / ramp, 0, 1);
       v += (runAcc + curPowerCx) * gear[g];
       // wheelspin scrubs speed (run_brake = 0.5): in 1st by surface grip, above 1st by traction
       if (v > 1) {
         if (g === 0) { if (nt < 1) v = Math.max(0, v - 0.5 * clamp(1 - nt * 0.9, 0.1, 0.9)); }
         else if (tract < 1) v = Math.max(0, v - 0.5 * clamp(1 - tract * 0.9, 0.1, 0.9));
       }
-      x += v * clamp(tract, 0, 1) * clamp(nt, 0, 1);
+      // Real runs get full distance for their speed (integrating video speed traces lands exactly
+      // on the finish line), so wheelspin costs speed, not distance.
+      x += v;
       frame++;
 
       // turbo spool (boost drops to 10% on each shift, then rebuilds)

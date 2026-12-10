@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+/*
+ * Builds data/presets.json + data/presets.js: one-click builds for the app's Presets page.
+ * Every preset is produced by the build planner and the race model, so re-run this after a
+ * model change:   node scripts/gen-presets.js
+ */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const P = require('../physics.js');
+const PL = require('../planner.js');
+const db = require('../data/pcr-db.json');
+const names = require('../data/car-names.json');
+
+const ROOT = path.join(__dirname, '..');
+const DRIVE = { heat: 1, shiftGap: 0.2, nosAt: -0.5, launch: 'auto' };
+const out = [];
+const t0 = Date.now();
+const log = (...a) => console.log(`[${((Date.now() - t0) / 1000).toFixed(0).padStart(4)}s]`, ...a);
+
+const partsOf = (b) => Object.fromEntries(PL.SLOTS.filter((s) => b[s] && !b[s].none).map((s) => [s, [b[s].id, b[s].name]]));
+const r2 = (t) => ({ ratios: t.ratios.map((x) => Math.round(x * 100) / 100), fd: Math.round(t.fd * 100) / 100 });
+const carName = (id) => names[id] || `Car #${id}`;
+
+/** Race a car + parts + tune through the model, with the app's default driving settings. */
+function evaluate(carId, b, tune, track, extra = {}) {
+  const car = db.cars.find((c) => c.id === carId);
+  const spec = PL.buildSpec(car, b);
+  if (extra.boost != null && spec.turboPsiMax) spec.boostMax = Math.min(spec.turboPsiMax, extra.boost + 3);
+  const model = PL.makeModelCar(spec);
+  const o = { ...PL.raceOpts(spec, { track, drafting: extra.drafting }), ...extra.opts };
+  let res = P.simulate(model, tune, o), launch = null;
+  if (spec.launchControl && track !== 'top') {
+    launch = P.bestLaunch(model, tune, o);
+    if (launch && launch.gain > 0.001) res = P.simulate(model, tune, { ...o, launchRpm: launch.rpm - 300 });
+  }
+  return { spec, res, launch, cls: PL.classRating(spec), garageHp: Math.round(PL.garageHp(spec)) };
+}
+
+function push(p, carId, b, tune, track, extra = {}) {
+  const e = evaluate(carId, b, tune, track, extra);
+  const cost = PL.cost(db.cars.find((c) => c.id === carId), b, false);
+  out.push({
+    id: p.id, cat: p.cat, title: p.title, sub: p.sub || '', note: p.note || '', verified: !!p.verified, real: p.real || null, credit: p.credit || null,
+    carId, carName: carName(carId), parts: partsOf(b), boost: extra.boost ?? null, tune: r2(tune), track,
+    drafting: extra.drafting || 0, drive: { ...DRIVE },
+    result: { et: e.res.et, trap: e.res.trap, top: e.res.topMph, finishedGear: e.res.finishedGear, cls: e.cls, letter: PL.classLetter(e.cls), garageHp: e.garageHp, weight: e.spec.weight, cost, launchRpm: e.launch && e.launch.gain >= 0.002 ? e.launch.rpm : null },
+  });
+  log(p.id.padEnd(22), carName(carId).padEnd(30), track === 'top' ? e.res.topMph.toFixed(1) + ' mph' : e.res.et.toFixed(3) + ' s', 'class', e.cls);
+}
+
+const best = (R) => PL.plan(db, R).results[0];
+const partObj = (slot, id) => db.parts[slot].find((p) => p.id === id);
+
+// ---------------------------------------------------------------- records & community
+{
+  // ¼-mile world record (Speedrun.com, 5.796 s): Peugeot 205 GTI #140. The planner's build matches
+  // its garage HP (3,717), weight (2,072) and class (1158); the gearing is read off the video.
+  const r = best({ carId: 140, track: 'quarter' });
+  // pin the intake that gives the record car's exact garage HP (3,717) and weight (2,072)
+  r.parts.intake = partObj('intake', 12); // HILBORN SCOOP
+  const tune = P.tuneFromEffective([2.19, 1.33, 1.10, 0.94, 0.80, 0.76], 3.55);
+  push({ id: 'wr-quarter', cat: 'record', verified: true, real: { et: 5.796, trap: 217, src: 'Speedrun.com world record' }, title: '¼ mile world record', sub: '5.796 s on Speedrun.com',
+    note: 'Same garage HP, weight and class as the record car. Gearing read off the record video: shifts at 81, 134, 162 and 189 mph, finishing in 5th.' },
+  140, r.parts, tune, 'quarter');
+
+}
+
+// ---------------------------------------------------------------- community tunes (PCR Discord tuning forum)
+const community = require('../data/community-tunes.json');
+function communityPush(t) {
+  const b = {};
+  const spec = t.parts === 'max' ? community.maxParts : t.parts;
+  for (const [slot, id] of Object.entries(spec)) b[slot] = partObj(slot, id);
+  if (t.engine) b.engine = db.parts.engine.find((e) => e.name === t.engine);
+  const real = t.real ? { et: t.real.et, trap: t.real.trap, approx: !!t.real.approx, src: t.credit ? `${t.credit}'s run` : 'posted run' } : null;
+  const sub = t.sub || (t.real ? `${t.real.approx ? '~' : ''}${t.real.et.toFixed(3)} s real · PCR Discord` : 'PCR Discord tuning forum');
+  push({ id: t.id, cat: t.cat, title: t.title, sub, note: t.note, verified: !!t.real, real, credit: { name: t.credit, src: 'PCR Discord tuning forum' } },
+    t.car, b, { ratios: t.g.slice(0, 6), fd: t.g[6] }, t.track, { boost: t.boost });
+}
+community.tunes.filter((t) => t.cat === 'record').sort((a, b) => (a.real ? a.real.et : 99) - (b.real ? b.real.et : 99)).forEach(communityPush);
+
+// ---------------------------------------------------------------- best per class
+for (const track of ['quarter', 'half', 'mile']) {
+  for (const L of PL.CLASS_LETTERS) {
+    const r = best({ track, targetLetter: L });
+    if (!r) { log('no build for', track, L); continue; }
+    push({ id: `class-${track}-${L}`, cat: 'class', title: `Class ${L} · ${P.TRACKS[track].label}`, sub: 'Quickest build that stays in the class',
+      note: '' }, r.car.id, r.parts, r.tune, track);
+  }
+}
+
+// ---------------------------------------------------------------- budget (shop parts, car price counts)
+for (const [budget, label] of [[250000, '$250K'], [1000000, '$1M'], [3000000, '$3M'], [10000000, '$10M']]) {
+  const r = best({ track: 'quarter', budget, includeCarPrice: true, shopOnly: true });
+  if (!r) continue;
+  push({ id: `budget-${budget}`, cat: 'budget', title: `${label} build · ¼ mile`, sub: 'Shop parts only, car price included',
+    note: `Everything, car included, fits in ${label}.` }, r.car.id, r.parts, r.tune, 'quarter');
+}
+
+// ---------------------------------------------------------------- tournament (glitch-tuned)
+function tournament(id, title, sub, R) {
+  const r = best(R);
+  if (!r) return;
+  const car = PL.makeModelCar(r.spec);
+  // zero the 6th gear (the opponent's copy is raised to 0.25, a dead gear), then refit the final drive
+  let tune = { ratios: [...r.tune.ratios.slice(0, 5), 0], fd: r.tune.fd };
+  const fit = P.fitFinalDrive(car, tune, r.opts);
+  tune = { ratios: tune.ratios, fd: fit.fd };
+  push({ id, cat: 'tournament', title, sub, note: 'Opponents copy your tune but get their 6th gear raised to 0.25 and shift into it. You finish in 5th. Read from the code, not yet tested in a real tournament.' },
+    r.car.id, r.parts, tune, R.track);
+}
+community.tunes.filter((t) => t.cat === 'tournament').forEach(communityPush);
+tournament('tourn-quarter-x', 'Tournament killer · ¼ mile', 'Max power, glitch-tuned 6th', { track: 'quarter' });
+tournament('tourn-quarter-3m', 'Budget tournament car', '$3M shop build, glitch-tuned 6th', { track: 'quarter', budget: 3000000, includeCarPrice: true, shopOnly: true });
+
+// ---------------------------------------------------------------- top speed
+{
+  const r = best({ track: 'top' });
+  push({ id: 'top-speed', cat: 'top', title: 'Top speed', sub: 'Highest aero ceiling, no draft', note: 'Predicted top speed on an open road.' }, r.car.id, r.parts, r.tune, 'top');
+  const d = best({ track: 'top', drafting: 0.8 });
+  push({ id: 'top-speed-draft', cat: 'top', title: '400 mph drafting car', sub: 'Street top speed behind another car',
+    note: 'With a full draft, drag nearly disappears and the game\'s hard cap of 400 mph (internal speed 200) becomes the limit. Gear it so top gear reaches 400 before the rev limiter.' },
+  d.car.id, d.parts, d.tune, 'top', { drafting: 0.8 });
+}
+
+const json = JSON.stringify(out, null, 1);
+fs.writeFileSync(path.join(ROOT, 'data/presets.json'), json + '\n');
+fs.writeFileSync(path.join(ROOT, 'data/presets.js'), `/* Generated by scripts/gen-presets.js — do not edit by hand. */\nwindow.PCR_PRESETS = ${JSON.stringify(out)};\n`);
+log(`wrote ${out.length} presets`);

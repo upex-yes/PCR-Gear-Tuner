@@ -3,719 +3,278 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0f17">
-<meta name="description" content="Gear tuner for Pixel Car Racer, built on the game's own drivetrain math. Pick a track, get the gearing.">
-<title>PCR Gear Tuner</title>
-<style>
-:root{
-  color-scheme:dark;
-  --bg:#0b0f17; --bg2:#0f1520; --card:#141b28; --card2:#1a2333; --line:#253045;
-  --text:#e8edf5; --muted:#8b97ab; --faint:#5b6679;
-  --accent:#ff7a1a; --accent2:#ffb347; --good:#3ddc97; --bad:#ff5d6c; --blue:#5ab0ff;
-  --r:14px; --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1b2436 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.45 var(--font);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
-button,input,select{font:inherit;color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:16px 14px 48px}
-header{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
-.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#ff3d5a);display:grid;place-items:center;box-shadow:0 6px 20px #ff7a1a33;flex:none}
-.logo svg{width:24px;height:24px}
-h1{font-size:20px;margin:0;letter-spacing:.2px}
-.sub{color:var(--muted);font-size:13px;margin:0}
-.hdr-actions{margin-left:auto;display:flex;gap:8px;flex:none}
-.layout{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-.layout>div{min-width:0}
-@media(min-width:960px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}.sticky{position:sticky;top:14px}}
-.card{background:linear-gradient(180deg,var(--card),#121926);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.card+.card{margin-top:14px}
-.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px;display:flex;align-items:center;gap:8px}
-.card h2 .n{background:var(--card2);border:1px solid var(--line);color:var(--accent2);border-radius:6px;font-size:11px;padding:1px 6px}
-.card h2 .right{margin-left:auto;text-transform:none;letter-spacing:0}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
-.field .hint{font-size:11px;color:var(--faint);margin-top:3px}
-input[type=number],input[type=text],select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:16px;outline:none;transition:border-color .15s}
-input[type=number]:focus,input[type=text]:focus,select:focus{border-color:var(--accent)}
-input[type=number]{font-variant-numeric:tabular-nums;-moz-appearance:textfield}
-input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
-.seg button{flex:1;border:0;background:none;padding:9px 6px;border-radius:9px;cursor:pointer;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap}
-.seg button[aria-pressed=true]{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line),0 2px 8px #0005}
-.seg button[aria-pressed=true].hot{background:linear-gradient(135deg,var(--accent),#ff4f3a);color:#fff;box-shadow:none}
-.btn{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,transform .05s}
-.btn:hover{border-color:#3a4862}.btn:is(a){color:var(--text);text-decoration:none}a.btn{color:var(--text);text-decoration:none}.btn:active{transform:translateY(1px)}
-.btn.primary{background:linear-gradient(135deg,var(--accent),#ff4f3a);border-color:transparent;color:#fff}
-.btn.ghost{background:none}
-.btn.sm{padding:6px 10px;font-size:13px}
-.btn.icon{padding:8px;width:38px;height:38px;justify-content:center}
-.row-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.row-actions.sub-actions{margin-top:12px;padding-top:12px;border-top:1px solid #1d2638}
-details.adv{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
-details.adv summary{cursor:pointer;color:var(--muted);font-size:13px;list-style:none}
-details.adv summary::before{content:"▸ ";color:var(--faint)}
-details.adv[open] summary::before{content:"▾ "}
-.derived{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{font-size:12px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
-.chip b{color:var(--text);font-weight:600}
-.cls{width:21px;height:20px;image-rendering:pixelated;image-rendering:crisp-edges;vertical-align:middle;display:inline-block}
-.cls.lg{width:30px;height:28px}
-.chip .cls{width:16px;height:15px;margin:-2px 4px 0 0}
-.lc{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--accent)}
-.lc .txt{flex:1;min-width:200px}
-.lc .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.lc .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.3px}.lc .v small{font-size:13px;color:var(--muted);font-weight:600;margin-left:3px}
-.lc .d{font-size:12px;color:var(--muted)}.lc .d b{color:var(--text);font-weight:600}
-.lc.off{border-left-color:var(--line)}.lc.off .v{font-size:16px}
-.lc .used{font-size:12px;color:var(--muted)}.lc .used::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:6px;vertical-align:1px}
-/* gears */
-.gear{display:grid;grid-template-columns:52px 1fr auto;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid #1d2638}
-.gear:last-child{border-bottom:0}
-.gear .gl{font-weight:700;font-size:14px}
-.gear .gl small{display:block;color:var(--faint);font-weight:500;font-size:11px}
-.gear .ctl{display:flex;align-items:center;gap:4px}
-.gear .ctl input{width:78px;text-align:center;padding:8px 4px}
-.gear .ctl button{width:34px;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-size:18px;line-height:1;color:var(--muted)}
-.gear .ctl button:active{background:var(--card2)}
-.gear input[type=range]{grid-column:1/-1}
-.gear.fd{border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
-.gear .lock{width:auto;height:auto;border:0;background:none}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:none;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--accent) var(--p,50%),#263044 var(--p,50%))}
-input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:#263044}
-input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--accent)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-8px;box-shadow:0 2px 6px #0008;border:3px solid var(--accent)}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
-input[type=range]:disabled{opacity:.45}
-.ladder{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;padding:10px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
-.ladder .full{grid-column:1/-1;font-size:12px;color:var(--muted)}
-/* results */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 11px;min-width:0}
-.stat .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.stat .v{font-size:24px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.5px;white-space:nowrap}
-.stat .v small{font-size:13px;color:var(--muted);font-weight:600;margin-left:2px}
-.stat .d{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted);min-height:16px}
-.stat.hero .v{color:var(--accent2)}
-.d.good{color:var(--good)}.d.bad{color:var(--bad)}
-.chartbox{position:relative;margin-top:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-canvas{display:block;width:100%;height:260px;touch-action:pan-y}
-@media(min-width:960px){canvas{height:300px}}
-.chart-tabs{display:flex;gap:6px;padding:8px 8px 0}
-.legend{display:flex;flex-wrap:wrap;gap:10px;padding:6px 10px 10px;font-size:12px;color:var(--muted)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.tip{position:absolute;pointer-events:none;background:#000c;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12px;font-variant-numeric:tabular-nums;display:none;white-space:nowrap}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px;margin-top:12px}
-th,td{padding:8px 6px;text-align:right;border-bottom:1px solid #1d2638}
-th:first-child,td:first-child{text-align:left}
-th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
-td .bar{display:inline-block;height:4px;border-radius:3px;background:var(--accent);vertical-align:middle;margin-left:6px;opacity:.8}
-.note{font-size:12px;color:var(--faint);margin-top:10px}
-.warn{font-size:13px;color:var(--accent2);background:#ff7a1a14;border:1px solid #ff7a1a40;border-radius:10px;padding:8px 10px;margin-top:10px;display:none}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#1f2a3d;border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:min(520px,92vw)}
-dialog::backdrop{background:#000a}
-dialog h3{margin:0 0 10px}
-dialog ol{padding-left:18px;color:var(--muted)}dialog li{margin:6px 0}
-footer{color:var(--faint);font-size:12px;text-align:center;margin-top:24px}
-footer a{color:var(--muted)}
-.busy{opacity:.6;pointer-events:none}
-/* phone: live result bar */
-.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:#141b28f2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;z-index:10;box-shadow:0 8px 30px #000a;font-variant-numeric:tabular-nums;cursor:pointer;transition:transform .2s,opacity .2s}
-.dock .big{font-size:20px;font-weight:750;color:var(--accent2)}
-.dock .sm{color:var(--muted);font-size:13px}
-.dock .go{margin-left:auto;color:var(--muted);font-size:13px}
-.dock.hide{transform:translateY(130%);opacity:0;pointer-events:none}
-@media(min-width:960px){.dock{display:none}}
-@media(max-width:959px){.wrap{padding-bottom:90px}}
-@media(max-width:420px){.stat .v{font-size:20px}.seg button{font-size:13px;padding:9px 4px}}
-</style>
+<meta name="theme-color" content="#07090f">
+<meta name="description" content="Build, tune and race your Pixel Car Racer car with the game's own physics. One-click presets, a build planner, a gear tuner and a race replay.">
+<title>PCR Tuner</title>
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23ff7a1a'/%3E%3Cpath d='M5 16a7 7 0 1 1 14 0' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M12 16l4-4.5' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.5-5"/></svg></div>
-    <div>
-      <h1>PCR Gear Tuner</h1>
-      <p class="sub">Gearing for Pixel Car Racer, using the game's own drivetrain math</p>
-    </div>
-    <div class="hdr-actions">
-      <a class="btn ghost" href="planner.html" title="Find the best car and parts" style="text-decoration:none">Builds</a>
-      <button class="btn icon ghost" id="helpBtn" title="How to use" aria-label="How to use">?</button>
-      <button class="btn icon ghost" id="unitBtn" title="Switch units" aria-label="Switch units">mph</button>
-    </div>
-  </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="i-garage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8"/><path d="M7 17h10"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4v6M5 14v6M12 4v2M12 10v10M19 4v10M19 18v2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="16" r="2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h8V3M8 21v-7h8v7"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></symbol>
+</svg>
 
-  <div class="layout">
-    <!-- ======================= INPUTS ======================= -->
-    <div>
-      <section class="card" id="carCard">
-        <h2><span class="n">1</span> Your car <span class="right chip" id="carChip">from the dyno</span></h2>
-        <div class="grid2">
-          <div class="field"><label for="redline">Rev limiter (RPM)</label><input id="redline" type="number" inputmode="numeric" min="3000" max="20000" step="50"></div>
-          <div class="field"><label for="peakHp">Peak HP (dyno, nitrous off)</label><input id="peakHp" type="number" inputmode="decimal" min="10" max="20000" step="1"></div>
-          <div class="field"><label for="weight">Weight (lbs)</label><input id="weight" type="number" inputmode="numeric" min="500" max="10000" step="1"></div>
-          <div class="field"><label for="boost">Boost (psi, as the game shows it)</label><input id="boost" type="number" inputmode="decimal" min="0" max="80" step="1"><div class="hint">0 for naturally aspirated</div></div>
-          <div class="field"><label for="grip">Base grip</label><input id="grip" type="number" inputmode="numeric" min="500" max="5000" step="10"><div class="hint">Garage grip minus your tires (slicks are 350)</div></div>
-          <div class="field"><label for="drive">Drivetrain</label><select id="drive"><option value="rwd">RWD / FWD</option><option value="awd">AWD</option></select></div>
-          <div class="field"><label for="nos">Nitrous (+HP)</label><input id="nos" type="number" inputmode="numeric" min="0" max="5000" step="1"><div class="hint">From the nitrous part, 0 for none</div></div>
-          <div class="field"><label for="nosAt">Hit nitrous</label><select id="nosAt"><option value="-99">Don't use</option><option value="-0.5">0.5 s before launch</option><option value="0">At launch</option><option value="0.5">0.5 s in</option><option value="1">1 s in</option><option value="2">2 s in</option></select><div class="hint">It kicks in 1 s after you press it, so hitting it early helps</div></div>
-        </div>
-        <div class="grid2" style="margin-top:10px">
-          <div class="field"><label for="heat">Launch</label><select id="heat"><option value="1">Perfect burnout</option><option value="0.9">Good burnout</option><option value="0.333">No burnout</option></select><div class="hint">Warm tires launch much harder</div></div>
-          <div class="field"><label for="shiftGap">Your shifting</label><select id="shiftGap"><option value="0">Instant (auto)</option><option value="0.2">Quick (0.2 s)</option><option value="0.3">Normal (0.3 s)</option><option value="0.5">Relaxed (0.5 s)</option></select><div class="hint">Shortest time you spend in a gear</div></div>
-        </div>
-        <details class="adv">
-          <summary>More engine settings</summary>
-          <div class="grid2" style="margin-top:10px">
-            <div class="field"><label for="disp">Displacement (L)</label><input id="disp" type="number" inputmode="decimal" min="1" max="8" step="0.1"><div class="hint">Adds low-RPM torque</div></div>
-            <div class="field"><label for="launch">Launch RPM</label><input id="launch" type="number" inputmode="numeric" min="800" max="20000" step="50"><div class="hint">Revs held before the green</div></div>
-          </div>
-        </details>
-        <div class="derived" id="derived"></div>
-      </section>
-
-      <section class="card">
-        <h2><span class="n">2</span> Race</h2>
-        <div class="seg" id="trackSeg" role="group" aria-label="Track">
-          <button data-v="quarter">¼ mile</button><button data-v="half">½ mile</button><button data-v="mile">1 mile</button><button data-v="top">Top speed</button>
-        </div>
-        <div class="grid2" style="margin-top:12px">
-          <div class="field"><label>Shift at</label>
-            <div class="seg" id="shiftSeg" role="group" aria-label="Shift mode"><button data-v="auto">Best</button><button data-v="fixed">Fixed RPM</button></div>
-          </div>
-          <div class="field"><label for="shiftRpm">Shift RPM</label><input id="shiftRpm" type="number" inputmode="numeric" min="1000" max="20000" step="50"></div>
-        </div>
-        <div class="note" id="shiftNote"></div>
-      </section>
-
-      <section class="card" id="tuneCard">
-        <h2><span class="n">3</span> Gearing
-          <span class="right"><span class="seg" id="slotSeg" style="display:inline-flex" role="group" aria-label="Setup"><button data-v="A">Setup A</button><button data-v="B">Setup B</button></span></span>
-        </h2>
-        <div class="seg" id="modeSeg" role="group" aria-label="Ratio mode" style="margin-bottom:10px">
-          <button data-v="ladder">Auto spacing</button><button data-v="manual">Manual</button>
-        </div>
-        <div class="ladder" id="ladderBox">
-          <div class="field"><label for="ladderShift">Shift from (RPM)</label><input id="ladderShift" type="number" inputmode="numeric" step="50"></div>
-          <div class="field"><label for="ladderAfter">Land at (RPM)</label><input id="ladderAfter" type="number" inputmode="numeric" step="50"></div>
-          <div class="full">Set 1st gear. The other gears are spaced so every shift lands at the same RPM. Keep it a little under peak HP RPM.</div>
-        </div>
-        <div id="gears"></div>
-        <div class="row-actions">
-          <button class="btn primary" id="optBtn" title="Search 1st gear, spacing and final drive for the quickest run on this track">⚡ Best tune for track</button>
-          <button class="btn" id="fitBtn" title="Keep your ratios and find the quickest final drive for this track">Best final drive</button>
-          <button class="btn" id="targetBtn">Target speed…</button>
-        </div>
-        <div class="row-actions sub-actions">
-          <button class="btn sm ghost" id="copyAB">Copy to <span id="otherSlot">B</span></button>
-          <button class="btn sm ghost" id="stockBtn">Game default</button>
-          <button class="btn sm ghost" id="exportBtn">Export .txt</button>
-          <button class="btn sm ghost" id="shareBtn">Share link</button>
-        </div>
-      </section>
-    </div>
-
-    <!-- ======================= RESULTS ======================= -->
-    <div class="sticky">
-      <section class="card" id="results">
-        <h2>Predicted run <span class="right chip" id="resTrack">¼ mile</span></h2>
-        <div class="stats">
-          <div class="stat hero"><div class="k" id="k1">Time</div><div class="v" id="vEt">–</div><div class="d" id="dEt"></div></div>
-          <div class="stat"><div class="k" id="k2">Trap</div><div class="v" id="vTrap">–</div><div class="d" id="dTrap"></div></div>
-          <div class="stat"><div class="k">Finishes in</div><div class="v" id="vGear">–</div><div class="d" id="dGear"></div></div>
-        </div>
-        <div class="lc" id="lcTip" hidden></div>
-        <div class="warn" id="warn"></div>
-        <div class="chartbox">
-          <div class="chart-tabs"><div class="seg" id="chartSeg" style="width:100%"><button data-v="rpm">RPM vs speed</button><button data-v="time">Speed vs time</button></div></div>
-          <canvas id="chart" aria-label="Run chart"></canvas>
-          <div class="tip" id="tip"></div>
-          <div class="legend" id="legend"></div>
-        </div>
-        <table id="gearTable"></table>
-        <p class="note">Simulated at the game's 30 fps, including the clutch-drop launch kick, wheelspin and grip recovery. Late or missed shifts will add time. Speeds and RPM drops come straight from the game's formulas.</p>
-      </section>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="#presets" aria-label="PCR Tuner home">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.5-5"/></svg></span>
+      <span><b>PCR Tuner</b><small>Pixel Car Racer, by the numbers</small></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <button data-go="presets"><svg><use href="#i-star"/></svg>Presets</button>
+      <button data-go="garage"><svg><use href="#i-garage"/></svg>Garage</button>
+      <button data-go="tune"><svg><use href="#i-tune"/></svg>Tune</button>
+      <button data-go="race"><svg><use href="#i-flag"/></svg>Race</button>
+    </nav>
+    <div class="top-actions">
+      <button class="btn ghost sm" id="unitBtn" title="Switch units">mph</button>
+      <button class="btn ghost icon" id="helpBtn" title="How it works" aria-label="How it works"><svg><use href="#i-help"/></svg></button>
     </div>
   </div>
+</header>
+
+<div class="wrap">
+  <div class="carbar" id="carbar"></div>
+
+  <!-- ===================================================== PRESETS -->
+  <section class="view" data-view="presets" aria-label="Presets">
+    <div class="hero">
+      <h1>Build it. Tune it. <em>Race it.</em></h1>
+      <p>Every number comes from Pixel Car Racer's own code and is checked against real runs, including the world records. Start from a proven build below, or put your own car together in the Garage.</p>
+      <div class="row"><button class="btn primary" data-go="garage"><svg><use href="#i-garage"/></svg>Build my car</button><a class="btn ghost" href="docs/TECHNIQUE-QUICK.md">Driving guide</a></div>
+      <div class="cars" id="heroCars"></div>
+    </div>
+    <div class="filters">
+      <div class="seg" id="pcat" role="group" aria-label="Category"></div>
+      <div class="seg" id="ptrack" role="group" aria-label="Track"></div>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+    <p class="note" id="pnote"></p>
+  </section>
+
+  <!-- ===================================================== GARAGE -->
+  <section class="view" data-view="garage" aria-label="Garage">
+    <div class="cols">
+      <div class="stack">
+        <div class="showroom" id="showroom">
+          <div class="stagebox" id="stage"></div>
+          <div class="pick">
+            <div class="ac-wrap"><input id="carInput" type="text" autocomplete="off" spellcheck="false" placeholder="Search 189 cars: name, number, region or drivetrain"></div>
+          </div>
+        </div>
+        <div class="card" id="statsCard">
+          <h2>Stats <span class="right" id="statsSrc"></span></h2>
+          <div id="statsBody"></div>
+        </div>
+        <div class="card" id="savedCard">
+          <h2><svg class="ico"><use href="#i-save"/></svg>Saved builds <span class="right"><button class="btn sm" id="saveBtn">Save current</button></span></h2>
+          <div id="savedList"></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card" id="partsCard">
+          <h2>Parts <span class="right"><div class="seg" id="modeSeg" role="group" aria-label="Car source"><button data-v="build">From parts</button><button data-v="manual">Dyno numbers</button></div></span></h2>
+          <div id="buildPane">
+            <div class="slots" id="slots"></div>
+            <div class="grid2" style="margin-top:10px">
+              <div class="field" id="boostField"><label for="boostIn">Boost (psi, as shown)</label><input id="boostIn" type="number" inputmode="decimal" min="0" max="60" step="1"></div>
+              <div class="field"><label for="rideIn">Ride height</label><select id="rideIn"><option value="4">Maxed (+8 class)</option><option value="0">Stock</option></select></div>
+            </div>
+            <div id="fitWarn"></div>
+            <details class="adv">
+              <summary>Other parts you own</summary>
+              <div class="ac-wrap" style="margin-top:10px"><input id="ownAdd" type="text" autocomplete="off" spellcheck="false" placeholder="Add a part you own that isn't on this car"></div>
+              <div class="ochips" id="ownChips"></div>
+              <div class="note">Owned parts count as free when you search for a better build.</div>
+            </details>
+            <div class="row sub">
+              <button class="btn primary" data-go="tune"><svg><use href="#i-tune"/></svg>Tune this car</button>
+              <button class="btn" id="shareBuildBtn"><svg><use href="#i-share"/></svg>Share</button>
+              <button class="btn ghost" id="clearBtn">Clear</button>
+            </div>
+          </div>
+          <div id="manualPane" hidden>
+            <p class="note" style="margin-top:0">For any car: dyno it in-game with nitrous off and enter what you see.</p>
+            <div class="grid2">
+              <div class="field"><label for="m_redline">Rev limiter (RPM)</label><input id="m_redline" type="number" inputmode="numeric" step="50"></div>
+              <div class="field"><label for="m_peakHp">Peak HP (dyno, no nitrous)</label><input id="m_peakHp" type="number" inputmode="decimal" step="1"></div>
+              <div class="field"><label for="m_weight">Weight (lbs)</label><input id="m_weight" type="number" inputmode="numeric" step="1"></div>
+              <div class="field"><label for="m_boost">Boost (psi, as shown)</label><input id="m_boost" type="number" inputmode="decimal" step="1"></div>
+              <div class="field"><label for="m_grip">Base grip</label><input id="m_grip" type="number" inputmode="numeric" step="10"><div class="hint">Garage grip minus tires (slicks are 350)</div></div>
+              <div class="field"><label for="m_nos">Nitrous shot (hp)</label><input id="m_nos" type="number" inputmode="numeric" step="1"></div>
+              <div class="field"><label for="m_drive">Drivetrain</label><select id="m_drive"><option value="rwd">RWD / FWD</option><option value="awd">AWD</option></select></div>
+              <div class="field"><label for="m_disp">Displacement (L)</label><input id="m_disp" type="number" inputmode="decimal" step="0.1"></div>
+            </div>
+            <div class="row sub"><button class="btn primary" data-go="tune"><svg><use href="#i-tune"/></svg>Tune this car</button></div>
+          </div>
+        </div>
+
+        <div class="card" id="findCard">
+          <h2><svg class="ico"><use href="#i-bolt"/></svg>Find a better build</h2>
+          <div class="seg hot" id="fTrack" role="group" aria-label="Track"></div>
+          <div class="sub2">Car</div>
+          <div class="seg" id="fCar" role="group" aria-label="Which car"><button data-v="mine">This car</button><button data-v="any">Any car</button></div>
+          <div class="sub2">Target class</div>
+          <div class="clspick" id="fClass" role="group" aria-label="Target class"></div>
+          <div class="grid2" style="margin-top:12px">
+            <div class="field"><label for="fBudget">Budget ($)</label><input id="fBudget" type="number" inputmode="numeric" placeholder="No limit"></div>
+            <div class="field"><label for="fOwned">Parts you own</label><select id="fOwned"><option value="free">Count as free</option><option value="only">Use only these</option><option value="ignore">Ignore</option></select></div>
+          </div>
+          <label class="check"><input type="checkbox" id="fShop"> Shop parts only (no crate parts you don't own)</label>
+          <details class="adv">
+            <summary>More filters</summary>
+            <div class="grid2" style="margin-top:10px">
+              <div class="field"><label for="fInduction">Induction</label><select id="fInduction"><option value="any">Any</option><option value="turbo">Turbo only</option><option value="supercharger">Supercharger only</option><option value="na">None (NA)</option></select></div>
+              <div class="field"><label for="fRegion">Dealership region</label><select id="fRegion"><option value="">Any</option><option value="NA">North America</option><option value="EU">Europe</option><option value="Asia">Asia</option></select></div>
+              <div class="field"><label for="fDrive">Drivetrain</label><select id="fDrive"><option value="">Any</option><option value="rwd">RWD</option><option value="fwd">FWD</option><option value="awd">AWD</option></select></div>
+              <div class="field"><label for="fMaxPart">Max price per part ($)</label><input id="fMaxPart" type="number" inputmode="numeric" placeholder="No limit"></div>
+            </div>
+            <label class="check"><input type="checkbox" id="fNoSwap"> Keep the stock engine</label>
+            <label class="check"><input type="checkbox" id="fNoNos"> No nitrous</label>
+            <label class="check"><input type="checkbox" id="fCarPrice"> A new car's price counts toward the budget</label>
+          </details>
+          <div class="row"><button class="btn primary" id="findBtn"><svg><use href="#i-bolt"/></svg>Find builds</button></div>
+          <div class="progress" id="prog"><i></i></div>
+          <div class="note" id="progText"></div>
+          <div id="findList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== TUNE -->
+  <section class="view" data-view="tune" aria-label="Tune">
+    <div class="cols wide-r">
+      <div class="stack">
+        <div class="card">
+          <h2>Track</h2>
+          <div class="seg hot" id="trackSeg" role="group" aria-label="Track"></div>
+          <label class="check" id="draftRow" style="margin-top:8px"><input type="checkbox" id="draftIn"> Drafting behind another car (street top-speed runs)</label>
+        </div>
+        <div class="card" id="gearCard">
+          <h2>Gearing <span class="right"><div class="seg" id="slotSeg" role="group" aria-label="Setup"><button data-v="A">Setup A</button><button data-v="B">Setup B</button></div></span></h2>
+          <div class="seg" id="ratioSeg" role="group" aria-label="Ratio mode" style="margin-bottom:10px"><button data-v="ladder">Auto spacing</button><button data-v="manual">Manual</button></div>
+          <div class="ladder" id="ladderBox">
+            <div class="field"><label for="ladderShift">Shift from (RPM)</label><input id="ladderShift" type="number" inputmode="numeric" step="50"></div>
+            <div class="field"><label for="ladderAfter">Land at (RPM)</label><input id="ladderAfter" type="number" inputmode="numeric" step="50"></div>
+            <div class="full">Set 1st gear and the other gears are spaced so every shift lands at the same RPM.</div>
+          </div>
+          <div id="gears"></div>
+          <div class="row">
+            <button class="btn primary" id="optBtn"><svg><use href="#i-bolt"/></svg>Best tune for track</button>
+            <button class="btn" id="fitBtn">Best final drive</button>
+            <button class="btn" id="targetBtn">Target speed…</button>
+          </div>
+          <div class="row sub">
+            <button class="btn sm ghost" id="copyAB">Copy to <span id="otherSlot">B</span></button>
+            <button class="btn sm ghost" id="stockBtn">Game default</button>
+            <button class="btn sm ghost" id="glitchBtn" title="Zero 6th gear: tournament opponents get a dead top gear">Tournament 6th</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>How you drive</h2>
+          <div class="grid2">
+            <div class="field"><label for="d_heat">Burnout</label><select id="d_heat"><option value="1">Perfect (green mark)</option><option value="0.9">Good</option><option value="0.333">None</option></select></div>
+            <div class="field"><label for="d_shift">Shifting</label><select id="d_shift"><option value="0">Instant</option><option value="0.2">Quick (0.2 s)</option><option value="0.3">Normal (0.3 s)</option><option value="0.5">Relaxed (0.5 s)</option></select></div>
+            <div class="field"><label for="d_nos">Nitrous</label><select id="d_nos"><option value="-99">Don't use</option><option value="-0.5">0.5 s before the green</option><option value="0">At launch</option><option value="1">1 s in</option></select></div>
+            <div class="field"><label for="d_launch">Launch</label><select id="d_launch"><option value="auto">Best (launch control if fitted)</option><option value="limiter">Off the rev limiter</option><option value="custom">Custom RPM…</option></select></div>
+            <div class="field" id="launchRpmField" hidden><label for="d_launchRpm">Launch RPM</label><input id="d_launchRpm" type="number" inputmode="numeric" step="50"></div>
+            <div class="field"><label>Shift point</label><div class="seg" id="shiftSeg" role="group" aria-label="Shift point"><button data-v="auto">Best</button><button data-v="fixed">Fixed</button></div></div>
+            <div class="field" id="shiftRpmField" hidden><label for="shiftRpm">Shift RPM</label><input id="shiftRpm" type="number" inputmode="numeric" step="50"></div>
+          </div>
+        </div>
+      </div>
+      <div class="stack sticky">
+        <div class="card" id="tuneResult"></div>
+        <div class="card">
+          <h2>RPM vs speed</h2>
+          <div class="chartbox" style="margin-top:0"><canvas id="rpmChart" aria-label="RPM vs speed chart"></canvas><div class="tip" id="rpmTip"></div><div class="legend" id="rpmLegend"></div></div>
+          <table id="gearTable"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== RACE -->
+  <section class="view" data-view="race" aria-label="Race">
+    <div class="replay">
+      <canvas id="replay" aria-label="Race replay"></canvas>
+      <div class="ctl"><button class="btn primary sm" id="playBtn"><svg><use href="#i-play"/></svg>Race</button></div>
+      <div class="ghost"><select id="ghostSel" aria-label="Race against"></select></div>
+    </div>
+    <div class="cols" style="margin-top:16px">
+      <div class="stack">
+        <div class="card" id="raceResult"></div>
+        <div class="card">
+          <h2>Speed vs time</h2>
+          <div class="chartbox" style="margin-top:0"><canvas id="timeChart" aria-label="Speed vs time chart"></canvas><div class="tip" id="timeTip"></div><div class="legend" id="timeLegend"></div></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card" id="shiftCard"></div>
+        <div class="card">
+          <h2>Take it with you</h2>
+          <div class="row" style="margin-top:0">
+            <button class="btn primary" id="shareBtn"><svg><use href="#i-share"/></svg>Share build + tune</button>
+            <button class="btn" id="saveBtn2"><svg><use href="#i-save"/></svg>Save</button>
+            <button class="btn ghost" id="exportBtn">Export .txt</button>
+          </div>
+          <p class="note">A share link opens this exact car, parts, tune and driving setup.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <footer>
-    Physics read from the game's own code · <a href="PCRGearTunerv2.0.html">Classic v2 (other games)</a> · <a href="https://github.com/upex-yes/PCR-Gear-Tuner">GitHub</a> · Not affiliated with Studio Furukawa
+    Physics read from the game's own code and checked against real runs ·
+    <a href="docs/TECHNIQUE.md">Driving guide</a> · <a href="docs/PCR-physics-reference.md">Physics reference</a> ·
+    <a href="https://github.com/upex-yes/PCR-Gear-Tuner">GitHub</a> · Car art © Studio Furukawa · Not affiliated with Studio Furukawa
   </footer>
 </div>
 
 <dialog id="targetDlg">
   <h3>Target speed at the line</h3>
-  <p class="sub">Keeps your ratios and sets the final drive so top gear reaches the shift RPM at this speed.</p>
+  <p class="muted">Keeps your ratios and sets the final drive so top gear reaches the shift RPM at this speed.</p>
   <div class="field" style="margin:12px 0"><label for="targetMph" id="targetLbl">Speed (mph)</label><input id="targetMph" type="number" inputmode="decimal" min="10" max="500" step="1"></div>
   <div class="note" id="targetNote"></div>
-  <div class="row-actions"><button class="btn primary" id="targetApply">Apply</button><button class="btn" id="targetUseSim">Use predicted trap</button><button class="btn ghost" id="targetCancel">Cancel</button></div>
+  <div class="row"><button class="btn primary" id="targetApply">Apply</button><button class="btn" id="targetUseSim">Use predicted</button><button class="btn ghost" id="targetCancel">Cancel</button></div>
+</dialog>
+
+<dialog id="saveDlg">
+  <h3>Save this build</h3>
+  <div class="field" style="margin:12px 0"><label for="saveName">Name</label><input id="saveName" type="text" maxlength="60"></div>
+  <div class="row"><button class="btn primary" id="saveOk">Save</button><button class="btn ghost" id="saveCancel">Cancel</button></div>
 </dialog>
 
 <dialog id="helpDlg">
-  <h3>How to use</h3>
+  <h3>How it works</h3>
   <ol>
-    <li>Dyno your car in-game with nitrous off. Enter the <b>rev limiter</b> (where the needle settles) and <b>peak HP</b>. Add weight and grip from the garage stats, plus boost if it's turbocharged. Set how you launch and how fast you shift.</li>
-    <li>Check the chip under your car. <i>Model peak HP @</i> should land near your dyno's peak RPM. If it's far off, adjust boost.</li>
-    <li>Pick a track, then tap <b>⚡ Best tune for track</b>. Or set the ratios yourself and tap <b>Best final drive</b>.</li>
-    <li>Copy the ratios into the game's tuning screen. Try the same tune in Setup B with a small change to compare.</li>
+    <li><b>Presets</b>: one-click builds, from the ¼-mile world record to the best car in every class. Load one and it's set up everywhere.</li>
+    <li><b>Garage</b>: pick a car, fit parts, see class and stats. <i>Find a better build</i> searches every car and part for your track, budget and class.</li>
+    <li><b>Tune</b>: gear ratios and final drive, with <i>Best tune for track</i>. Copy the ratios into the game's tuning screen.</li>
+    <li><b>Race</b>: the predicted time, your launch control setting, when to shift, and a replay against the world record or Setup B.</li>
   </ol>
-  <p class="note">Speed vs RPM in PCR: <code>MPH = (RPM − 1300) ÷ (45 × ratio × FD/3.55)</code>. The game adds 500 RPM while you're on the throttle, and final drive stops helping above 5.31. Tire size doesn't matter.</p>
-  <div class="row-actions"><button class="btn primary" id="helpClose">Got it</button></div>
+  <p class="note">The race model runs the game's own 30 fps physics, checked against 12 real runs (±0.09 s) and the Speedrun.com records. Your own times vary about ±0.07 s run to run. Full details in the <a href="docs/TECHNIQUE.md">driving guide</a>.</p>
+  <div class="row"><button class="btn primary" id="helpClose">Let's go</button></div>
 </dialog>
 
-<div class="dock" id="dock" role="button" aria-label="Jump to results"><span class="big" id="dockA">–</span><span class="sm" id="dockB"></span><span class="go">Results ↓</span></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
+<script src="data/pcr-db.js"></script>
+<script src="data/car-names.js"></script>
+<script src="data/presets.js"></script>
+<script src="data/runs.js"></script>
 <script src="physics.js"></script>
-<script>
-(() => {
-'use strict';
-const P = window.PCR;
-const $ = (id) => document.getElementById(id);
-const GEAR_NAMES = ['1st','2nd','3rd','4th','5th','6th'];
-const KPH = 1.609344;
-const STORE = 'pcr-gear-tuner-v3';
-
-/* ---------------- state ---------------- */
-const defaults = () => ({
-  car: { redline: 8200, peakHp: 450, weight: 2800, boost: 0, disp: 3.0, launch: 7900, grip: 1300, drive: 'rwd', heat: 1, shiftGap: 0.3, nos: 0, nosAt: 0, cls: '' },
-  track: 'quarter', shiftMode: 'auto', shiftRpm: 8100, units: 'mph', chart: 'rpm', slot: 'A',
-  slots: {
-    A: { mode: 'ladder', ratios: P.DEFAULT_TUNE.ratios.slice(), fd: P.DEFAULT_TUNE.fd, ladderShift: 8100, ladderAfter: 6900 },
-    B: { mode: 'manual', ratios: P.DEFAULT_TUNE.ratios.slice(), fd: P.DEFAULT_TUNE.fd, ladderShift: 8100, ladderAfter: 6900 },
-  },
-});
-let S = load();
-function load() {
-  let s = defaults();
-  try {
-    const hash = location.hash.startsWith('#t=') ? JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3))))) : null;
-    const saved = hash || JSON.parse(localStorage.getItem(STORE) || 'null');
-    if (saved) s = merge(s, saved);
-    if (hash) history.replaceState(null, '', location.pathname);
-  } catch (e) { /* ignore bad data */ }
-  return s;
-}
-function merge(a, b) { for (const k in b) { if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k]) merge(a[k], b[k]); else if (b[k] !== undefined) a[k] = b[k]; } return a; }
-const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} };
-const slot = () => S.slots[S.slot];
-const other = () => S.slots[S.slot === 'A' ? 'B' : 'A'];
-
-/* ---------------- units ---------------- */
-const spd = (mph) => S.units === 'mph' ? mph : mph * KPH;
-const fromSpd = (v) => S.units === 'mph' ? v : v / KPH;
-const uLbl = () => S.units === 'mph' ? 'mph' : 'km/h';
-const f0 = (n) => Number.isFinite(n) ? Math.round(n).toLocaleString() : '–';
-const f1 = (n) => Number.isFinite(n) ? n.toFixed(1) : '–';
-const f2 = (n) => Number.isFinite(n) ? n.toFixed(2) : '–';
-const f3 = (n) => Number.isFinite(n) ? n.toFixed(3) : '–';
-
-/* ---------------- segmented controls ---------------- */
-function seg(id, get, set) {
-  const el = $(id);
-  const paint = () => el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === get())));
-  el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.v); paint(); });
-  paint();
-  return paint;
-}
-const paintTrack = seg('trackSeg', () => S.track, (v) => { S.track = v; update(); });
-$('trackSeg').querySelectorAll('button').forEach((b) => b.classList.add('hot'));
-const paintShift = seg('shiftSeg', () => S.shiftMode, (v) => { S.shiftMode = v; syncInputs(); update(); });
-const paintSlot = seg('slotSeg', () => S.slot, (v) => { S.slot = v; buildGears(); syncInputs(); update(); });
-const paintMode = seg('modeSeg', () => slot().mode, (v) => { slot().mode = v; if (v === 'ladder') applyLadder(); buildGears(); syncInputs(); update(); });
-const paintChart = seg('chartSeg', () => S.chart, (v) => { S.chart = v; draw(); save(); });
-
-/* ---------------- car inputs ---------------- */
-const carFields = { redline: 'redline', peakHp: 'peakHp', weight: 'weight', boost: 'boost', disp: 'disp', launch: 'launch', grip: 'grip', nos: 'nos' };
-const carSelects = { drive: 'drive', heat: 'heat', shiftGap: 'shiftGap', nosAt: 'nosAt' };
-for (const [id, key] of Object.entries(carSelects)) $(id).addEventListener('change', () => { const v = $(id).value; S.car[key] = key === 'drive' ? v : parseFloat(v); update(); });
-for (const [id, key] of Object.entries(carFields)) {
-  $(id).addEventListener('input', () => { const v = parseFloat($(id).value); if (Number.isFinite(v)) { S.car[key] = v; if (S.car.cls && ['redline', 'peakHp', 'weight', 'boost', 'nos'].includes(key)) { S.car.cls = ''; paintCls(); } update(); } });
-}
-$('shiftRpm').addEventListener('input', () => { const v = parseFloat($('shiftRpm').value); if (Number.isFinite(v)) { S.shiftRpm = v; update(); } });
-$('ladderShift').addEventListener('input', () => { const v = parseFloat($('ladderShift').value); if (Number.isFinite(v)) { slot().ladderShift = v; applyLadder(); refreshGearInputs(); update(); } });
-$('ladderAfter').addEventListener('input', () => { const v = parseFloat($('ladderAfter').value); if (Number.isFinite(v)) { slot().ladderAfter = v; applyLadder(); refreshGearInputs(); update(); } });
-
-/* ---------------- class icon (only for builds sent over from the planner) ---------------- */
-const CLASS_LETTERS = ['A', 'B', 'C', 'D', 'F', 'S', 'R', 'R1', 'R2', 'X'];
-const clsIcon = (L, big) => (CLASS_LETTERS.includes(L) ? `<img class="cls${big ? ' lg' : ''}" src="assets/class/${L}.png" alt="${L}" title="Class ${L}">` : '');
-function paintCls() {
-  const L = S.car.cls || '';
-  $('carChip').innerHTML = L ? `${clsIcon(L)}Class ${L} build` : 'from the dyno';
-  $('resTrack').innerHTML = (L ? clsIcon(L) : '') + P.TRACKS[S.track].label;
-}
-
-function syncInputs() {
-  for (const [id, key] of Object.entries(carFields)) if (document.activeElement !== $(id)) $(id).value = S.car[key];
-  for (const [id, key] of Object.entries(carSelects)) { const want = String(S.car[key]); const opt = [...$(id).options].find((o) => o.value === want || Math.abs(parseFloat(o.value) - parseFloat(want)) < 0.01); if (opt) $(id).value = opt.value; }
-  if (document.activeElement !== $('shiftRpm')) $('shiftRpm').value = S.shiftRpm;
-  $('shiftRpm').disabled = S.shiftMode === 'auto';
-  $('ladderShift').value = slot().ladderShift; $('ladderAfter').value = slot().ladderAfter;
-  $('ladderBox').style.display = slot().mode === 'ladder' ? '' : 'none';
-  $('otherSlot').textContent = S.slot === 'A' ? 'B' : 'A';
-  $('unitBtn').textContent = S.units === 'mph' ? 'mph' : 'km/h';
-  paintTrack(); paintShift(); paintSlot(); paintMode(); paintChart(); paintCls();
-}
-
-/* ---------------- gear rows ---------------- */
-function rowHtml(i, label, sub) {
-  return `<div class="gear${i === 'fd' ? ' fd' : ''}" data-i="${i}">
-    <div class="gl">${label}<small>${sub}</small></div>
-    <span></span>
-    <div class="ctl"><button type="button" data-d="-1" aria-label="Decrease">−</button><input type="number" inputmode="decimal" step="0.01"><button type="button" data-d="1" aria-label="Increase">+</button></div>
-    <input type="range" step="0.01" aria-label="${label}">
-  </div>`;
-}
-function buildGears() {
-  const box = $('gears');
-  box.innerHTML = GEAR_NAMES.map((g, i) => rowHtml(i, g, '')).join('') + rowHtml('fd', 'Final', 'drive');
-  box.querySelectorAll('.gear').forEach((row) => {
-    const i = row.dataset.i;
-    const isFd = i === 'fd';
-    const lim = isFd ? P.FD_LIMITS : P.RATIO_LIMITS;
-    const range = row.querySelector('input[type=range]'), num = row.querySelector('input[type=number]');
-    range.min = num.min = lim.min; range.max = num.max = lim.max;
-    const set = (v, from) => {
-      v = P.clamp(P.round2(v), lim.min, lim.max);
-      if (isFd) slot().fd = v;
-      else {
-        slot().ratios[i] = v;
-        // editing 1st gear in auto-spacing rebuilds the ladder; editing others switches to manual
-        if (slot().mode === 'ladder') { if (+i === 0) applyLadder(); else { slot().mode = 'manual'; paintMode(); $('ladderBox').style.display = 'none'; } }
-      }
-      refreshGearInputs(from);
-      update();
-    };
-    range.addEventListener('input', () => set(parseFloat(range.value), range));
-    num.addEventListener('input', () => { const v = parseFloat(num.value); if (Number.isFinite(v)) set(v, num); });
-    num.addEventListener('blur', () => refreshGearInputs());
-    row.querySelectorAll('.ctl button').forEach((b) => {
-      let t, rep;
-      const step = () => set((isFd ? slot().fd : slot().ratios[i]) + 0.01 * +b.dataset.d);
-      b.addEventListener('pointerdown', (e) => { e.preventDefault(); step(); t = setTimeout(() => { rep = setInterval(step, 60); }, 380); });
-      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => { clearTimeout(t); clearInterval(rep); }));
-    });
-  });
-  refreshGearInputs();
-}
-function refreshGearInputs(skip) {
-  $('gears').querySelectorAll('.gear').forEach((row) => {
-    const i = row.dataset.i, isFd = i === 'fd';
-    const v = isFd ? slot().fd : slot().ratios[i];
-    const lim = isFd ? P.FD_LIMITS : P.RATIO_LIMITS;
-    const range = row.querySelector('input[type=range]'), num = row.querySelector('input[type=number]');
-    if (range !== skip) range.value = v;
-    if (num !== skip && document.activeElement !== num) num.value = v.toFixed(2);
-    range.style.setProperty('--p', ((v - lim.min) / (lim.max - lim.min) * 100) + '%');
-    range.disabled = !isFd && slot().mode === 'ladder' && +i > 0;
-  });
-}
-function applyLadder() {
-  const s = slot();
-  s.ratios = P.ladder(s.ratios[0], s.ladderShift, s.ladderAfter, 6).map((r) => P.clamp(r, 0, 4));
-}
-
-/* ---------------- model ---------------- */
-function car() {
-  const c = S.car;
-  return P.makeCar({ redline: c.redline, peakHp: c.peakHp, weight: c.weight, displacement: c.disp, boostMax: c.boost > 0 ? c.boost + 3 : 0, grip: c.grip, awd: c.drive === 'awd', nos: c.nos || 0 });
-}
-const shiftOpt = () => S.shiftMode === 'auto' ? 'auto' : S.shiftRpm;
-const simOpts = () => ({ track: S.track, shift: shiftOpt(), launchRpm: S.car.launch, tireHeat: S.car.heat, minShiftGap: S.car.shiftGap, nosAt: S.car.nosAt > -90 ? S.car.nosAt : null });
-function run(tune, opts = {}) {
-  return P.simulate(car(), tune, { ...simOpts(), ...opts });
-}
-const tuneOf = (s) => ({ ratios: s.ratios.slice(), fd: s.fd });
-
-/* ---------------- results ---------------- */
-let last = null, raf = 0;
-function update() { if (!raf) { raf = 1; queueMicrotask(() => { raf = 0; render(); }); } save(); }
-/* ---------------- launch control ---------------- */
-let lcBest = null;
-function renderLaunch(c, tune) {
-  const el = $('lcTip');
-  lcBest = S.track === 'top' ? null : P.bestLaunch(c, tune, { ...simOpts(), preferRpm: S.car.launch + 300 });
-  if (!lcBest) { el.hidden = true; return; }
-  el.hidden = false;
-  if (lcBest.gain < 0.002) {
-    el.className = 'lc off';
-    el.innerHTML = `<div class="txt"><div class="k">Launch control</div><div class="v">Not needed</div><div class="d">This setup launches best off the rev limiter.</div></div>`;
-    return;
-  }
-  el.className = 'lc';
-  const using = Math.abs(S.car.launch - (lcBest.rpm - 300)) < 60;
-  el.innerHTML = `<div class="txt"><div class="k">Launch control</div><div class="v">${f0(lcBest.rpm)}<small>rpm</small></div>
-    <div class="d"><b>${lcBest.gain.toFixed(3)} s</b> quicker than launching off the limiter · needs a +2STEP or FLUX ECU</div></div>
-    ${using ? '<span class="used">In this prediction</span>' : '<button class="btn sm ghost" id="lcUse" title="Race the prediction with this launch">Use in prediction</button>'}`;
-  const b = $('lcUse');
-  if (b) b.addEventListener('click', () => { S.car.launch = lcBest.rpm - 300; syncInputs(); update(); });
-}
-
-function render() {
-  const c = car();
-  const valid = c.redline > 1500 && c.power > 0 && c.weight > 0;
-  const tune = tuneOf(slot());
-  const res = valid ? run(tune, { trace: true }) : null;
-  const cmp = valid ? run(tuneOf(other())) : null;
-  last = { c, tune, res, cmp };
-
-  // derived chips
-  $('derived').innerHTML = valid ? [
-    `Model peak HP @ <b>${f0(c.peakHpRpm)}</b> rpm`,
-    `Peak TQ <b>${f0(c.peakTq)}</b> @ ${f0(c.peakTqRpm)}`,
-    `Aero limit <b>${f0(spd(c.maxXspeed * 2))}</b> ${uLbl()}`,
-    `Weight factor <b>${c.weightToPower.toFixed(2)}×</b>`,
-  ].map((h) => `<span class="chip">${h}</span>`).join('') : '<span class="chip">Enter rev limiter, HP and weight</span>';
-
-  const sameish = S.shiftMode === 'auto' ? `Shifts where the next gear pulls harder (usually near the limiter).` : `Shifts at ${f0(S.shiftRpm)} rpm. In PCR, shifting late almost never costs time.`;
-  $('shiftNote').textContent = sameish;
-  $('resTrack').innerHTML = (S.car.cls ? clsIcon(S.car.cls) : '') + P.TRACKS[S.track].label;
-
-  const isTop = S.track === 'top';
-  $('k1').textContent = isTop ? 'Top speed' : 'Time';
-  $('k2').textContent = isTop ? 'Within 2 mph' : 'Trap';
-  const warn = [];
-  if (!res) { ['vEt','vTrap','vGear'].forEach((k) => $(k).textContent = '–'); draw(); return; }
-  if (isTop) {
-    const tTop = res.timeTo(res.topMph - 2);
-    $('vEt').innerHTML = `${f1(spd(res.topMph))}<small>${uLbl()}</small>`;
-    $('vTrap').innerHTML = `${f1(tTop)}<small>s</small>`;
-    delta('dEt', cmp && spd(res.topMph) - spd(cmp.topMph), 1, true, uLbl());
-    $('dTrap').textContent = '';
-  } else {
-    $('vEt').innerHTML = res.et != null ? `${f3(res.et)}<small>s</small>` : 'DNF';
-    $('vTrap').innerHTML = `${f1(spd(res.trap))}<small>${uLbl()}</small>`;
-    delta('dEt', cmp && cmp.et != null && res.et != null ? res.et - cmp.et : null, 3, false, 's');
-    delta('dTrap', cmp ? spd(res.trap) - spd(cmp.trap) : null, 1, true, uLbl());
-  }
-  $('dockA').textContent = isTop ? `${f1(spd(res.topMph))} ${uLbl()}` : (res.et != null ? `${f3(res.et)} s` : 'DNF');
-  $('dockB').textContent = isTop ? 'top speed' : `${f1(spd(res.trap))} ${uLbl()} · ${P.TRACKS[S.track].label}`;
-  renderLaunch(c, tune);
-  $('vGear').textContent = GEAR_NAMES[res.finishedGear - 1];
-  $('dGear').textContent = `${f0(res.finishRpm)} rpm`;
-
-  if (res.limiterFramesTop > P.FPS && !isTop) warn.push(`You sit on the limiter in top gear for ${f1(res.limiterFramesTop / P.FPS)} s before the line. A lower final drive is probably quicker (try <b>Best final drive</b>).`);
-  else if (!isTop && res.finishedGear < tune.ratios.length) warn.push(`You finish in ${GEAR_NAMES[res.finishedGear - 1]}, so the gears above it are unused here. A different final drive may be quicker (try <b>Best final drive</b>).`);
-  if (tune.fd > 5.31) warn.push('Final drive above 5.31 does nothing in PCR (the game caps its effect).');
-  const effs = tune.ratios.map((r, i) => P.effectiveRatio(r, i, tune.fd));
-  if (tune.ratios.some((r, i) => i && r > tune.ratios[i - 1])) warn.push('A gear is taller than the one before it.');
-  if (effs[0] <= P.GEAR_MIN[0] + 1e-9) warn.push('1st gear is at the game’s minimum effective ratio (0.50).');
-  $('warn').innerHTML = warn.join('<br>'); $('warn').style.display = warn.length ? 'block' : 'none';
-
-  // gear table
-  const shiftRpm = S.shiftMode === 'auto' ? null : Math.min(S.shiftRpm, c.redline);
-  const shiftsBy = Object.fromEntries(res.shifts.map((s) => [s.from, s]));
-  const maxTop = P.mphAt(c.redline, effs[effs.length - 1]);
-  let html = `<thead><tr><th>Gear</th><th>Ratio</th><th>Max ${uLbl()}</th><th>Shift @</th><th>Drops to</th><th>Drop</th></tr></thead><tbody>`;
-  effs.forEach((e, i) => {
-    const top = P.mphAt(c.redline, e);
-    const sh = shiftsBy[i + 1];
-    const at = sh ? sh.rpm : (shiftRpm ?? c.redline);
-    let after = '', drop = '';
-    if (i < effs.length - 1) {
-      const a = (at - 1300) * (effs[i + 1] / e) + 1300; // steady RPM in the next gear
-      after = f0(a); drop = f0(at - a);
-    }
-    html += `<tr><td><b>${GEAR_NAMES[i]}</b></td><td>${f2(tune.ratios[i])}</td><td>${f0(spd(top))}<span class="bar" style="width:${Math.max(2, top / maxTop * 40)}px"></span></td><td>${i < effs.length - 1 ? f0(at) : '–'}</td><td>${after || '–'}</td><td>${drop || '–'}</td></tr>`;
-  });
-  html += '</tbody>';
-  $('gearTable').innerHTML = html;
-  draw();
-}
-function delta(id, d, dp, higherBetter, unit) {
-  const el = $(id);
-  if (d == null || !Number.isFinite(d) || Math.abs(d) < Math.pow(10, -dp) / 2) { el.textContent = d == null ? '' : `same as ${S.slot === 'A' ? 'B' : 'A'}`; el.className = 'd'; return; }
-  const good = higherBetter ? d > 0 : d < 0;
-  el.textContent = `${d > 0 ? '+' : '−'}${Math.abs(d).toFixed(dp)} ${unit} vs ${S.slot === 'A' ? 'B' : 'A'}`;
-  el.className = 'd ' + (good ? 'good' : 'bad');
-}
-
-/* ---------------- chart ---------------- */
-const GEAR_COLORS = ['#ff7a1a', '#ffb347', '#ffd166', '#3ddc97', '#5ab0ff', '#b38cff'];
-const cv = $('chart'), ctx = cv.getContext('2d');
-let chartGeom = null;
-function draw() {
-  const dpr = window.devicePixelRatio || 1;
-  const W = cv.clientWidth, H = cv.clientHeight;
-  if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, W, H);
-  if (!last || !last.res) return;
-  const { c, res, tune } = last;
-  const pad = { l: 42, r: 14, t: 24, b: 26 };
-  const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
-  ctx.font = '11px ' + getComputedStyle(document.body).fontFamily;
-  const legend = [];
-  const effs = tune.ratios.map((r, i) => P.effectiveRatio(r, i, tune.fd));
-  if (S.chart === 'rpm') {
-    const xMax = niceMax(spd(Math.max(res.topMph, P.mphAt(c.redline, effs[effs.length - 1])) * 1.04));
-    const yMin = 0, yMax = Math.ceil((c.redline + 400) / 1000) * 1000;
-    const X = (mph) => pad.l + spd(mph) / xMax * iw, Y = (r) => pad.t + ih - (r - yMin) / (yMax - yMin) * ih;
-    axes(xMax, yMin, yMax, X, Y, uLbl(), 'rpm', (v) => v / 1000 + 'k');
-    // power band: where drive is within 92% of peak
-    const dy = P.dyno(c, 50); const peak = Math.max(...dy.pts.map((p) => p.drive * p.rpm));
-    const band = dy.pts.filter((p) => p.drive * p.rpm >= peak * 0.92);
-    if (band.length) { ctx.fillStyle = '#3ddc9714'; ctx.fillRect(pad.l, Y(band[band.length - 1].rpm), iw, Y(band[0].rpm) - Y(band[band.length - 1].rpm)); legend.push(['#3ddc9740', 'Power band']); }
-    // redline
-    ctx.strokeStyle = '#ff5d6c'; ctx.setLineDash([4, 4]); line(pad.l, Y(c.redline), pad.l + iw, Y(c.redline)); ctx.setLineDash([]);
-    // gear lines (theoretical, faint)
-    effs.forEach((e, i) => { ctx.strokeStyle = GEAR_COLORS[i] + '55'; ctx.lineWidth = 1; line(X(0), Y(1300), X(P.mphAt(c.redline, e)), Y(c.redline)); });
-    // actual run trace
-    ctx.lineWidth = 2.5; ctx.lineJoin = 'round';
-    let prev = null;
-    for (const p of res.trace) {
-      if (prev) { ctx.strokeStyle = GEAR_COLORS[(p.gear - 1) % 6]; line(X(prev.mph), Y(prev.rpm), X(p.mph), Y(p.rpm)); }
-      prev = p;
-    }
-    ctx.lineWidth = 1;
-    effs.forEach((_, i) => legend.push([GEAR_COLORS[i], GEAR_NAMES[i]]));
-    chartGeom = { kind: 'rpm', X, Y, xMax, pad, iw, ih };
-  } else {
-    const tEnd = res.trace.length / P.FPS;
-    const xMax = niceMax(tEnd), yMax = niceMax(spd(res.topMph) * 1.05);
-    const X = (t) => pad.l + t / xMax * iw, Y = (v) => pad.t + ih - v / yMax * ih;
-    axes(xMax, 0, yMax, X, Y, 's', uLbl(), (v) => String(v));
-    if (last.cmp) {
-      const ct = P.simulate(c, tuneOf(other()), { ...simOpts(), trace: true }).trace;
-      ctx.strokeStyle = '#8b97ab88'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
-      path(ct.map((p) => [X(p.t), Y(spd(p.mph))])); ctx.setLineDash([]);
-      legend.push(['#8b97ab', 'Setup ' + (S.slot === 'A' ? 'B' : 'A')]);
-    }
-    ctx.lineWidth = 2.5; let prev = null;
-    for (const p of res.trace) { if (prev) { ctx.strokeStyle = GEAR_COLORS[(p.gear - 1) % 6]; line(X(prev.t), Y(spd(prev.mph)), X(p.t), Y(spd(p.mph))); } prev = p; }
-    ctx.lineWidth = 1;
-    legend.unshift([GEAR_COLORS[0], 'Setup ' + S.slot]);
-    chartGeom = { kind: 'time', X, Y, xMax, pad, iw, ih };
-  }
-  $('legend').innerHTML = legend.map(([col, t]) => `<span><i style="background:${col}"></i>${t}</span>`).join('');
-
-  function axes(xMax, yMin, yMax, X, Y, xu, yu, yf) {
-    ctx.strokeStyle = '#1f2a3c'; ctx.fillStyle = '#5b6679'; ctx.lineWidth = 1;
-    const yStep = niceStep((yMax - yMin) / 5), xStep = niceStep(xMax / 6);
-    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-    for (let y = yMin; y <= yMax + 1e-9; y += yStep) { line(pad.l, Y(y), pad.l + iw, Y(y)); ctx.fillText(yf(y), pad.l - 6, Y(y)); }
-    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    for (let x = xStep; x <= xMax + 1e-9; x += xStep) ctx.fillText(+x.toFixed(2), Math.min(X(x), pad.l + iw - 8), pad.t + ih + 7);
-    ctx.textAlign = 'right'; ctx.fillText(xu, pad.l - 6, pad.t + ih + 7);
-    ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(yu, 6, 6); ctx.restore();
-  }
-  function line(a, b, c2, d) { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c2, d); ctx.stroke(); }
-  function path(pts) { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); }
-}
-const niceStep = (raw) => { const p = Math.pow(10, Math.floor(Math.log10(raw))); const n = raw / p; return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * p; };
-const niceMax = (v) => { const s = niceStep(v / 5); return Math.ceil(v / s) * s; };
-new ResizeObserver(() => draw()).observe(cv);
-function onPoint(e) {
-  if (!last || !last.res || !chartGeom) return;
-  const r = cv.getBoundingClientRect(), x = e.clientX - r.left;
-  const tr = last.res.trace; let best = null, bd = 1e9;
-  for (const p of tr) { const px = chartGeom.kind === 'rpm' ? chartGeom.X(p.mph) : chartGeom.X(p.t); const d = Math.abs(px - x); if (d < bd) { bd = d; best = p; } }
-  if (!best || bd > 30) { $('tip').style.display = 'none'; return; }
-  const tip = $('tip');
-  tip.innerHTML = `${GEAR_NAMES[best.gear - 1]} · ${f0(best.rpm)} rpm · ${f1(spd(best.mph))} ${uLbl()} · ${f2(best.t)} s`;
-  tip.style.display = 'block';
-  const tx = Math.min(Math.max(x - tip.offsetWidth / 2, 4), r.width - tip.offsetWidth - 4);
-  tip.style.left = tx + 'px'; tip.style.top = '44px';
-}
-cv.addEventListener('pointermove', onPoint); cv.addEventListener('pointerdown', onPoint);
-cv.addEventListener('pointerleave', () => $('tip').style.display = 'none');
-
-/* ---------------- actions ---------------- */
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
-function setTune(t, mode) { const s = slot(); s.ratios = t.ratios.map(P.round2); s.fd = P.round2(t.fd); if (mode) s.mode = mode; buildGears(); syncInputs(); update(); }
-
-$('optBtn').addEventListener('click', () => {
-  const btn = $('optBtn'); btn.classList.add('busy'); btn.textContent = 'Searching…';
-  setTimeout(() => {
-    const o = P.optimize(car(), simOpts());
-    setTune(o.tune, 'manual');
-    btn.classList.remove('busy'); btn.textContent = '⚡ Best tune for track';
-    toast(S.track === 'top' ? `Top speed ${f1(spd(o.result.topMph))} ${uLbl()}` : `${f3(o.result.et)} s at ${f1(spd(o.result.trap))} ${uLbl()}`);
-  }, 30);
-});
-$('fitBtn').addEventListener('click', () => {
-  const f = P.fitFinalDrive(car(), tuneOf(slot()), simOpts());
-  slot().fd = f.fd; refreshGearInputs(); update();
-  const r = f.result;
-  toast(f.capped === 'high' ? `Best at the max FD (${f2(f.fd)}). Shorter gears may help.` : f.capped === 'low' ? `Best at FD ${f2(f.fd)}. Taller gears may help.` : S.track === 'top' ? `FD ${f2(f.fd)} → ${f1(spd(r.topMph))} ${uLbl()}` : `FD ${f2(f.fd)} → ${f3(r.et)} s at ${f1(spd(r.trap))} ${uLbl()}`);
-});
-$('targetBtn').addEventListener('click', () => {
-  $('targetLbl').textContent = `Speed (${uLbl()})`;
-  if (last && last.res) $('targetMph').value = Math.round(spd(S.track === 'top' ? last.res.topMph : last.res.trap));
-  targetPreview(); $('targetDlg').showModal();
-});
-function targetCalc() {
-  const mph = fromSpd(parseFloat($('targetMph').value));
-  const top = slot().ratios[5];
-  const rpm = S.shiftMode === 'auto' ? S.car.redline : Math.min(S.shiftRpm, S.car.redline);
-  return { fd: P.fdForSpeed(top, mph, rpm), rpm };
-}
-function targetPreview() {
-  const { fd, rpm } = targetCalc();
-  $('targetNote').textContent = fd == null ? '' : fd > 5.31 ? `Needs FD ${f2(fd)}, past the game's limit. Shorten top gear instead.` : fd < 0 ? 'Not reachable with this top gear.' : `Final drive ${f2(fd)} puts 6th at ${f0(rpm)} rpm at that speed.`;
-}
-$('targetMph').addEventListener('input', targetPreview);
-$('targetUseSim').addEventListener('click', () => { if (last && last.res) { $('targetMph').value = Math.round(spd(S.track === 'top' ? last.res.topMph : last.res.trap)); targetPreview(); } });
-$('targetApply').addEventListener('click', () => { const { fd } = targetCalc(); if (fd != null && fd > 0) { slot().fd = P.clamp(P.round2(fd), 0, 5); refreshGearInputs(); update(); } $('targetDlg').close(); });
-$('targetCancel').addEventListener('click', () => $('targetDlg').close());
-
-$('copyAB').addEventListener('click', () => { const o = S.slot === 'A' ? 'B' : 'A'; S.slots[o] = JSON.parse(JSON.stringify(slot())); update(); toast(`Copied to Setup ${o}`); });
-$('stockBtn').addEventListener('click', () => { setTune(P.DEFAULT_TUNE, 'manual'); toast('Game default gearing'); });
-$('unitBtn').addEventListener('click', () => { S.units = S.units === 'mph' ? 'kph' : 'mph'; syncInputs(); update(); });
-$('helpBtn').addEventListener('click', () => $('helpDlg').showModal());
-$('helpClose').addEventListener('click', () => $('helpDlg').close());
-$('shareBtn').addEventListener('click', async () => {
-  const url = location.origin + location.pathname + '#t=' + btoa(unescape(encodeURIComponent(JSON.stringify({ car: S.car, track: S.track, shiftMode: S.shiftMode, shiftRpm: S.shiftRpm, slots: S.slots }))));
-  try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ title: 'PCR tune', url }); else { await navigator.clipboard.writeText(url); toast('Link copied'); } }
-  catch (e) { prompt('Copy this link:', url); }
-});
-$('exportBtn').addEventListener('click', () => {
-  if (!last || !last.res) return;
-  const { c, res, tune } = last;
-  const L = [];
-  L.push(`PCR Gear Tuner — Setup ${S.slot}`, new Date().toLocaleString(), '');
-  const cs = S.car, heatName = { 1: 'Perfect burnout', 0.9: 'Good burnout', 0.333: 'No burnout' }[cs.heat] || `tire heat ${cs.heat}`;
-  L.push('[Car]',
-    ...(cs.cls ? [`Class: ${cs.cls}`] : []),
-    `Rev limiter: ${f0(cs.redline)} rpm`,
-    `Peak HP (dyno): ${f0(cs.peakHp)}  (model peak @ ${f0(c.peakHpRpm)} rpm)`,
-    `Weight: ${f0(cs.weight)} lbs`,
-    `Boost: ${cs.boost} psi (as shown in game)`,
-    `Grip: ${f0(cs.grip)}`,
-    `Drivetrain: ${cs.drive === 'awd' ? 'AWD' : 'RWD / FWD'}`,
-    `Nitrous: +${f0(cs.nos || 0)} hp, ${cs.nos ? (cs.nosAt > -90 ? `hit ${cs.nosAt === 0 ? 'at launch' : cs.nosAt < 0 ? -cs.nosAt + ' s before launch' : cs.nosAt + ' s in'}` : 'not used') : 'none'}`,
-    `Displacement: ${cs.disp} L`,
-    `Launch RPM: ${f0(cs.launch)}`,
-    `Launch: ${heatName}`,
-    `Shifting: ${cs.shiftGap ? 'min ' + cs.shiftGap + ' s per gear' : 'instant'}`,
-    '');
-  L.push('[Race settings]', `Track: ${P.TRACKS[S.track].label}`, `Shift at: ${S.shiftMode === 'auto' ? 'Best (model picks)' : f0(S.shiftRpm) + ' rpm'}`, `Tuner: v3 (${location.host || 'local'})`, '');
-  L.push('[Gearing]');
-  tune.ratios.forEach((r, i) => L.push(`${GEAR_NAMES[i].padEnd(4)} ${f2(r)}   max ${f0(spd(P.mphAt(c.redline, P.effectiveRatio(r, i, tune.fd))))} ${uLbl()}`));
-  L.push(`Final drive  ${f2(tune.fd)}`, '');
-  L.push(`[${P.TRACKS[S.track].label}]`);
-  if (S.track === 'top') L.push(`Top speed: ${f1(spd(res.topMph))} ${uLbl()}`);
-  else L.push(`Time: ${f3(res.et)} s`, `Trap: ${f1(spd(res.trap))} ${uLbl()}`);
-  res.shifts.forEach((s) => L.push(`Shift ${s.from}→${s.from + 1} at ${f2(s.t)} s, ${f0(s.rpm)} rpm, ${f1(spd(s.mph))} ${uLbl()}`));
-  const blob = new Blob([L.join('\n')], { type: 'text/plain' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `PCR_Tune_${S.slot}_${S.track}.txt`; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-});
-
-$('dock').addEventListener('click', () => $('results').scrollIntoView({ behavior: 'smooth', block: 'start' }));
-new IntersectionObserver((es) => es.forEach((e) => $('dock').classList.toggle('hide', e.isIntersecting))).observe($('results'));
-
-/* ---------------- init ---------------- */
-for (const k of ['A', 'B']) if (S.slots[k].mode === 'ladder') { const cur = S.slot; S.slot = k; applyLadder(); S.slot = cur; }
-buildGears();
-syncInputs();
-render();
-if (!localStorage.getItem(STORE + '-seen')) { try { localStorage.setItem(STORE + '-seen', '1'); } catch (e) {} setTimeout(() => $('helpDlg').showModal(), 400); }
-})();
-</script>
+<script src="planner.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

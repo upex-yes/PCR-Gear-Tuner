@@ -38,7 +38,7 @@ Within a Step, the order relevant to physics is: **power curve → launch push �
 - **Speed:** `xspeed` is in track units per frame. **HUD MPH = `abs(round(xspeed * 2))`**, read as `obj12.xspeed` in `ob_hud` Draw_64 `[446]`. **[verified]**
 - **Track lengths** (`ob_stage` Create): `track_l[0] = 15000` (¼ mile), `track_l[1] = 30000` (½), `track_l[2] = 60000` (1 mile), indexed by `race_m`. **[decoded]**
 - **Start position: `xpos = 745`** (755 for the other lane) in `ob_car` Create, **never reset for drag races**. **[verified]** The effective ¼ mile is therefore 14,255 units. A frame-by-frame video of a 6.048 s run integrated to 14,331 units at the finish line. That's 14,255 + 745, plus the last frame's `xspeed` used by the finish test.
-- **Position:** `[835] xpos += xspeed * current_car_xpos * clamp(no_traction, 0, 1)`. Then `[843] x = ceil(xpos)` (or `round(xpos*2)*0.5` in another room mode). **[decoded]**
+- **Position:** decoded as `[835] xpos += xspeed * current_car_xpos * clamp(no_traction, 0, 1)`, then `[843] x = ceil(xpos)` (or `round(xpos*2)*0.5` in another room mode). **[decoded, but contradicted by real runs]**: both filmed runs get full distance for their speed (§6d), so in practice the traction factors don't reduce distance.
 - **Timer** (`ob_stage` Step_2): while `global.go == 1 && global.finish == 0`: `global.timer += 33.333333333333336` `[155]`. The timer starts at the **green light**, not at launch. **[verified]**
 - **Finish:** `if (obj12.x + obj12.xspeed >= track_l[race_m])`: `car_offset = track_l[race_m] - obj12.x`, then `global.timer += 33.3333 * clamp(car_offset / obj12.xspeed, 0, 1)` (partial last frame), and `finish = 1` `[159]–[169]`. **[decoded]**
 
@@ -126,7 +126,7 @@ hp = 0.7 * abs( abs(HP)/5252 + abs(TQ + 0.5*boost_hp + 0.5*nos_hp)/5252 ) // [35
 if (<cond> && <room cond> && current_car_xpos >= 1) {
     wind_friction   = clamp(1 - xspeed * (1 / max_xspeed) + drafting, 0, 1)
     weight_to_power = clamp(3000 / global.current_wieght * 0.5 + 0.5, 0.5, 1.2)
-} else { wind_friction = 1; weight_to_power = 1 }                   // [uncertain] see note
+} else { wind_friction = 1; weight_to_power = 1 }                   // [verified] while traction hooks up
 xspeed  = clamp(xspeed, -35, 200)                                    // [491]
 run_acc = (0.1 + hp) * wind_friction * weight_to_power               // [492]
 //   dyno with car_y >= 5: *0.6 [498];  check_engine: damage-scaled [507];  broken_engine: 0 [510]
@@ -134,7 +134,7 @@ run_acc = (0.1 + hp) * wind_friction * weight_to_power               // [492]
 xspeed += (run_acc + current_power_cx) * gear[g]                    // [598], in gear (g != 6)
 ```
 - **Weight factor** caps at 1.2, which is reached at **2,500 lbs**. Lighter cars gain nothing more.
-- **Note on `[477]`–`[478]`:** applying `weight_to_power = 1` whenever `current_car_xpos < 1` made the fit to real runs clearly *worse*, so the exact `<cond>` is probably not what it looks like. The tuner applies the friction/weight block as if `current_car_xpos >= 1` always holds for the weight factor. **[uncertain]**
+- **`[477]`–`[478]`:** while `current_car_xpos < 1` (traction still hooking up), both `wind_friction` and `weight_to_power` are 1. **[verified]**: fitting 19 community runs on 11 cars (1,900–5,200 lbs) cut the error on heavy cars from 0.2–0.4 s to about 0.1 s.
 - **Aero ceiling** `[5140]`:
   `max_xspeed = round((R - 800)/180/0.75)*1.6 + (hp_sum + boost_max*54)*0.01 + clamp(car_y, -1, 4)*0.63`.
   The HUD ceiling is `2 * max_xspeed`. `car_y = car_s[6]` is the suspension ride height. **[decoded]** Real 1-mile traps matched within about 1 mph.
@@ -185,25 +185,33 @@ if (power_count > 10 || g == 2) { power_pre = 0; power_count = 0; power_c = 0; p
 ```
 **[decoded]**
 
-### 6d. ⚠ Observed vs modeled launch (the open discrepancy)
+### 6d. Observed launch, and how the model handles it **[measured]**
 
-Frame-by-frame HUD readings of a real 6.048 s ¼-mile run (Ghia: `hp_sum` 1083, 34 psi internal, 200 hp shot, perfect burnout, instant launch, effective 1st gear 1.75):
+Two frame-by-frame videos give real speed traces read off the HUD: a **6.048 s** Ghia run and the **5.796 s ¼-mile world record** (Speedrun.com, Peugeot 205 GTI #140, class X 1158, 3,717 garage HP, 2,072 lbs, PC version).
 
-| t (s) | 0.033 | 0.067 | 0.100 | 0.133 | 0.167 | 0.200 | 0.233 | 0.267 | 0.300 | 0.333 | 0.367 | 0.400 | 0.433 | 0.467 | 0.500 | 0.533 | 0.567 | 0.600 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **real mph** | 64 | 63 | 63 | 63 | 62 | 63 | 63 | 64 | 65 | 66 | 67 | 69 | 71 | 74 | 76 | 79 | 82 | 86 |
-| model mph | 64.4 | 66.4 | 68.5 | 70.7 | 73.1 | 75.7 | 78.4 | 81.2 | 84.3 | 87.6 | 91.1 | 94.3 | 97.4 | 100.4 | 100.7 | 101.0 | 102.0 | 102.0 |
+| t (s) | 0.000 | 0.033 | 0.067 | 0.100 | 0.133 | 0.167 | 0.200 | 0.267 | 0.367 | 0.467 | 0.567 | 0.700 | 0.800 | 0.900 | 1.000 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **record (mph)** | 73 | 59 | 59 | 59 | 59 | 60 | 61 | 65 | 72 | 81 | 91 | 104 | 113 | 121 | 126 |
+| **Ghia (mph)** | – | 64 | 63 | 63 | 63 | 62 | 63 | 64 | 67 | 74 | 82 | 93 | 101 | 106 | 110 |
 
-**In the real game the car holds its kick speed for about 12 frames** (it even dips slightly), then ramps up over roughly 15 frames to the normal 1st-gear rate of about 2.5–3 mph per frame. The model as decoded applies full drive right away (+2.6 to 3.9 mph per frame) and instead loses most of the *distance* through `current_car_xpos × no_traction`.
+What the videos show:
+- **The kick is right.** The record car hits 73 mph on the launch frame, against 70 in the model.
+- **Speed then holds** for a few frames (the record dips to 59 for one frame), and **drive builds back to full over roughly 10 frames**.
+- **Distance is credited at full speed.** Integrating either video's speed trace (`xspeed = mph/2` units per frame) lands exactly on the finish line: 14,329 units (record) and 14,331 (Ghia) against 14,255 + the last frame. So wheelspin costs **speed, not distance**, whatever the decoded `xpos` line suggests.
 
-- **Totals agree:** model 6.12 s against real 6.048 s. From about 2 s onward, the model's speed is within 1–2 mph of the video to the finish.
-- **What fits best:** scaling drive by `no_traction` (with `no_traction` recovering at about +0.03 per frame) matches the video's speed curve best (3.7 mph error against 12.3) with equally good ETs.
-- **Not explained yet:** nothing found in the code does that. **This launch phase is the least certain part of the model.**
+**How the model handles it (fitted, not decoded):**
+```
+x += v                                    // full distance credit
+spin  = clamp((HP + TQ at launch − 1500) / 3000, 0, 1)
+hold  = 2 × spin × gripScale frames;  ramp = 4 × spin × gripScale frames
+runAcc *= clamp((frame − hold) / ramp, 0, 1)   // for the first hold + ramp frames
+```
+Both filmed cars have launch HP + TQ of 4,800–5,300, so they're at full strength. The taper for weaker cars is an assumption. It keeps a ~1,900 hp Miata's 1-mile prediction unchanged (19.42 s, real 19.421).
+The hold and ramp also scale with the decoded launch grip term (`0.5 + min(grip/3000, 0.5)`) relative to the filmed cars (grip 1,200–1,250), so low-grip cars take longer to hook up. That's also an assumption, and it's neutral for both filmed cars.
 
-Full speed trace (s, mph), every 0.1 s after 1 s: 1.0 110 · 1.1 114 · 1.2 119 · 1.3 124 · 1.4 129 · 1.5 131 · 1.6 133 · 1.7 136 · 1.8 139 · 1.9 142 · 2.0 145 · 2.1 148 · 2.2 151 · 2.3 155 · 2.4 157 · 2.5 159 · 2.6 160 · 2.7 162 · 2.8 164 · 2.9 166 · 3.0 168 · 3.2 173 · 3.4 177 · 3.6 181 · 3.8 185 · 4.0 188 · 4.2 189 · 4.4 192 · 4.6 194 · 4.8 197 · 5.0 200 · 5.2 202 · 5.4 205 · 5.6 207 · 5.8 209 · 6.0 211 · finish 6.048 at 212.
-Shifts (speed plateaus): about 106 mph at 0.88 s, 131 at 1.48 s, 157 at 2.42 s, 188 at about 4.0 s.
+Full record trace (s, mph): 1.0 126 · 1.5 141 · 2.0 157 · 2.5 167 · 3.0 178 · 3.5 189 · 4.0 194 · 4.5 202 · 5.0 208 · 5.5 215 · 5.733 217 · finish 5.796. Shifts (boost drops to ~5 shown psi, then rebuilds ~1.6 psi per frame): 81 mph at 0.47 s, 134 at 1.20, 162 at 2.17, 189 at 3.53. The car finishes in 5th, staged at ~8,000 RPM in neutral, with nitrous pressed before the green. The trace is in `docs/runs/`.
 
----
+The Ghia trace (s, mph), every 0.1 s after 1 s: 1.0 110 · 1.1 114 · 1.2 119 · 1.3 124 · 1.4 129 · 1.5 131 · 1.6 133 · 1.7 136 · 1.8 139 · 1.9 142 · 2.0 145 · 2.1 148 · 2.2 151 · 2.3 155 · 2.4 157 · 2.5 159 · 2.6 160 · 2.7 162 · 2.8 164 · 2.9 166 · 3.0 168 · 3.2 173 · 3.4 177 · 3.6 181 · 3.8 185 · 4.0 188 · 4.2 189 · 4.4 192 · 4.6 194 · 4.8 197 · 5.0 200 · 5.2 202 · 5.4 205 · 5.6 207 · 5.8 209 · 6.0 211 · finish 6.048 at 212.
 
 ## 7. Traction (per frame)
 
@@ -375,10 +383,39 @@ else { nos_hp = lerp(nos_hp, 0, 0.3); nos_boot = 0 }           // refills +0.1 p
 
 | Test | Result |
 |---|---|
-| Garage HP, weight, grip, rev limiter, class | exact or within the ride-height term |
+| Garage HP, weight, grip, rev limiter, class | exact (the record car's class 1158 and 266 mph garage speed are matched with ride height maxed) |
 | Dyno peak HP, without and with nitrous | exact (3,419 / 3,622) |
-| 12 real ¼-mile runs, one car, various tunes | average error ≈ 0.08 s, no bias |
-| Frame-by-frame video, 6.048 s run | ET within 0.07 s; speed within 1–2 mph from 2 s on; **launch shape differs** (§6d) |
-| Independent: planner-built Miata, 1 mile | 19.426 s / 257.6 mph predicted, 19.421 s / 258 mph real |
+| 12 real ¼-mile runs, one car, various tunes | RMS 0.08 s |
+| 20 community personal bests (PCR Discord), 11 cars | RMS 0.13 s, model ~0.06 s slower than the bests |
+| Frame-by-frame video, 6.048 s run | ET within 0.01 s; speed within ~2 mph over the first 2 s |
+| Independent: planner-built Miata, 1 mile | 19.42 s predicted, 19.421 s real |
+| Speedrun.com records, best possible build in the model | ½ mile 10.145 (record 10.101), 1 mile 17.767 (record 17.771), ¼ mile 5.928 (record 5.796) |
 
-**Open:** the launch phase (§6d); a reported best of 5.8 s on the same Ghia build (the model gives about 6.1 s at best); the exact condition at `[470]`–`[478]`; and whether superchargers skip the shift boost cut.
+**Open:** the last 0.125 s of the ¼-mile record. The model's speed matches the record within 2–4 mph from 1 s on, but the real car pulls harder in 2nd gear just after the shift, while boost is still low. The record car is front-wheel drive; both calibration cars are rear-wheel drive. Also open: the exact condition at `[470]`–`[478]`.
+
+---
+
+## 15. Drafting and the 400 mph cap **[decoded]**
+
+- **Drafting** adds straight into the drag term: `wind_friction = clamp(1 − xspeed / max_xspeed + drafting, 0, 1)` `[472]`.
+- **The car ahead sets your drafting.** In `ob_ai_car` Step `[993]`–`[999]`: when the two cars are in the **same lane** (`obj12.num == num`), within 2,000 units, and in the right room or mode, `obj12.drafting = clamp(0.8 − gap × 0.0004, 0.002, 0.8)`. Otherwise `drafting` decays by 0.1 per frame `[482]`.
+- Drag racers use separate lanes, so it doesn't apply to drag races. It's the street top-speed mechanic.
+- With the full +0.8, the aero ceiling moves to 1.8 × `max_xspeed`. That's past the **hard speed cap**: `[491] xspeed = clamp(xspeed, −35, 200)`, and the HUD shows `round(xspeed × 2)`, so **400 mph is the game's top speed**. That's the Discord "400 mph" badge. The tuner models drafting as a constant +0.8 when "Drafting" is ticked.
+
+## 14. Tournament opponents (`ob_ai_car`) **[decoded]**
+
+In tournaments (`global.tournament_mode == 1`) the opponent is **built from your car**:
+- **Power:** `hp_set = global.hp + difficulty_offset_hp + car_s[9] + car_s[10] + car_s[12] + car_s[16]` (your engine plus your bolt-ons).
+- **Copied from you:** nitrous (`car_s[15]`), boost (`car_s[5]`), turbo type (`car_s[17]`), rev limiter (`obj12.REV_LIMIT`), displacement, and weight (`weight_to_power` uses `global.current_wieght`).
+- **Gears copied with different clamps:** `gear_final = clamp(car_s[51], 2, 6)`, then `gear[k] = clamp(car_s[44+k] × fdf, min_k, max_k)` with minimums **2 / 1.5 / 1 / 0.75 / 0.5 / 0.25** and maximums 6 / 6 / 6 / 5 / 5 / 5. The opponent uses all six gears.
+- **Perfect traction:** `wheel_spin = 1`, `no_traction = 1` from the start.
+- **Shifting:** at `REV_LIMIT − 500` (`shift_offset`; another branch uses `REV_LIMIT − 1000`), after `clamp(irandom(n) + difficulty_offset_shift, 0, 30)` frames. Reaction `irandom(n) (+1)`.
+- **Per-round power roll** (once per round): `difficulty_offset_hp = hp_set × random_range(lo, hi)`:
+
+| Type | Quarterfinal | Semifinal | Final |
+|---|---|---|---|
+| light | −0.30 … 0 | −0.25 … +0.01 | −0.20 … +0.02 |
+| king | −0.25 … −0.05 | −0.15 … 0 | −0.09 … +0.02 |
+| pro | −0.19 … −0.09 | −0.10 … 0 | −0.06 … +0.03 |
+
+Consequence: you're racing a near-copy of your own car with perfect traction. A tune that's only fast because of your own launch and shifting can lose, and a tune with a near-zero 6th gear (clamped to 0.25 for the opponent) leaves the opponent stuck in a dead top gear (the "glitch tune").

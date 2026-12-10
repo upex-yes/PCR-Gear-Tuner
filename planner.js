@@ -13,6 +13,7 @@
   /* ------------------------------------------------------------ build stats */
 
   /** Turn a car + chosen parts into everything the race model needs. */
+  const MAX_RIDE = 4;
   function buildSpec(car, b) {
     const e = b.engine && !b.engine.none ? b.engine : null;
     const hpPart = (p) => (p && !p.none ? p.hp || 0 : 0);
@@ -33,6 +34,8 @@
       nos: b.nos && !b.nos.none ? b.nos.shot : 0,
       vtec: e && e.vtec ? e.vtec : null,
       launchControl: !!(b.ecu && b.ecu.launchControl),
+      // ride height maxed (the class formula's +4 step): raises the aero ceiling, as on the 5.796 s record car
+      rideHeight: MAX_RIDE,
     };
   }
 
@@ -52,7 +55,7 @@
   }
 
   /** The game's class rating (garage grip counts slick tires: +350; ride height assumed stock). */
-  function classRating(spec, tireGrip = 350, rideHeight = 0) {
+  function classRating(spec, tireGrip = 350, rideHeight = spec.rideHeight ?? 0) {
     return Math.round(garageHp(spec) * 0.26 + (spec.redline - 7000) * 0.057 + spec.nos * 0.15 + (spec.grip + tireGrip) * 0.0095 + Math.max(-1, Math.min(4, rideHeight)) * 2);
   }
 
@@ -123,7 +126,7 @@
 
   function makeModelCar(spec) {
     return P.makeCar({ redline: spec.redline, power: spec.power, weight: spec.weight, liter: spec.liter,
-      boostMax: spec.boostMax, grip: spec.grip, awd: spec.awd, nos: spec.nos, bigTurbo: spec.bigTurbo, vtec: spec.vtec });
+      boostMax: spec.boostMax, grip: spec.grip, awd: spec.awd, nos: spec.nos, bigTurbo: spec.bigTurbo, vtec: spec.vtec, rideHeight: spec.rideHeight ?? 0 });
   }
 
   function raceOpts(spec, R) {
@@ -132,6 +135,7 @@
       tireHeat: spec.awd ? 1 : (R.tireHeat ?? 1), minShiftGap: R.minShiftGap ?? 0.2,
       nosAt: spec.nos ? (R.nosAt ?? -0.5) : null,
       launchRpm: spec.launchControl ? Math.max(5000, spec.redline - 700) : spec.redline - 300,
+      drafting: R.drafting ?? 0,
     };
   }
 
