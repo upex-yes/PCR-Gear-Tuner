@@ -185,7 +185,7 @@
           <div class="grid2">
             <div class="field"><label for="d_heat">Burnout</label><select id="d_heat"><option value="1">Perfect (green mark)</option><option value="0.9">Good</option><option value="0.333">None</option></select></div>
             <div class="field"><label for="d_shift">Shifting</label><select id="d_shift"><option value="0">Instant</option><option value="0.2">Quick (0.2 s)</option><option value="0.3">Normal (0.3 s)</option><option value="0.5">Relaxed (0.5 s)</option></select></div>
-            <div class="field"><label for="d_nos">Nitrous</label><select id="d_nos"><option value="-99">Don't use</option><option value="-0.5">0.5 s before the green</option><option value="0">At launch</option><option value="1">1 s in</option></select></div>
+            <div class="field"><label for="d_nos">Nitrous</label><select id="d_nos"><option value="-99">Don't use</option><option value="-1.7">1.7 s before the green (full shot at launch)</option><option value="-0.5">0.5 s before the green</option><option value="0">At launch</option><option value="1">1 s in</option></select></div>
             <div class="field"><label for="d_launch">Launch</label><select id="d_launch"><option value="auto">Best (launch control if fitted)</option><option value="limiter">Off the rev limiter</option><option value="custom">Custom RPM…</option></select></div>
             <div class="field" id="launchRpmField" hidden><label for="d_launchRpm">Launch RPM</label><input id="d_launchRpm" type="number" inputmode="numeric" step="50"></div>
             <div class="field"><label>Shift point</label><div class="seg" id="shiftSeg" role="group" aria-label="Shift point"><button data-v="auto">Best</button><button data-v="fixed">Fixed</button></div></div>
@@ -263,7 +263,7 @@
     <li><b>Tune</b>: gear ratios and final drive, with <i>Best tune for track</i>. Copy the ratios into the game's tuning screen.</li>
     <li><b>Race</b>: the predicted time, your launch control setting, when to shift, and a replay against the world record or Setup B.</li>
   </ol>
-  <p class="note">The race model runs the game's own 30 fps physics, checked against 12 real runs (±0.09 s) and the Speedrun.com records. Your own times vary about ±0.07 s run to run. Full details in the <a href="docs/TECHNIQUE.md">driving guide</a>.</p>
+  <p class="note">The race model runs the game's own 30 fps physics, checked frame by frame against scripted runs in the real game: 9 builds from 235 to 5,700 hp, within about ±0.05 s. Hand-driven runs vary a little more. Full details in the <a href="docs/TECHNIQUE.md">driving guide</a>.</p>
   <div class="row"><button class="btn primary" id="helpClose">Let's go</button></div>
 </dialog>
 

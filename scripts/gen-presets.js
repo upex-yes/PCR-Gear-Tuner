@@ -13,7 +13,7 @@ const db = require('../data/pcr-db.json');
 const names = require('../data/car-names.json');
 
 const ROOT = path.join(__dirname, '..');
-const DRIVE = { heat: 1, shiftGap: 0.2, nosAt: -0.5, launch: 'auto' };
+const DRIVE = { heat: 1, shiftGap: 0.2, nosAt: -1.7, launch: 'auto' }; // nitrous ~1.7 s before the green: full shot at launch
 const out = [];
 const t0 = Date.now();
 const log = (...a) => console.log(`[${((Date.now() - t0) / 1000).toFixed(0).padStart(4)}s]`, ...a);

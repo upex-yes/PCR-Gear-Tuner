@@ -419,3 +419,22 @@ In tournaments (`global.tournament_mode == 1`) the opponent is **built from your
 | pro | −0.19 … −0.09 | −0.10 … 0 | −0.06 … +0.03 |
 
 Consequence: you're racing a near-copy of your own car with perfect traction. A tune that's only fast because of your own launch and shifting can lose, and a tune with a near-zero 6th gear (clamped to 0.25 for the opponent) leaves the opponent stuck in a dead top gear (the "glitch tune").
+
+## 16. Measured in the real game (v4.1) **[verified per frame]**
+
+The game was run in an Android emulator with Frida reading `ob_car`'s variables every frame. Nine preset builds were driven by a script (identical inputs every run, repeatable to 0.003 s). Everything below was checked against those logs.
+
+- **Distance:** `xpos += xspeed × current_car_xpos × clamp(no_traction, 0, 1)`. Wheelspin costs ground, not just speed.
+- **Finish:** the timer freezes on the frame `xpos` passes 15,000 (interpolated). Staged positions are 751.6 after a burnout and 749.9 without.
+- **Effective gear** = `ratio × (FD + 0.01) / 3.55`.
+- **Engine:** the HP/TQ/drive formula matches the game's `hp` within ±0.5% on every car when fed the **previous frame's** RPM and boost.
+- **Launch (clutch drop):** that frame is the kick alone: `xspeed = hp × round(clamp(RPM / 200, 0.5, 40))`, with `hp` including pre-green nitrous and RPM from the last staged frame. Warm tires (≥180) give a factor of 1.0; cold (86) about 0.58. `current_car_xpos` lerps toward `wheel_spin` at 0.3 on that frame. Starting `wheel_spin` / `no_traction` use HP+TQ with nitrous. `current_gas_rpm` resets to 0, then lerps 0.2 toward 500. `boost_set × 0.6`.
+- **Neutral launch (AWD):** N is game gear 6. Shift into 1st on the green frame; the kick lands the next frame (about 1.04 × the formula, not scaled by tire heat); `boost_set × 0.24`.
+- **Grip recovery:** `no_traction` +0.07 per frame after a hard launch (HP+TQ ≳ 2,300; threshold between 1,209 and 3,400), else +0.02.
+- **Shift frame:** no drive; RPM still on the old gear; `xspeed −= gear / 30 + 0.05` (`run_dec`). The new gear takes over at the end of the frame. A shift with RPM over the limiter loses the next frame too.
+- **Boost:** `boost_set × 0.1` on a shift, then about +1.4 to +1.7 psi per frame. The "extra spool in 1st" block in the decompile is game gear 0 (not 1st).
+- **Nitrous before the green:** the 30-frame boot and the lerp-0.1 ramp run while staged, and the tank drains from the first frame of flow.
+- **Staging:** the green comes 129 frames after the later of your stop and the AI's post-burnout stop (its burnout target is random).
+- **AWD:** can't burn out (gas in the box launches; brake + gas does nothing).
+- **Weight:** `current_wieght` = base + 7 part slots, including tires and suspension. Light cars hit the 1.2 cap on `weight_to_power` either way.
+- **Open:** the game also bogs 1st on a low-RPM clutch drop (Daihatsu 5.569 → 5.277, recovering by halves). It's not modelled yet; the 235 hp kei car is the worst case at about −0.05 s on exact inputs.

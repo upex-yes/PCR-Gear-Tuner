@@ -146,7 +146,9 @@
     let ws = clamp(gripTerm * clamp(1 - ((le.HP + le.TQ) * 0.5 - 80) * 0.0007, 0.3, 1) * heat + rpmTerm, 0, 1);
     let nt = clamp(gripTerm * clamp(1 - ((le.HP + le.TQ) * 2 - 80) * 0.0007, 0.3, 1) * heat + rpmTerm, 0, 1);
     let tract = 1; // current_car_xpos: eases toward ws
-    let tus = 0.5; // traction_update_speed
+    const V5 = opts.v5 !== false; // 4.1 physics (emulator-verified); pass v5:false for the 4.0 model
+    // traction_update_speed: set from RPM every frame; at the green it already reflects the launch RPM
+    let tus = V5 ? 1 - clamp((launchRpm / 7000) * 2, 0, 1) + 0.05 : 0.5;
     // the instant kick: drive × round(RPM/200, max 40) × heat
     v = le.drive * Math.round(clamp(launchRpm / 200, 0.5, 40)) * clamp(heat + 0.1, 0.1, 1);
     const launchKick = v;
@@ -158,6 +160,7 @@
     // Only hard launches spin: scale the hold/ramp by launch output (HP + TQ). Both filmed cars
     // (about 4,800 and 5,300) are at full strength; the taper below 4,500 is an assumption.
     const spin = clamp((le.HP + le.TQ - 1500) / 3000, 0, 1);
+    const hardLaunch = le.HP + le.TQ > (opts.hardLaunchAt ?? 2300);
     // Less grip, longer to hook up: scale by the decoded launch grip term, relative to the
     // filmed cars (grip 1,200-1,250). An assumption for low-grip cars, neutral for the filmed ones.
     const gripScale = (0.5 + clamp(1250 / 3000, 0, 0.5)) / gripTerm;
@@ -165,7 +168,7 @@
     rpm = Math.round((v / 2) * gear[0] * 180 + IDLE_RPM + curGas);
     const firstEff = eff[0];
     const minGapFrames = Math.round((opts.minShiftGap ?? 0.3) * FPS); // human shift reaction
-    let lastShift = 0;
+    let lastShift = 0, pendingShift = false, lastSpool = 0;
     // Nitrous: 30-frame "boot" after pressing, then the shot eases in (lerp 0.1) for
     // round(shot × 0.75) + 90 frames (max 300), then eases out (lerp 0.3).
     const nosShot = car.nos > 0 && opts.nosAt != null ? car.nos : 0;
@@ -173,19 +176,39 @@
     let nosTank = nosShot ? clamp(Math.round(nosShot * 0.75) + 90, 0, 300) : 0;
     // pressed before the green: the 30-frame boot is already partly counted
     let nosHp = 0, nosBoot = nosShot && nosPress < 0 ? Math.min(30, -nosPress) : 0;
+    if (V5 && nosShot && nosPress < -30) { // v5: the shot already builds (and the tank drains) before the green
+      const pre = Math.min(-nosPress - 30, nosTank); nosHp = nosShot * (1 - Math.pow(0.9, pre)); nosTank -= pre;
+    }
+    if (V5) { // v5: kick = hp (nitrous included) × round(RPM/200, max 40); warm tires (≥180) give the full kick
+      const lk = engineAt(car, launchRpm, boost, nosHp);
+      v = lk.drive * Math.round(clamp(launchRpm / 200, 0.5, 40)) * (opts.neutral ? (opts.neutralKick ?? 1.04) : clamp(heat, 0.1, 1));
+      gasRpm = GAS_RPM; curGas = 0; // v5: dropping the clutch (or into gear from N) resets current_gas_rpm; it ramps back
+      // v5: the drop also bogs 1st like a shift does: ratio lowered by clamp(1 - RPM×0.00015, 0, 0.3), recovering by halves
+      const rpmAfter = Math.round((v / 2) * gear[0] * 180 + IDLE_RPM);
+      const lbog = clamp(1 - rpmAfter * 0.00015, 0, 0.3);
+      if (lbog > 0 && opts.launchBog) { gearO = gear[0]; gear[0] = gearO - lbog; curBog = gear[0]; bogS = gear[0]; slip = 2; }
+      // starting grip / wheelspin use the launch output with the pre-green nitrous included
+      ws = clamp(gripTerm * clamp(1 - ((lk.HP + lk.TQ) * 0.5 - 80) * 0.0007, 0.3, 1) * heat + rpmTerm, 0, 1);
+      nt = clamp(gripTerm * clamp(1 - ((lk.HP + lk.TQ) * 2 - 80) * 0.0007, 0.3, 1) * heat + rpmTerm, 0, 1);
+    }
     const gasRate = clamp(car.power * 0.0007, 0.2, 0.8);
     const shifts = [];
     const trace = opts.trace ? [] : null;
     let finishT = null, peakV = 0, stallFrames = 0, limiterFramesTop = 0;
     const reach = []; // first time (s) each whole MPH was reached
 
+    if (V5 && opts.neutral) { // v5: a neutral drop takes the green frame to get into 1st; the kick lands a frame later
+      if (trace) trace.push({ t: 0, mph: 0, v: 0, rpm: launchRpm, gear: 1, x, tract: 1, nt: 1, ws: 1, boost, nosHp, runAcc: 0 });
+      frame = 1;
+    }
     while (frame < maxFrames) {
       // ---- Begin step: smoothed values
       curPowerCx = approach(curPowerCx, powerCx, 0.5);
       curGas = approach(curGas, gasRpm, gasRate);
+      const boostPrev = boost; // v5: the engine reads last frame's boost (verified per frame in the emulator)
       boost = approach(boost, boostSet, 0.8);
       curBog = approach(curBog, bogS, 0.5);
-      tract = approach(tract, ws, clamp(tus, 0, 1));
+      tract = approach(tract, ws, clamp(V5 && frame === 0 ? (opts.neutral ? 0 : 0.3) : tus, 0, 1)); // v5: the clutch-drop frame uses traction_update_speed 0.3
 
       // ---- nitrous
       if (nosShot && frame >= nosPress && nosTank > 0) {
@@ -194,7 +217,7 @@
       } else nosHp = lerp(nosHp, 0, 0.3);
 
       // ---- Step: drive force from last frame's RPM
-      const e = engineAt(car, rpm, boost, nosHp);
+      const e = engineAt(car, rpm, V5 ? boostPrev : boost, nosHp);
       // launch push: counted in 1st, cleared after 10 frames or on reaching 2nd
       if (powerCx > 0) { if (g === 0) powerCount++; if (powerCount > 10 || g >= 1) { powerCx = 0; powerCount = 0; } }
       // drafting (street top-speed runs): the car ahead adds up to +0.8 to the drag factor
@@ -204,7 +227,9 @@
       // Fitting 19 community runs on 11 cars (1,900-5,200 lbs) confirmed this decoded rule.
       const w2p = tract >= 1 ? car.weightToPower : 1;
       let runAcc = (0.1 + e.drive) * wind * w2p;
-      if (rpm >= car.redline) { runAcc = 0; if (g === n - 1) limiterFramesTop++; } // limiter: no drive
+      let noDrive = false;
+      if (rpm >= car.redline) { runAcc = 0; noDrive = true; if (g === n - 1) limiterFramesTop++; } // limiter: no drive
+      if (V5 && pendingShift) { runAcc = 0; noDrive = true; } // v5: the shift frame has no drive
       // ---- traction recovery (wheel_spin / no_traction), in the game's block order
       tus = 1 - clamp((rpm / 7000) * 2, 0, 1) + 0.05;
       if (g > 0 && !car.awd) {                 // 2nd gear and up
@@ -221,25 +246,28 @@
         if (nt < 0.2 && tract > 0.5) tract -= 0.005;
       }
       if (v > 90) ws = 1;
-      if (nt < 1) nt = clamp(nt + 0.02, 0, 1);
+      if (nt < 1) nt = clamp(nt + (V5 ? (hardLaunch ? 0.07 : 0.02) : 0.02), 0, 1); // v5: +0.07/frame after a hard launch (HP+TQ > ~2,300), else +0.02 (9 emulator cars)
 
       launchFrames++;
-      if (spin > 0 && launchFrames < hold + ramp) runAcc *= clamp((launchFrames - hold) / ramp, 0, 1);
-      v += (runAcc + curPowerCx) * gear[g];
+      if (!V5 && !opts.noHold && spin > 0 && launchFrames < hold + ramp) runAcc *= clamp((launchFrames - hold) / ramp, 0, 1);
+      if (!(V5 && frame === 0 && !opts.neutral)) v += (runAcc + curPowerCx) * gear[g]; // v5: the clutch-drop frame is the kick alone
       // wheelspin scrubs speed (run_brake = 0.5): in 1st by surface grip, above 1st by traction
-      if (v > 1) {
+      if (v > 1 && !(V5 && frame === 0 && !opts.neutral)) {
         if (g === 0) { if (nt < 1) v = Math.max(0, v - 0.5 * clamp(1 - nt * 0.9, 0.1, 0.9)); }
         else if (tract < 1) v = Math.max(0, v - 0.5 * clamp(1 - tract * 0.9, 0.1, 0.9));
       }
       // Real runs get full distance for their speed (integrating video speed traces lands exactly
       // on the finish line), so wheelspin costs speed, not distance.
-      x += v;
+      if (V5 && noDrive) v = Math.max(0, v - (gear[g] / 30 + 0.05)); // v5: off the gas, xspeed -= run_dec (gear/30 + 0.05)
+      x += (V5 || opts.gameDist) ? v * tract * nt : v; // v5: xpos += xspeed × current_car_xpos × no_traction
       frame++;
 
       // turbo spool (boost drops to 10% on each shift, then rebuilds)
       if (car.boostMax) {
         let b = boostSet;
-        if (g === 0 && rpm > 2500) b += 0.8 + clamp(rpm * 0.0001, 0, 1); // extra spool in 1st
+        if (V5 && frame === (opts.neutral ? 2 : 1)) b *= opts.launchBoostCut ?? (opts.neutral ? 0.24 : 0.6); // v5: clutch drop ×0.6; neutral drop ×0.4×0.6, a frame later
+        if (!V5 && g === 0 && rpm > 2500) b += 0.8 + clamp(rpm * 0.0001, 0, 1); // (pre-v5 mistranslation: game g==0 is not 1st)
+        lastSpool = rpm > 1500 ? 0.8 + clamp(rpm * 0.0001, 0, 1.5) : 0;
         if (rpm > 1500) b += 0.8 + clamp(rpm * 0.0001, 0, 1.5);
         else b -= 1; // only bleeds off below 1,500 RPM
         boostSet = clamp(b, 0, car.boostMax);
@@ -254,7 +282,7 @@
       peakV = Math.max(peakV, v);
       for (let m = reach.length; m <= Math.floor(v * 2); m++) reach[m] = frame / FPS;
 
-      if (trace) trace.push({ t: frame / FPS, mph: v * 2, rpm: Math.min(rpm, car.redline), gear: g + 1, x });
+      if (trace) trace.push({ t: frame / FPS, mph: v * 2, v, rpm: Math.min(rpm, car.redline), rpmRaw: rpm, gear: g + 1, x, tract, nt, ws, boost, nosHp, runAcc });
 
       // finish line: game interpolates the last frame
       if (x + v >= track.units && finishT === null) {
@@ -264,10 +292,20 @@
       }
 
       // ---- shifting
-      if (g < n - 1 && frame - lastShift >= minGapFrames) {
+      if (V5 && pendingShift) {
+        // v5: end of the shift frame — the new gear takes over; this frame's RPM stayed on the old gear
+        pendingShift = false;
+        gear[g] = eff[g];
+        g++;
+        gasRpm = GAS_RPM; curGas = 0;
+        if (car.boostMax) boostSet = (boostSet - lastSpool) * 0.1 + lastSpool; // boost_set *= 0.1, then this frame's spool
+        gearO = gear[g];
+        const bog = clamp(1 - rpm * 0.00015, 0, 0.3);
+        gear[g] = gearO - bog; curBog = gear[g]; bogS = gear[g]; slip = bog > 0 ? 2 : 0;
+      } else if (opts.shiftFrames ? (g < n - 1 && opts.shiftFrames.includes(frame)) : (g < n - 1 && frame - lastShift >= minGapFrames)) {
         const target = shiftAt(g);
         let doShift;
-        if (target == null) {
+        if (opts.shiftFrames) doShift = true; else if (target == null) {
           // shift as soon as the next gear pulls harder (or at the limiter)
           const nextRpm = Math.round((v / 2) * eff[g + 1] * 180 + IDLE_RPM);
           const now = (0.1 + e.drive) * gear[g];
@@ -276,7 +314,10 @@
         } else {
           doShift = rpm >= Math.min(target, car.redline);
         }
-        if (doShift) {
+        if (doShift && V5) {
+          shifts.push({ from: g + 1, t: frame / FPS, rpm: Math.min(rpm, car.redline), mph: v * 2 });
+          lastShift = frame; pendingShift = true;
+        } else if (doShift) {
           shifts.push({ from: g + 1, t: frame / FPS, rpm: Math.min(rpm, car.redline), mph: v * 2 });
           lastShift = frame;
           gear[g] = eff[g];

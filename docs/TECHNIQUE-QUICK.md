@@ -3,12 +3,13 @@
 The short version. Details and sources are in the [complete guide](TECHNIQUE.md).
 
 ## Every drag race
-1. **Burnout to the green mark.** Launch strength peaks at the green mark on the TIRE HEAT bar and drops on either side of it. AWD cars can skip it.
-2. **Stage in neutral, revving high.** It builds boost and a small launch push. The world record stages at about 8,000 RPM.
-3. **Press nitrous 0.5–1 s before the green.** It has a 1-second delay that counts down while you wait.
-4. **Launch on the first frame.** The timer starts at the green. A reaction under 0.034 is a random number, so don't read into it.
-5. **With launch control, use the RPM the tuner shows** (usually 600–700 under the limiter). Only the +2STEP and FLUX ECUs have it.
-6. **Shift with the paddles, at or just before the limiter.** No clutch. There's no perfect-shift bonus. Shifting under about 6,700 RPM bogs the next gear.
+1. **2WD: burn out until the TIRE HEAT bar turns red, then let go.** It cools into the green zone (about 180–190) by the time the lights drop.
+2. **AWD: no burnout (it can't), so neutral launch.** Shift into N during the countdown, hold the throttle on the limiter, and shift into 1st on the green with the throttle still down. A neutral launch ignores tire heat.
+3. **2WD staging: clutch (C) in, throttle down** against launch control, and drop the clutch on the green.
+4. **Press nitrous about 1.7 s before the green** (about a second into the countdown). It's at full strength at launch, and the launch kick includes it.
+5. **The countdown is always 4.3 s** after both cars have stopped from their burnouts. The timer starts at the green. A reaction under 0.034 is a random number.
+6. **With launch control, use the RPM the tuner shows.** Only the +2STEP and FLUX ECUs have it.
+7. **Shift with the paddles, at or just before the limiter.** Every shift costs a frame with no drive and drops boost to 10%. Shifting over the limiter costs a second frame; under about 6,700 RPM it bogs the next gear.
 
 ## Tuning
 - **Use the tuner's "Best tune for track".** It searches 1st gear, gear spacing and final drive for your track.

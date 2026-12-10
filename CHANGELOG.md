@@ -1,5 +1,22 @@
 # PCR Gear Tuner – Changelog
 
+## [v4.1.0] – December 10, 2026
+*A race model measured inside the real game*
+
+### Improved
+- **New race model, checked against the real game frame by frame.** We ran the game in an emulator, logged every internal variable on every frame, and drove 9 preset builds with a script so every run is identical (from a 235 hp kei car to 5,700 hp max-parts builds, FWD, RWD and AWD). The model now predicts those runs within about ±0.05 s (RMS 0.049 s, was 0.172 s), and within ±0.02 s given the exact inputs.
+  - Low-power builds were up to 0.35 s too optimistic; AWD builds up to 0.12 s. Both are fixed.
+  - The launch: the clutch-drop frame is the kick alone, the kick includes nitrous already flowing, grip recovers at a rate that depends on how hard you launched, and wheelspin costs distance as well as speed.
+  - Shifts: each shift takes a full frame with no drive, and shifting over the limiter costs a second one. The engine reads boost one frame late.
+  - Gearing: the effective ratio is gear × final drive ÷ 3.55.
+- **AWD uses a neutral launch.** AWD cars can't do a burnout, so the app now plans and explains a neutral launch for them (into N during the countdown, into 1st on the green), which isn't affected by tire heat.
+- **Nitrous 1.7 s before the green** is the new default. The shot is at full strength at launch and boosts the launch kick.
+- **"How to drive it"** now gives the real procedure: burnout until the heat bar turns red, clutch in during the countdown, when to press nitrous, and how the 4.3 s countdown works.
+- **Presets regenerated** with the new model. Some class and budget picks changed car. Each card now lists the setup the presets assume: 350-grip tires, VX Slams or Bags at −4.5 in, and the lightest seat if you're over the weight.
+
+### Fixed
+- In the garage, the car search dropdown was hidden behind the Stats card.
+
 ## [v4.0.0] – December 9, 2026
 *One app: presets, garage, tune and race*
 
