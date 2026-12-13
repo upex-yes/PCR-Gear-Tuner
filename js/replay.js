@@ -29,8 +29,10 @@ const replay = (() => {
       const key = JSON.stringify([lg, round, drive]);
       if (reroll || !lastOpp || lastOpp.key !== key) lastOpp = { key, o: P.rollOpponent(lg, round, Math.random, drive) };
       const o = lastOpp.o, r = P.simulateOpponent(v.c, v.tune, { ...v.opts, launchRpm: v.launchRpm }, { ...o, trace: true });
-      const L = Math.max(1, o.reaction) + 1; // it starts moving L frames after the green
-      const frames = Array.from({ length: L }, (_, i) => ({ t: i / 30, x: START, mph: 0 })).concat(r.trace.map((p) => ({ t: p.t + (L - 1) / 30, x: p.x, mph: p.mph })));
+      // Its clock counts from the green and its first moving frame is frame L after it, so its trace (whose first point is at
+      // 1/30 s) is shifted by L frames: then the car is drawn crossing the line exactly at its reported time.
+      const L = Math.max(1, o.reaction) + 1;
+      const frames = Array.from({ length: L + 1 }, (_, i) => ({ t: i / 30, x: START, mph: 0 })).concat(r.trace.map((p) => ({ t: p.t + L / 30, x: p.x, mph: p.mph })));
       const pct = Math.round(o.roll * 100);
       ghost = { label: `Opponent (${pct > 0 ? '+' : pct < 0 ? '−' : ''}${Math.abs(pct)}% power)`, id: o.carId, frames, et: r.et };
       window.__lastOpponent = { ...o, et: r.et }; // for tests
