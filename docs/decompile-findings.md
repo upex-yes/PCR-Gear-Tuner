@@ -58,7 +58,7 @@ What this means for tuning:
 ## Traction and wheelspin
 
 * **Wheelspin costs speed, not distance.** The code appears to scale distance by traction, but two filmed runs (a 6.048 s Ghia run and the 5.796 s world record) both get full distance for their speed: integrating the HUD speed lands exactly on the finish line.
-* What really happens after the kick: **speed holds for a couple of frames, then drive builds back to full over a few more.** The model does this for hard launches (HP + TQ at launch above about 4,500), with a weaker version for less powerful cars and a longer one for low-grip cars.
+* *(4.0 model, replaced in 4.1 by the game's own traction rules: see §16 of the physics reference.)* What really happens after the kick: **speed holds for a couple of frames, then drive builds back to full over a few more.** The model does this for hard launches (HP + TQ at launch above about 4,500), with a weaker version for less powerful cars and a longer one for low-grip cars.
 * **The weight factor only applies once traction has hooked up**, exactly as the code says. Heavy cars launch harder than their weight suggests. This was confirmed against 19 community runs on cars from 1,900 to 5,200 lbs.
 * Grip recovers faster at high RPM in 1st, and much faster from 2nd gear on. Above 180 mph, grip is forced to full.
 

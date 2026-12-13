@@ -59,7 +59,8 @@ On the launch frame the car gets the kick and nothing else: **[code, runs]**
 
 ### What happens after the kick
 - **Wheelspin costs ground, not just speed.** Each frame the car moves `speed × current_car_xpos × no_traction`. Right after the kick both are well under 1, so the car covers only part of its speed. **[code, runs]**
-- Grip (`no_traction`) recovers **+0.07 per frame after a hard launch** (roughly 2,300+ combined HP and torque), and only +0.02 per frame on weaker cars. **[runs]**
+- Grip (`no_traction`) recovers **+0.07 per frame on AWD cars, or when 1st gear's effective ratio is under 2.5**, and only +0.02 per frame otherwise. A short (numerically high) 1st gear on a 2WD car therefore hooks up slower. **[runs, 48 builds]**
+- From **3rd gear on**, traction snaps to full within a few frames. **[code, runs]**
 - Dropping the clutch also resets the throttle RPM, which climbs back over the next few frames. **[runs]**
 
 ### Reaction time
