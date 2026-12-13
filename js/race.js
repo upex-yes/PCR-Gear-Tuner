@@ -101,8 +101,9 @@ function mistakes(v) {
   add('Late off the line (3 frames)', 'Launch on the green: every frame late costs 0.033 s and the trap stays the same.', null, 3);
   if (c.awd) add('Clutch launch on an AWD car', 'AWD can\'t warm its tires, so use the neutral launch: into N during the countdown, into 1st on the green.', { neutral: false, tireHeat: 86 / 180 });
   else {
-    add('Cold tires (no burnout)', 'Burn out until the TIRE HEAT bar turns red, then let go.', { tireHeat: 86 / 180 });
-    add('Short burnout', 'Keep burning until the bar turns red; it cools into the green zone by the lights.', { tireHeat: 0.8 });
+    add('Cold tires (no burnout)', 'Do a burnout: aim to have the TIRE HEAT bar on its green line when the lights drop.', { tireHeat: 86 / 180 });
+    add('Short burnout', 'Burn a little longer: the bar should still be on its green line (180) at the green.', { tireHeat: 0.8 });
+    add('Burnout too long (tires too hot)', 'Let go earlier: tires hotter than the green line (180) launch with less grip. Let go around the orange; they cool about 7 a second while you stage.', { tireHeat: 230 / 180 });
   }
   if (hasNos) {
     add('Nitrous pressed at the green', 'Press nitrous about 1.7 s before the green so it\'s at full strength at launch.', { nosAt: 0 });
@@ -196,7 +197,7 @@ function renderTourn(v) {
 function runSheet(v) {
   const { c, res } = v, steps = [];
   if (c.awd) steps.push(['Burnout', 'None: AWD cars can\'t do a burnout, so warm tires don\'t matter. Use the neutral launch below.']);
-  else steps.push(['Burnout', +S.drive.heat >= 1 ? 'Burn out until the TIRE HEAT bar turns red, then let go. It cools into the green zone by the time the lights drop.' : 'Do a burnout first: warm tires launch much harder.']);
+  else steps.push(['Burnout', +S.drive.heat >= 1 ? 'Burn out, then let go so the TIRE HEAT bar is sitting on its <b>green line</b> (180) when the lights drop. It cools about 7 a second while you stage, so let go around the orange; holding it into the red costs time.' : 'Do a burnout first: warm tires launch much harder.']);
   if (!isTop()) {
     if (c.awd) steps.push(['Stage', `During the countdown, shift down into <b>N</b> and hold the throttle on the limiter (about <b>${f0(v.launchRpm)} rpm</b>).`]);
     else steps.push(['Stage', v.usingLC ? `Set launch control to <b>${f0(v.lc.rpm)} rpm</b>. Hold the clutch in and the throttle down while the countdown runs.` : `Hold the clutch in and the throttle pinned (about <b>${f0(v.launchRpm)} rpm</b>) while the countdown runs.`]);

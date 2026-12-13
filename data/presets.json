@@ -69,16 +69,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.050949425262688,
-   "trap": 214.14509583176667,
-   "top": 214.14509583176667,
+   "et": 6.069371424008848,
+   "trap": 214.4396302317522,
+   "top": 214.4396302317522,
    "finishedGear": 5,
    "cls": 1158,
    "letter": "X",
    "garageHp": 3717,
    "weight": 2072,
    "cost": 13360666,
-   "launchRpm": 8400
+   "launchRpm": 9300
   }
  },
  {
@@ -155,16 +155,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 5.871067513695184,
-   "trap": 215.59602179745397,
-   "top": 215.59602179745397,
+   "et": 5.900724318626986,
+   "trap": 215.73418309075367,
+   "top": 215.73418309075367,
    "finishedGear": 5,
    "cls": 1158,
    "letter": "X",
    "garageHp": 3717,
    "weight": 1943,
    "cost": 23360666,
-   "launchRpm": 8550
+   "launchRpm": 8700
   }
  },
  {
@@ -241,16 +241,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 5.88026342259964,
-   "trap": 215.59996205881342,
-   "top": 215.59996205881342,
+   "et": 5.890671966509604,
+   "trap": 215.61465123903858,
+   "top": 215.61465123903858,
    "finishedGear": 5,
    "cls": 1158,
    "letter": "X",
    "garageHp": 3717,
    "weight": 2072,
    "cost": 23360666,
-   "launchRpm": 8700
+   "launchRpm": 8550
   }
  },
  {
@@ -323,16 +323,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.001189199342353,
-   "trap": 209.5010770015823,
-   "top": 209.5010770015823,
+   "et": 6.0163037533451,
+   "trap": 209.3910565127064,
+   "top": 209.3910565127064,
    "finishedGear": 5,
    "cls": 1155,
    "letter": "X",
    "garageHp": 3554,
    "weight": 4718,
    "cost": 17360666,
-   "launchRpm": 9200
+   "launchRpm": 9300
   }
  },
  {
@@ -409,16 +409,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 5.980181671483479,
-   "trap": 214.79167895923806,
-   "top": 214.79167895923806,
+   "et": 5.948961772150453,
+   "trap": 214.84630705894412,
+   "top": 214.84630705894412,
    "finishedGear": 5,
    "cls": 1122,
    "letter": "X",
    "garageHp": 3554,
    "weight": 1943,
    "cost": 22360666,
-   "launchRpm": 8600
+   "launchRpm": 8650
   }
  },
  {
@@ -491,9 +491,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.055446832676654,
-   "trap": 211.117363788022,
-   "top": 211.117363788022,
+   "et": 6.090207577658405,
+   "trap": 210.93133276676306,
+   "top": 210.93133276676306,
    "finishedGear": 5,
    "cls": 1043,
    "letter": "X",
@@ -573,16 +573,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.193832186876396,
-   "trap": 207.77490184334118,
-   "top": 207.77490184334118,
+   "et": 6.180475879619264,
+   "trap": 208.45304362649713,
+   "top": 208.45304362649713,
    "finishedGear": 6,
    "cls": 1074,
    "letter": "X",
    "garageHp": 3191,
    "weight": 3983,
    "cost": 17360666,
-   "launchRpm": 9200
+   "launchRpm": 10100
   }
  },
  {
@@ -659,16 +659,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.058074180714113,
-   "trap": 211.43822425985928,
-   "top": 211.43822425985928,
+   "et": 6.087948908246199,
+   "trap": 211.463237021289,
+   "top": 211.463237021289,
    "finishedGear": 5,
    "cls": 1071,
    "letter": "X",
    "garageHp": 3381,
    "weight": 1943,
    "cost": 20860666,
-   "launchRpm": 8550
+   "launchRpm": 8600
   }
  },
  {
@@ -745,16 +745,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.127424585183274,
-   "trap": 212.45927869863814,
-   "top": 212.45927869863814,
+   "et": 6.168872232321131,
+   "trap": 212.6649584050148,
+   "top": 212.6649584050148,
    "finishedGear": 5,
    "cls": 966,
    "letter": "X",
    "garageHp": 2868,
    "weight": 1943,
    "cost": 18360666,
-   "launchRpm": 9050
+   "launchRpm": 9300
   }
  },
  {
@@ -827,16 +827,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.222119772493714,
-   "trap": 208.79204006706303,
-   "top": 208.79204006706303,
+   "et": 6.208659138971088,
+   "trap": 208.64497458255343,
+   "top": 208.80680744640318,
    "finishedGear": 5,
    "cls": 1062,
    "letter": "X",
    "garageHp": 3191,
    "weight": 3703,
    "cost": 17360666,
-   "launchRpm": 9250
+   "launchRpm": 9200
   }
  },
  {
@@ -909,16 +909,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.2017616750406415,
-   "trap": 208.92732399872736,
-   "top": 208.92732399872736,
+   "et": 6.186387362505817,
+   "trap": 208.9864876177268,
+   "top": 208.9864876177268,
    "finishedGear": 6,
    "cls": 1074,
    "letter": "X",
    "garageHp": 3191,
    "weight": 3983,
    "cost": 17360666,
-   "launchRpm": 8700
+   "launchRpm": 9600
   }
  },
  {
@@ -991,9 +991,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.28551940699449,
-   "trap": 206.34749970722552,
-   "top": 206.34749970722552,
+   "et": 6.322248286915065,
+   "trap": 206.22480770651106,
+   "top": 206.22480770651106,
    "finishedGear": 6,
    "cls": 921,
    "letter": "X",
@@ -1073,16 +1073,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.259648181314987,
-   "trap": 204.69770651244383,
-   "top": 204.69770651244383,
+   "et": 6.314802948630305,
+   "trap": 204.53804047496325,
+   "top": 204.53804047496325,
    "finishedGear": 5,
    "cls": 1004,
    "letter": "X",
    "garageHp": 3021,
    "weight": 3628,
    "cost": 17360666,
-   "launchRpm": 9000
+   "launchRpm": 9100
   }
  },
  {
@@ -1155,16 +1155,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.257883712224304,
-   "trap": 208.0115904302821,
-   "top": 208.0115904302821,
+   "et": 6.247109199110084,
+   "trap": 208.78005817649242,
+   "top": 208.78005817649242,
    "finishedGear": 6,
    "cls": 1062,
    "letter": "X",
    "garageHp": 3191,
    "weight": 3703,
    "cost": 17360666,
-   "launchRpm": 9200
+   "launchRpm": 9350
   }
  },
  {
@@ -1237,16 +1237,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.392847034318454,
-   "trap": 204.48313284571978,
-   "top": 204.48313284571978,
+   "et": 6.373873939690976,
+   "trap": 205.32905976542386,
+   "top": 205.32905976542386,
    "finishedGear": 5,
    "cls": 1018,
    "letter": "X",
    "garageHp": 3021,
    "weight": 4231,
    "cost": 17360666,
-   "launchRpm": 9150
+   "launchRpm": 9200
   }
  },
  {
@@ -1319,16 +1319,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.499138903618974,
-   "trap": 202.39469340083716,
-   "top": 202.39469340083716,
+   "et": 6.515504646163675,
+   "trap": 202.56891542369937,
+   "top": 202.56891542369937,
    "finishedGear": 6,
    "cls": 850,
    "letter": "R2",
    "garageHp": 2264,
    "weight": 3399,
    "cost": 17360666,
-   "launchRpm": 9800
+   "launchRpm": 9700
   }
  },
  {
@@ -1405,16 +1405,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.347869672959081,
-   "trap": 196.783021035133,
-   "top": 197.25228300696395,
+   "et": 6.375389396351187,
+   "trap": 197.27090899242654,
+   "top": 197.27090899242654,
    "finishedGear": 5,
    "cls": 1017,
    "letter": "X",
    "garageHp": 3283,
    "weight": 1943,
    "cost": 21860666,
-   "launchRpm": 8300
+   "launchRpm": 8200
   }
  },
  {
@@ -1491,16 +1491,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.5817508196542915,
-   "trap": 205.4024525189354,
-   "top": 205.4024525189354,
+   "et": 6.611990109881573,
+   "trap": 205.52029700839483,
+   "top": 205.52029700839483,
    "finishedGear": 5,
    "cls": 770,
    "letter": "R1",
    "garageHp": 2003,
    "weight": 1943,
    "cost": 17410666,
-   "launchRpm": 9500
+   "launchRpm": 9650
   }
  },
  {
@@ -1573,16 +1573,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.547296182350934,
-   "trap": 207.57687510943217,
-   "top": 207.57687510943217,
+   "et": 6.508901005332664,
+   "trap": 206.80860717530337,
+   "top": 206.80860717530337,
    "finishedGear": 6,
    "cls": 803,
    "letter": "R2",
    "garageHp": 2091,
    "weight": 2543,
    "cost": 17360666,
-   "launchRpm": 9500
+   "launchRpm": 9600
   }
  },
  {
@@ -1659,16 +1659,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.754719958424258,
-   "trap": 202.33879964121348,
-   "top": 202.33879964121348,
+   "et": 6.771388627306887,
+   "trap": 202.5219734020785,
+   "top": 202.5219734020785,
    "finishedGear": 6,
    "cls": 719,
    "letter": "R1",
    "garageHp": 1789,
    "weight": 2072,
    "cost": 17710666,
-   "launchRpm": 9600
+   "launchRpm": 10000
   }
  },
  {
@@ -1741,16 +1741,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.990760771883493,
-   "trap": 183.02017570359396,
-   "top": 183.19864576636988,
+   "et": 7.040505167674448,
+   "trap": 183.11610149164272,
+   "top": 183.29604128469296,
    "finishedGear": 5,
    "cls": 782,
    "letter": "R1",
    "garageHp": 2159,
    "weight": 5249,
    "cost": 17360666,
-   "launchRpm": 9000
+   "launchRpm": 9300
   }
  },
  {
@@ -1823,16 +1823,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 7.300373545577103,
-   "trap": 188.12811797394247,
-   "top": 188.46981938239318,
+   "et": 7.257517052402822,
+   "trap": 188.49475472761586,
+   "top": 188.49475472761586,
    "finishedGear": 5,
    "cls": 635,
    "letter": "R",
    "garageHp": 1487,
    "weight": 3185,
    "cost": 17360666,
-   "launchRpm": 9550
+   "launchRpm": 9300
   }
  },
  {
@@ -1909,16 +1909,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 17.832417402936418,
-   "trap": 270.55254504479757,
-   "top": 270.55254504479757,
+   "et": 17.857794662741266,
+   "trap": 270.5415872385312,
+   "top": 270.5415872385312,
    "finishedGear": 6,
    "cls": 1018,
    "letter": "X",
    "garageHp": 2987,
    "weight": 1709,
    "cost": 27840666,
-   "launchRpm": 9500
+   "launchRpm": 9300
   }
  },
  {
@@ -1990,16 +1990,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.111978957121741,
-   "trap": 211.1239495429537,
-   "top": 211.1239495429537,
+   "et": 6.120200475601566,
+   "trap": 211.13722409230792,
+   "top": 211.13722409230792,
    "finishedGear": 6,
    "cls": 1020,
    "letter": "X",
    "garageHp": 2994,
    "weight": 2943,
    "cost": 29360666,
-   "launchRpm": 9300
+   "launchRpm": 9200
   }
  },
  {
@@ -2071,16 +2071,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 10.186216913372443,
-   "trap": 249.62912683608113,
-   "top": 249.62912683608113,
+   "et": 10.221274531459528,
+   "trap": 249.57984608056364,
+   "top": 249.57984608056364,
    "finishedGear": 6,
    "cls": 1018,
    "letter": "X",
    "garageHp": 2987,
    "weight": 1709,
    "cost": 27840666,
-   "launchRpm": 9400
+   "launchRpm": 9350
   }
  },
  {
@@ -2125,9 +2125,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 11.410422082104597,
-   "trap": 118.69859343815605,
-   "top": 118.78365928123303,
+   "et": 11.48647406489099,
+   "trap": 118.537323371092,
+   "top": 118.77145283658407,
    "finishedGear": 6,
    "cls": 100,
    "letter": "A",
@@ -2146,33 +2146,37 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 134,
-  "carName": "Subaru R-2",
+  "carId": 179,
+  "carName": "Daihatsu Move Custom (kei)",
   "parts": {
    "turbo": [
     28,
     "Reddy T60AD (Ruby)"
    ],
-   "intake": [
-    6,
-    "VX Intake"
+   "pistons": [
+    1,
+    "Pro Lights"
    ],
    "nos": [
     7,
     "Demon 250 Shot"
+   ],
+   "ecu": [
+    1,
+    "VX Speed"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    3.47,
-    2.3,
-    1.67,
-    1.31,
-    1.07,
-    0.89
+    3.45,
+    2.48,
+    1.75,
+    1.37,
+    1.08,
+    0.87
    ],
-   "fd": 4.8
+   "fd": 4.48
   },
   "track": "quarter",
   "drafting": 0,
@@ -2183,15 +2187,15 @@
    "launch": "auto"
   },
   "result": {
-   "et": 9.71139521126236,
-   "trap": 142.02884147423214,
-   "top": 142.02884147423214,
+   "et": 9.774898029866359,
+   "trap": 140.20262641326556,
+   "top": 140.43139393909033,
    "finishedGear": 6,
-   "cls": 200,
+   "cls": 198,
    "letter": "B",
-   "garageHp": 122,
-   "weight": 1180,
-   "cost": 2000866,
+   "garageHp": 261,
+   "weight": 1858,
+   "cost": 2004166,
    "launchRpm": null
   }
  },
@@ -2208,70 +2212,8 @@
   "carName": "VW Karmann Ghia",
   "parts": {
    "turbo": [
-    25,
-    "XR BLOWER (24K Gold)"
-   ],
-   "nos": [
-    7,
-    "Demon 250 Shot"
-   ],
-   "ecu": [
-    7,
-    "SF Type R: PRO"
-   ]
-  },
-  "boost": null,
-  "tune": {
-   "ratios": [
-    3.53,
-    2.52,
-    1.79,
-    1.44,
-    1.17,
-    0.96
-   ],
-   "fd": 4.64
-  },
-  "track": "quarter",
-  "drafting": 0,
-  "drive": {
-   "heat": 1,
-   "shiftGap": 0.2,
-   "nosAt": -1.7,
-   "launch": "auto"
-  },
-  "result": {
-   "et": 8.780021597980982,
-   "trap": 157.27677715242191,
-   "top": 157.54162472385383,
-   "finishedGear": 6,
-   "cls": 299,
-   "letter": "C",
-   "garageHp": 216,
-   "weight": 1853,
-   "cost": 6300666,
-   "launchRpm": null
-  }
- },
- {
-  "id": "class-quarter-D",
-  "cat": "class",
-  "title": "Class D · ¼ mile",
-  "sub": "Quickest build that stays in the class",
-  "note": "",
-  "verified": false,
-  "real": null,
-  "credit": null,
-  "carId": 12,
-  "carName": "Honda Civic CRX",
-  "parts": {
-   "turbo": [
-    25,
-    "XR BLOWER (24K Gold)"
-   ],
-   "intake": [
     1,
-    "PR Intake"
+    "Reddy T58 (24K Gold)"
    ],
    "nos": [
     7,
@@ -2285,14 +2227,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.71,
-    2.48,
-    1.63,
-    1.27,
-    1.04,
-    0.87
+    3.7,
+    2.78,
+    2.04,
+    1.58,
+    1.25,
+    1.01
    ],
-   "fd": 4.8
+   "fd": 4.4
   },
   "track": "quarter",
   "drafting": 0,
@@ -2303,15 +2245,81 @@
    "launch": "auto"
   },
   "result": {
-   "et": 8.033895032349239,
-   "trap": 173.41242316765974,
-   "top": 173.6439608610078,
+   "et": 8.818510475804299,
+   "trap": 157.56956327714494,
+   "top": 157.8749997925952,
+   "finishedGear": 6,
+   "cls": 298,
+   "letter": "C",
+   "garageHp": 211,
+   "weight": 1898,
+   "cost": 4500666,
+   "launchRpm": 9800
+  }
+ },
+ {
+  "id": "class-quarter-D",
+  "cat": "class",
+  "title": "Class D · ¼ mile",
+  "sub": "Quickest build that stays in the class",
+  "note": "",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 134,
+  "carName": "Subaru R-2",
+  "parts": {
+   "turbo": [
+    25,
+    "XR BLOWER (24K Gold)"
+   ],
+   "intake": [
+    6,
+    "VX Intake"
+   ],
+   "pistons": [
+    6,
+    "VX Supreme+"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    7,
+    "SF Type R: PRO"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.54,
+    2.32,
+    1.79,
+    1.39,
+    1.13,
+    0.93
+   ],
+   "fd": 4.82
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 8.052685580471708,
+   "trap": 175.8680670165874,
+   "top": 175.91466130663966,
    "finishedGear": 6,
    "cls": 400,
    "letter": "D",
-   "garageHp": 538,
-   "weight": 2163,
-   "cost": 6602166,
+   "garageHp": 385,
+   "weight": 1243,
+   "cost": 6540866,
    "launchRpm": null
   }
  },
@@ -2328,16 +2336,20 @@
   "carName": "Subaru R-2",
   "parts": {
    "turbo": [
-    28,
-    "Reddy T60AD (Ruby)"
+    25,
+    "XR BLOWER (24K Gold)"
    ],
    "intercooler": [
-    11,
-    "PR X Silver"
+    6,
+    "VX Teal Monster"
    ],
    "pistons": [
-    4,
-    "VX TITAN"
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    2,
+    "Flow R"
    ],
    "nos": [
     7,
@@ -2351,14 +2363,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.49,
-    2.4,
-    1.62,
-    1.25,
-    1.03,
-    0.87
+    3.21,
+    2.32,
+    1.67,
+    1.31,
+    1.08,
+    0.93
    ],
-   "fd": 4.8
+   "fd": 4.48
   },
   "track": "quarter",
   "drafting": 0,
@@ -2369,15 +2381,15 @@
    "launch": "auto"
   },
   "result": {
-   "et": 7.4144666481222306,
-   "trap": 188.37441629222158,
-   "top": 188.7315881232075,
+   "et": 7.44662245127696,
+   "trap": 188.89158526089744,
+   "top": 189.24841906371432,
    "finishedGear": 6,
    "cls": 499,
    "letter": "F",
    "garageHp": 767,
-   "weight": 1245,
-   "cost": 4580666,
+   "weight": 1343,
+   "cost": 7726066,
    "launchRpm": null
   }
  },
@@ -2390,41 +2402,49 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 12,
-  "carName": "Honda Civic CRX",
+  "carId": 134,
+  "carName": "Subaru R-2",
   "parts": {
-   "engine": [
-    15,
-    "Spoon"
-   ],
    "turbo": [
     28,
     "Reddy T60AD (Ruby)"
    ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "intake": [
+    6,
+    "VX Intake"
+   ],
    "pistons": [
-    3,
-    "VX Forge+"
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
    ],
    "nos": [
     7,
     "Demon 250 Shot"
    ],
    "ecu": [
-    8,
-    "SF Type R +VX FLUX"
+    7,
+    "SF Type R: PRO"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    3.86,
-    2.78,
-    2.06,
-    1.57,
-    1.29,
-    1.09
+    3.1,
+    2.03,
+    1.38,
+    1.11,
+    0.94,
+    0.81
    ],
-   "fd": 3.52
+   "fd": 4.83
   },
   "track": "quarter",
   "drafting": 0,
@@ -2435,16 +2455,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 7.025242466358693,
-   "trap": 197.02171373252597,
-   "top": 197.19397100952128,
+   "et": 7.017864103242521,
+   "trap": 201.52302882671378,
+   "top": 201.52302882671378,
    "finishedGear": 6,
-   "cls": 600,
+   "cls": 598,
    "letter": "S",
-   "garageHp": 1222,
-   "weight": 2150,
-   "cost": 3727666,
-   "launchRpm": 10500
+   "garageHp": 1147,
+   "weight": 1285,
+   "cost": 6810866,
+   "launchRpm": null
   }
  },
  {
@@ -2456,24 +2476,24 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 32,
-  "carName": "Mazda MX-5 Miata NA",
+  "carId": 140,
+  "carName": "Peugeot 205 GTI",
   "parts": {
    "engine": [
     15,
     "Spoon"
    ],
    "turbo": [
-    28,
-    "Reddy T60AD (Ruby)"
+    1,
+    "Reddy T58 (24K Gold)"
    ],
    "intercooler": [
-    8,
-    "VX Type M Black"
+    1,
+    "PR Gold"
    ],
    "intake": [
-    8,
-    "SUMIT DBL BARREL"
+    6,
+    "VX Intake"
    ],
    "pistons": [
     8,
@@ -2491,14 +2511,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    2.85,
-    2.04,
-    1.59,
-    1.25,
-    1.03,
-    0.88
+    1.93,
+    1.48,
+    1.11,
+    0.9,
+    0.76,
+    0.73
    ],
-   "fd": 4.16
+   "fd": 4.93
   },
   "track": "quarter",
   "drafting": 0,
@@ -2509,16 +2529,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.683399131444655,
-   "trap": 206.73794738425443,
-   "top": 206.73794738425443,
+   "et": 6.674310334223818,
+   "trap": 205.38406582619774,
+   "top": 205.38406582619774,
    "finishedGear": 6,
-   "cls": 697,
+   "cls": 700,
    "letter": "R",
-   "garageHp": 1595,
-   "weight": 2185,
-   "cost": 4781666,
-   "launchRpm": 10400
+   "garageHp": 1606,
+   "weight": 2107,
+   "cost": 6800866,
+   "launchRpm": 9900
   }
  },
  {
@@ -2530,8 +2550,8 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 140,
-  "carName": "Peugeot 205 GTI",
+  "carId": 46,
+  "carName": "Mazda RX-3 Savanna",
   "parts": {
    "engine": [
     15,
@@ -2542,8 +2562,8 @@
     "Reddy T60AD (Ruby)"
    ],
    "intercooler": [
-    11,
-    "PR X Silver"
+    13,
+    "PR X Black"
    ],
    "intake": [
     6,
@@ -2569,14 +2589,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.94,
-    3,
-    2.32,
-    1.88,
-    1.6,
-    1.55
+    2.57,
+    1.93,
+    1.48,
+    1.19,
+    1.01,
+    0.97
    ],
-   "fd": 2.24
+   "fd": 3.55
   },
   "track": "quarter",
   "drafting": 0,
@@ -2587,16 +2607,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.310765766416017,
-   "trap": 212.57445080771714,
-   "top": 212.57445080771714,
+   "et": 6.331859212588367,
+   "trap": 213.18196124234524,
+   "top": 213.18196124234524,
    "finishedGear": 6,
-   "cls": 799,
+   "cls": 800,
    "letter": "R1",
-   "garageHp": 1986,
-   "weight": 2099,
-   "cost": 5795866,
-   "launchRpm": 10500
+   "garageHp": 1993,
+   "weight": 2110,
+   "cost": 7315866,
+   "launchRpm": 9900
   }
  },
  {
@@ -2608,8 +2628,8 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 93,
-  "carName": "VW Karmann Ghia",
+  "carId": 140,
+  "carName": "Peugeot 205 GTI",
   "parts": {
    "engine": [
     2,
@@ -2632,8 +2652,8 @@
     "VX Concept X"
    ],
    "exhaust": [
-    16,
-    "MAXPower Racing Duals"
+    32,
+    "BlastPipes V5 (Side)"
    ],
    "nos": [
     7,
@@ -2647,14 +2667,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.91,
-    3.06,
-    2.26,
-    1.82,
-    1.53,
-    1.48
+    3.75,
+    3.01,
+    2.28,
+    1.83,
+    1.52,
+    1.43
    ],
-   "fd": 2.24
+   "fd": 2.34
   },
   "track": "quarter",
   "drafting": 0,
@@ -2665,16 +2685,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.114224038236693,
-   "trap": 214.73641943728586,
-   "top": 214.73641943728586,
+   "et": 6.163753302117256,
+   "trap": 215.12094301639485,
+   "top": 215.12094301639485,
    "finishedGear": 6,
-   "cls": 896,
+   "cls": 900,
    "letter": "R2",
-   "garageHp": 2444,
-   "weight": 1968,
-   "cost": 7362666,
-   "launchRpm": 10100
+   "garageHp": 2461,
+   "weight": 2094,
+   "cost": 7652666,
+   "launchRpm": 9900
   }
  },
  {
@@ -2743,16 +2763,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 5.869516076158024,
-   "trap": 215.39830482599106,
-   "top": 215.39830482599106,
+   "et": 5.886171958879803,
+   "trap": 215.33682239587057,
+   "top": 215.33682239587057,
    "finishedGear": 5,
    "cls": 1158,
    "letter": "X",
    "garageHp": 3717,
    "weight": 1943,
    "cost": 13360666,
-   "launchRpm": 8650
+   "launchRpm": 8600
   }
  },
  {
@@ -2779,12 +2799,12 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.34,
-    1.88,
-    1.39,
-    1.07,
-    0.86,
-    0.7
+    3.26,
+    1.95,
+    1.41,
+    1.08,
+    0.87,
+    0.71
    ],
    "fd": 4.83
   },
@@ -2797,9 +2817,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 19.039652437137875,
-   "trap": 144.34623762563038,
-   "top": 144.41848126071437,
+   "et": 19.057672334364653,
+   "trap": 142.2503291268659,
+   "top": 142.41486246019923,
    "finishedGear": 6,
    "cls": 100,
    "letter": "A",
@@ -2818,33 +2838,33 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 134,
-  "carName": "Subaru R-2",
+  "carId": 22,
+  "carName": "SMART ForTwo",
   "parts": {
    "turbo": [
     28,
     "Reddy T60AD (Ruby)"
    ],
-   "intake": [
-    6,
-    "VX Intake"
-   ],
    "nos": [
     7,
     "Demon 250 Shot"
+   ],
+   "ecu": [
+    2,
+    "VX Speed +2STEP"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    3.57,
-    2.42,
-    1.7,
-    1.34,
-    1.07,
-    0.88
+    2.86,
+    1.99,
+    1.42,
+    1.1,
+    0.89,
+    0.73
    ],
-   "fd": 4.25
+   "fd": 4.99
   },
   "track": "half",
   "drafting": 0,
@@ -2855,16 +2875,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 16.28523315562776,
-   "trap": 161.90380155940656,
-   "top": 162.10815183655728,
+   "et": 16.33580673698475,
+   "trap": 160.85707866180778,
+   "top": 161.10778515416703,
    "finishedGear": 6,
    "cls": 200,
    "letter": "B",
-   "garageHp": 122,
-   "weight": 1180,
-   "cost": 2000866,
-   "launchRpm": null
+   "garageHp": 170,
+   "weight": 1530,
+   "cost": 2005666,
+   "launchRpm": 8350
   }
  },
  {
@@ -2876,12 +2896,20 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 93,
-  "carName": "VW Karmann Ghia",
+  "carId": 179,
+  "carName": "Daihatsu Move Custom (kei)",
   "parts": {
    "turbo": [
-    25,
-    "XR BLOWER (24K Gold)"
+    28,
+    "Reddy T60AD (Ruby)"
+   ],
+   "pistons": [
+    1,
+    "Pro Lights"
+   ],
+   "exhaust": [
+    2,
+    "Flow R"
    ],
    "nos": [
     7,
@@ -2895,14 +2923,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.57,
-    2.42,
-    1.73,
-    1.35,
-    1.08,
-    0.88
+    3.99,
+    2.94,
+    2.07,
+    1.53,
+    1.19,
+    0.95
    ],
-   "fd": 4.41
+   "fd": 3.89
   },
   "track": "half",
   "drafting": 0,
@@ -2913,15 +2941,15 @@
    "launch": "auto"
   },
   "result": {
-   "et": 14.66827381406273,
-   "trap": 180.5233282302697,
-   "top": 180.61630974751284,
+   "et": 14.688171067643134,
+   "trap": 180.9875152839672,
+   "top": 181.07212948697668,
    "finishedGear": 6,
-   "cls": 299,
+   "cls": 300,
    "letter": "C",
-   "garageHp": 216,
-   "weight": 1853,
-   "cost": 6300666,
+   "garageHp": 312,
+   "weight": 1938,
+   "cost": 2802566,
    "launchRpm": null
   }
  },
@@ -2934,41 +2962,37 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 93,
-  "carName": "VW Karmann Ghia",
+  "carId": 134,
+  "carName": "Subaru R-2",
   "parts": {
    "turbo": [
     28,
     "Reddy T60AD (Ruby)"
    ],
-   "intake": [
-    1,
-    "PR Intake"
-   ],
    "pistons": [
-    8,
-    "VX Concept X"
+    6,
+    "VX Supreme+"
    ],
    "nos": [
     7,
     "Demon 250 Shot"
    ],
    "ecu": [
-    8,
-    "SF Type R +VX FLUX"
+    7,
+    "SF Type R: PRO"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    3.41,
-    2.34,
-    1.67,
+    3.49,
+    2.32,
+    1.62,
     1.3,
-    1.05,
-    0.86
+    1.06,
+    0.87
    ],
-   "fd": 4.09
+   "fd": 4.48
   },
   "track": "half",
   "drafting": 0,
@@ -2979,16 +3003,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 13.42187215092852,
-   "trap": 199.19938028998965,
-   "top": 199.25534222620468,
+   "et": 13.364014669835484,
+   "trap": 201.9958614472975,
+   "top": 202.08748308533063,
    "finishedGear": 6,
-   "cls": 399,
+   "cls": 398,
    "letter": "D",
-   "garageHp": 601,
-   "weight": 1850,
-   "cost": 4162166,
-   "launchRpm": 9800
+   "garageHp": 377,
+   "weight": 1200,
+   "cost": 3040666,
+   "launchRpm": null
   }
  },
  {
@@ -3004,12 +3028,12 @@
   "carName": "Subaru R-2",
   "parts": {
    "turbo": [
-    18,
-    "Mammoth SC (24K Gold)"
+    28,
+    "Reddy T60AD (Ruby)"
    ],
    "intercooler": [
-    13,
-    "PR X Black"
+    1,
+    "PR Gold"
    ],
    "intake": [
     6,
@@ -3031,14 +3055,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.99,
-    2.99,
+    3.21,
     2.12,
-    1.61,
-    1.26,
-    1.02
+    1.53,
+    1.22,
+    1.01,
+    0.85
    ],
-   "fd": 3.55
+   "fd": 4.19
   },
   "track": "half",
   "drafting": 0,
@@ -3049,15 +3073,15 @@
    "launch": "auto"
   },
   "result": {
-   "et": 12.283031375023844,
-   "trap": 217.3459483480037,
-   "top": 217.41560782818033,
+   "et": 12.332701853730992,
+   "trap": 220.80016118154902,
+   "top": 221.13424568859125,
    "finishedGear": 6,
-   "cls": 500,
+   "cls": 499,
    "letter": "F",
-   "garageHp": 770,
-   "weight": 1280,
-   "cost": 7660866,
+   "garageHp": 767,
+   "weight": 1250,
+   "cost": 4500866,
    "launchRpm": null
   }
  },
@@ -3070,20 +3094,28 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 63,
-  "carName": "Volkswagen Golf Mk1",
+  "carId": 134,
+  "carName": "Subaru R-2",
   "parts": {
-   "engine": [
-    15,
-    "Spoon"
-   ],
    "turbo": [
     28,
     "Reddy T60AD (Ruby)"
    ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "intake": [
+    6,
+    "VX Intake"
+   ],
    "pistons": [
-    3,
-    "VX Forge+"
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
    ],
    "nos": [
     7,
@@ -3097,14 +3129,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.01,
-    2.16,
-    1.6,
-    1.27,
-    1.04,
-    0.87
+    2.86,
+    1.83,
+    1.39,
+    1.07,
+    0.85,
+    0.7
    ],
-   "fd": 3.81
+   "fd": 4.83
   },
   "track": "half",
   "drafting": 0,
@@ -3115,16 +3147,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 11.685778185401634,
-   "trap": 227.82480421396795,
-   "top": 228.0312941464391,
+   "et": 11.592627488433244,
+   "trap": 232.99402222845367,
+   "top": 232.99402222845367,
    "finishedGear": 6,
-   "cls": 600,
+   "cls": 598,
    "letter": "S",
-   "garageHp": 1222,
-   "weight": 2056,
-   "cost": 3727666,
-   "launchRpm": 10650
+   "garageHp": 1147,
+   "weight": 1285,
+   "cost": 7110866,
+   "launchRpm": 10900
   }
  },
  {
@@ -3136,8 +3168,8 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 134,
-  "carName": "Subaru R-2",
+  "carId": 22,
+  "carName": "SMART ForTwo",
   "parts": {
    "engine": [
     15,
@@ -3148,8 +3180,8 @@
     "Reddy T60AD (Ruby)"
    ],
    "intercooler": [
-    5,
-    "VX Gold"
+    3,
+    "VX Teal"
    ],
    "pistons": [
     8,
@@ -3167,14 +3199,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.21,
-    2.28,
-    1.63,
-    1.28,
-    1.04,
-    0.87
+    2.74,
+    2.09,
+    1.58,
+    1.26,
+    1.05,
+    0.91
    ],
-   "fd": 3.64
+   "fd": 3.47
   },
   "track": "half",
   "drafting": 0,
@@ -3185,15 +3217,15 @@
    "launch": "auto"
   },
   "result": {
-   "et": 11.111471090104759,
-   "trap": 238.56564789278946,
-   "top": 238.66271508929634,
+   "et": 11.103110747943825,
+   "trap": 239.0507751247904,
+   "top": 239.31613071084791,
    "finishedGear": 6,
-   "cls": 700,
+   "cls": 698,
    "letter": "R",
-   "garageHp": 1629,
-   "weight": 1230,
-   "cost": 4940666,
+   "garageHp": 1612,
+   "weight": 1590,
+   "cost": 4835666,
    "launchRpm": 10500
   }
  },
@@ -3206,8 +3238,8 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 22,
-  "carName": "SMART ForTwo",
+  "carId": 46,
+  "carName": "Mazda RX-3 Savanna",
   "parts": {
    "engine": [
     15,
@@ -3245,14 +3277,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.86,
-    2.86,
-    2.22,
-    1.81,
-    1.53,
-    1.36
+    2.57,
+    1.93,
+    1.48,
+    1.19,
+    0.99,
+    0.86
    ],
-   "fd": 2.24
+   "fd": 3.55
   },
   "track": "half",
   "drafting": 0,
@@ -3263,16 +3295,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 10.63483673166084,
-   "trap": 247.3875566919816,
-   "top": 247.54502148071398,
+   "et": 10.623923662615526,
+   "trap": 247.3378418476597,
+   "top": 247.49533668334044,
    "finishedGear": 6,
-   "cls": 797,
+   "cls": 800,
    "letter": "R1",
    "garageHp": 1993,
-   "weight": 1670,
+   "weight": 2110,
    "cost": 7315866,
-   "launchRpm": 10500
+   "launchRpm": 9900
   }
  },
  {
@@ -3284,8 +3316,8 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 134,
-  "carName": "Subaru R-2",
+  "carId": 63,
+  "carName": "Volkswagen Golf Mk1",
   "parts": {
    "engine": [
     2,
@@ -3300,86 +3332,8 @@
     "PR X Black"
    ],
    "intake": [
-    8,
-    "SUMIT DBL BARREL"
-   ],
-   "pistons": [
-    8,
-    "VX Concept X"
-   ],
-   "exhaust": [
-    48,
-    "Short Pipe (Hood)"
-   ],
-   "nos": [
-    7,
-    "Demon 250 Shot"
-   ],
-   "ecu": [
-    7,
-    "SF Type R: PRO"
-   ]
-  },
-  "boost": null,
-  "tune": {
-   "ratios": [
-    2.32,
-    1.77,
-    1.38,
-    1.12,
-    0.94,
-    0.82
-   ],
-   "fd": 3.55
-  },
-  "track": "half",
-  "drafting": 0,
-  "drive": {
-   "heat": 1,
-   "shiftGap": 0.2,
-   "nosAt": -1.7,
-   "launch": "auto"
-  },
-  "result": {
-   "et": 10.381726082981775,
-   "trap": 248.5261771306966,
-   "top": 248.68099778797358,
-   "finishedGear": 6,
-   "cls": 900,
-   "letter": "R2",
-   "garageHp": 2485,
-   "weight": 1290,
-   "cost": 8822666,
-   "launchRpm": null
-  }
- },
- {
-  "id": "class-half-X",
-  "cat": "class",
-  "title": "Class X · ½ mile",
-  "sub": "Quickest build that stays in the class",
-  "note": "",
-  "verified": false,
-  "real": null,
-  "credit": null,
-  "carId": 93,
-  "carName": "VW Karmann Ghia",
-  "parts": {
-   "engine": [
-    10,
-    "F1X"
-   ],
-   "turbo": [
-    28,
-    "Reddy T60AD (Ruby)"
-   ],
-   "intercooler": [
-    13,
-    "PR X Black"
-   ],
-   "intake": [
-    10,
-    "SUMIT SCOOP 1M"
+    1,
+    "PR Intake"
    ],
    "pistons": [
     8,
@@ -3401,14 +3355,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.78,
-    2.86,
-    2.22,
-    1.81,
-    1.54,
-    1.39
+    2.32,
+    1.77,
+    1.38,
+    1.11,
+    0.93,
+    0.82
    ],
-   "fd": 2
+   "fd": 3.55
   },
   "track": "half",
   "drafting": 0,
@@ -3419,16 +3373,94 @@
    "launch": "auto"
   },
   "result": {
-   "et": 10.18280950160854,
-   "trap": 249.80333090001844,
-   "top": 249.80333090001844,
+   "et": 10.401336150323342,
+   "trap": 248.6808619174382,
+   "top": 248.6808619174382,
    "finishedGear": 6,
-   "cls": 1019,
+   "cls": 899,
+   "letter": "R2",
+   "garageHp": 2458,
+   "weight": 2141,
+   "cost": 9112166,
+   "launchRpm": 10000
+  }
+ },
+ {
+  "id": "class-half-X",
+  "cat": "class",
+  "title": "Class X · ½ mile",
+  "sub": "Quickest build that stays in the class",
+  "note": "",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 140,
+  "carName": "Peugeot 205 GTI",
+  "parts": {
+   "engine": [
+    10,
+    "F1X"
+   ],
+   "turbo": [
+    28,
+    "Reddy T60AD (Ruby)"
+   ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "intake": [
+    12,
+    "HILBORN SCOOP"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    1.53,
+    1.16,
+    0.91,
+    0.75,
+    0.64,
+    0.6
+   ],
+   "fd": 4.61
+  },
+  "track": "half",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 10.179789926988143,
+   "trap": 249.73748278067234,
+   "top": 249.73748278067234,
+   "finishedGear": 6,
+   "cls": 1020,
    "letter": "X",
-   "garageHp": 2991,
-   "weight": 1941,
-   "cost": 19250666,
-   "launchRpm": 9500
+   "garageHp": 2994,
+   "weight": 2072,
+   "cost": 19360666,
+   "launchRpm": 9550
   }
  },
  {
@@ -3455,14 +3487,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.69,
-    2.18,
-    1.48,
-    1.11,
-    0.88,
-    0.71
+    3.43,
+    1.95,
+    1.33,
+    0.99,
+    0.78,
+    0.63
    ],
-   "fd": 4.16
+   "fd": 4.67
   },
   "track": "mile",
   "drafting": 0,
@@ -3473,9 +3505,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 31.87191517555339,
-   "trap": 165.13337952230015,
-   "top": 165.2369718346497,
+   "et": 31.883633880907208,
+   "trap": 165.82923198405956,
+   "top": 165.91122441430613,
    "finishedGear": 6,
    "cls": 100,
    "letter": "A",
@@ -3513,14 +3545,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.95,
-    2.83,
-    1.96,
-    1.46,
-    1.16,
-    0.92
+    2.82,
+    1.93,
+    1.32,
+    1.01,
+    0.82,
+    0.66
    ],
-   "fd": 3.55
+   "fd": 4.99
   },
   "track": "mile",
   "drafting": 0,
@@ -3531,9 +3563,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 27.77245720737199,
-   "trap": 185.37411866473602,
-   "top": 185.51119074403545,
+   "et": 27.802851092142944,
+   "trap": 183.93694462534913,
+   "top": 184.12284350121715,
    "finishedGear": 6,
    "cls": 200,
    "letter": "B",
@@ -3572,21 +3604,21 @@
     "Demon 250 Shot"
    ],
    "ecu": [
-    8,
-    "SF Type R +VX FLUX"
+    7,
+    "SF Type R: PRO"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    3.3,
-    1.84,
-    1.29,
+    3.38,
+    2.26,
+    1.59,
+    1.24,
     1,
-    0.8,
-    0.65
+    0.81
    ],
-   "fd": 4.99
+   "fd": 4
   },
   "track": "mile",
   "drafting": 0,
@@ -3597,16 +3629,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 24.94192515144389,
-   "trap": 206.19199589974318,
-   "top": 206.3836233436655,
+   "et": 24.971168856637938,
+   "trap": 206.45054651156906,
+   "top": 206.50333759621122,
    "finishedGear": 6,
    "cls": 300,
    "letter": "C",
    "garageHp": 312,
    "weight": 1938,
-   "cost": 3102566,
-   "launchRpm": 9350
+   "cost": 2802566,
+   "launchRpm": null
   }
  },
  {
@@ -3634,21 +3666,21 @@
     "Demon 250 Shot"
    ],
    "ecu": [
-    8,
-    "SF Type R +VX FLUX"
+    7,
+    "SF Type R: PRO"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    3.45,
-    2.16,
-    1.61,
-    1.28,
-    1.04,
-    0.85
+    3.91,
+    2.83,
+    1.97,
+    1.48,
+    1.18,
+    0.96
    ],
-   "fd": 4
+   "fd": 3.55
   },
   "track": "mile",
   "drafting": 0,
@@ -3659,16 +3691,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 22.60191852224939,
-   "trap": 231.3368412565332,
-   "top": 231.52225331852364,
+   "et": 22.602325865244268,
+   "trap": 230.76092942426575,
+   "top": 230.91475592983397,
    "finishedGear": 6,
    "cls": 398,
    "letter": "D",
    "garageHp": 377,
    "weight": 1200,
-   "cost": 3340666,
-   "launchRpm": 10750
+   "cost": 3040666,
+   "launchRpm": null
   }
  },
  {
@@ -3711,14 +3743,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.94,
-    2.82,
-    2.02,
-    1.56,
-    1.26,
-    1.04
+    2.7,
+    1.75,
+    1.25,
+    0.96,
+    0.78,
+    0.65
    ],
-   "fd": 3.04
+   "fd": 4.83
   },
   "track": "mile",
   "drafting": 0,
@@ -3729,16 +3761,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 20.813073702536954,
-   "trap": 248.6716512322846,
-   "top": 248.78254331704446,
+   "et": 20.845614374261093,
+   "trap": 250.76398591098956,
+   "top": 250.8290877985738,
    "finishedGear": 6,
    "cls": 499,
    "letter": "F",
    "garageHp": 767,
    "weight": 1250,
    "cost": 4800866,
-   "launchRpm": 10800
+   "launchRpm": 10850
   }
  },
  {
@@ -3750,41 +3782,49 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 168,
-  "carName": "Autozam AZ-1",
+  "carId": 134,
+  "carName": "Subaru R-2",
   "parts": {
-   "engine": [
-    15,
-    "Spoon"
-   ],
    "turbo": [
     28,
     "Reddy T60AD (Ruby)"
    ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "intake": [
+    1,
+    "PR Intake"
+   ],
    "pistons": [
-    3,
-    "VX Forge+"
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    32,
+    "BlastPipes V5 (Side)"
    ],
    "nos": [
     7,
     "Demon 250 Shot"
    ],
    "ecu": [
-    8,
-    "SF Type R +VX FLUX"
+    7,
+    "SF Type R: PRO"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    2.54,
-    1.83,
-    1.25,
-    0.97,
-    0.78,
-    0.65
+    3.94,
+    2.82,
+    2.06,
+    1.6,
+    1.27,
+    1.04
    ],
-   "fd": 4.51
+   "fd": 2.88
   },
   "track": "mile",
   "drafting": 0,
@@ -3795,16 +3835,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 19.879563075850346,
-   "trap": 257.63705015426535,
-   "top": 257.8301829566721,
+   "et": 19.63436185076015,
+   "trap": 262.3626025730999,
+   "top": 262.54963194831487,
    "finishedGear": 6,
-   "cls": 599,
+   "cls": 600,
    "letter": "S",
-   "garageHp": 1222,
-   "weight": 1637,
-   "cost": 3727666,
-   "launchRpm": 10500
+   "garageHp": 1154,
+   "weight": 1300,
+   "cost": 6862166,
+   "launchRpm": null
   }
  },
  {
@@ -3816,8 +3856,8 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 168,
-  "carName": "Autozam AZ-1",
+  "carId": 134,
+  "carName": "Subaru R-2",
   "parts": {
    "engine": [
     15,
@@ -3831,6 +3871,10 @@
     3,
     "VX Teal"
    ],
+   "intake": [
+    6,
+    "VX Intake"
+   ],
    "pistons": [
     8,
     "VX Concept X"
@@ -3840,18 +3884,18 @@
     "Demon 250 Shot"
    ],
    "ecu": [
-    8,
-    "SF Type R +VX FLUX"
+    7,
+    "SF Type R: PRO"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    2.73,
-    2.02,
-    1.52,
-    1.21,
-    0.97,
+    2.68,
+    2,
+    1.5,
+    1.17,
+    0.96,
     0.8
    ],
    "fd": 3.55
@@ -3865,16 +3909,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 18.98028056400169,
-   "trap": 265.9006510692389,
-   "top": 265.97083342343427,
+   "et": 18.95471722169074,
+   "trap": 265.7588576154094,
+   "top": 265.9815825748862,
    "finishedGear": 6,
    "cls": 700,
    "letter": "R",
-   "garageHp": 1612,
-   "weight": 1667,
-   "cost": 4835666,
-   "launchRpm": 10500
+   "garageHp": 1629,
+   "weight": 1240,
+   "cost": 4535866,
+   "launchRpm": null
   }
  },
  {
@@ -3918,21 +3962,21 @@
     "Demon 250 Shot"
    ],
    "ecu": [
-    8,
-    "SF Type R +VX FLUX"
+    7,
+    "SF Type R: PRO"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    3.86,
-    2.94,
-    2.18,
-    1.75,
-    1.45,
-    1.23
+    2.54,
+    1.97,
+    1.47,
+    1.14,
+    0.93,
+    0.78
    ],
-   "fd": 2.24
+   "fd": 3.55
   },
   "track": "mile",
   "drafting": 0,
@@ -3943,16 +3987,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 18.27714888292811,
-   "trap": 273.6277388138139,
-   "top": 273.70415412181046,
+   "et": 18.268375293162972,
+   "trap": 272.7117778727831,
+   "top": 272.78479879553953,
    "finishedGear": 6,
    "cls": 800,
    "letter": "R1",
    "garageHp": 1993,
    "weight": 2110,
-   "cost": 7315866,
-   "launchRpm": 10300
+   "cost": 7015866,
+   "launchRpm": null
   }
  },
  {
@@ -3964,8 +4008,8 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 93,
-  "carName": "VW Karmann Ghia",
+  "carId": 140,
+  "carName": "Peugeot 205 GTI",
   "parts": {
    "engine": [
     15,
@@ -4003,14 +4047,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    1.77,
-    1.22,
-    0.95,
-    0.77,
-    0.64,
-    0.55
+    2.44,
+    1.75,
+    1.32,
+    1.05,
+    0.88,
+    0.75
    ],
-   "fd": 4.94
+   "fd": 3.67
   },
   "track": "mile",
   "drafting": 0,
@@ -4021,14 +4065,14 @@
    "launch": "auto"
   },
   "result": {
-   "et": 17.985220771004776,
-   "trap": 276.6330601861979,
-   "top": 276.6330601861979,
+   "et": 17.96997906084458,
+   "trap": 274.34371526072954,
+   "top": 274.45952842260715,
    "finishedGear": 6,
    "cls": 848,
    "letter": "R2",
    "garageHp": 2173,
-   "weight": 1943,
+   "weight": 2072,
    "cost": 7660666,
    "launchRpm": null
   }
@@ -4042,8 +4086,8 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 46,
-  "carName": "Mazda RX-3 Savanna",
+  "carId": 140,
+  "carName": "Peugeot 205 GTI",
   "parts": {
    "engine": [
     10,
@@ -4058,8 +4102,8 @@
     "PR X Black"
    ],
    "intake": [
-    10,
-    "SUMIT SCOOP 1M"
+    12,
+    "HILBORN SCOOP"
    ],
    "pistons": [
     8,
@@ -4081,11 +4125,11 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.78,
-    2.86,
-    2.2,
-    1.8,
-    1.51,
+    3.54,
+    2.68,
+    2.11,
+    1.73,
+    1.48,
     1.34
    ],
    "fd": 1.92
@@ -4099,16 +4143,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 17.791955732223467,
-   "trap": 270.5895686126783,
-   "top": 270.73813574882854,
+   "et": 17.80185277515489,
+   "trap": 270.67723952111413,
+   "top": 270.72352871054306,
    "finishedGear": 6,
-   "cls": 1018,
+   "cls": 1020,
    "letter": "X",
-   "garageHp": 2991,
-   "weight": 2091,
-   "cost": 19250666,
-   "launchRpm": 9700
+   "garageHp": 2994,
+   "weight": 2072,
+   "cost": 19360666,
+   "launchRpm": 9450
   }
  },
  {
@@ -4120,49 +4164,49 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 121,
-  "carName": "BMW M5 F90",
+  "carId": 34,
+  "carName": "Toyota Supra A80",
   "parts": {
    "turbo": [
     5,
     "Reddy T1D"
    ],
    "intercooler": [
-    8,
-    "VX Type M Black"
+    7,
+    "VX Type M"
    ],
    "intake": [
-    2,
-    "VX Max Intake"
+    1,
+    "PR Intake"
    ],
    "pistons": [
     2,
     "VX Forge"
    ],
    "exhaust": [
-    24,
-    "MAXPower Basic"
+    3,
+    "BlastPipes"
    ],
    "nos": [
-    5,
-    "VX 100 Shot"
+    2,
+    "N2O 150 Shot"
    ],
    "ecu": [
-    1,
-    "VX Speed"
+    4,
+    "VX Race +2STEP"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    3.58,
-    2.54,
-    2.06,
-    1.68,
-    1.42,
-    1.33
+    2.59,
+    2.02,
+    1.6,
+    1.32,
+    1.12,
+    1
    ],
-   "fd": 2.56
+   "fd": 3.77
   },
   "track": "quarter",
   "drafting": 0,
@@ -4173,16 +4217,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 7.8683897705222305,
-   "trap": 165.2004765438817,
-   "top": 165.2004765438817,
+   "et": 7.830562411167404,
+   "trap": 171.07617089930687,
+   "top": 171.07617089930687,
    "finishedGear": 6,
-   "cls": 618,
-   "letter": "R",
-   "garageHp": 1911,
-   "weight": 3825,
-   "cost": 121000,
-   "launchRpm": null
+   "cls": 550,
+   "letter": "S",
+   "garageHp": 1394,
+   "weight": 3453,
+   "cost": 201700,
+   "launchRpm": 9100
   }
  },
  {
@@ -4206,16 +4250,16 @@
     "VX R Type"
    ],
    "intake": [
-    3,
-    "Honeycomb"
+    2,
+    "VX Max Intake"
    ],
    "pistons": [
     5,
     "VX Supreme"
    ],
    "exhaust": [
-    22,
-    "Flow DUAL CAT"
+    4,
+    "BlastPipes V2"
    ],
    "nos": [
     2,
@@ -4229,14 +4273,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    2.49,
-    2,
+    1.98,
     1.59,
-    1.33,
-    1.18,
-    1.14
+    1.24,
+    1.02,
+    0.89,
+    0.86
    ],
-   "fd": 2.88
+   "fd": 3.83
   },
   "track": "quarter",
   "drafting": 0,
@@ -4247,15 +4291,15 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.73502284934524,
-   "trap": 189.7389469125736,
-   "top": 189.7389469125736,
+   "et": 6.750785320231249,
+   "trap": 189.51347917240344,
+   "top": 189.51347917240344,
    "finishedGear": 6,
-   "cls": 911,
+   "cls": 910,
    "letter": "X",
-   "garageHp": 2782,
-   "weight": 4780,
-   "cost": 778500,
+   "garageHp": 2779,
+   "weight": 4778,
+   "cost": 775000,
    "launchRpm": null
   }
  },
@@ -4276,8 +4320,8 @@
     "Reddy T58 (24K Gold)"
    ],
    "intercooler": [
-    3,
-    "VX Teal"
+    2,
+    "VX R Type"
    ],
    "intake": [
     2,
@@ -4292,25 +4336,25 @@
     "VX Titanium-S"
    ],
    "nos": [
-    2,
-    "N2O 150 Shot"
+    3,
+    "N2O 200 Shot"
    ],
    "ecu": [
-    8,
-    "SF Type R +VX FLUX"
+    7,
+    "SF Type R: PRO"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    3.78,
-    3.06,
-    2.5,
-    2.1,
-    2.01,
-    0.9
+    3.7,
+    2.94,
+    2.37,
+    1.97,
+    1.76,
+    1.7
    ],
-   "fd": 1.68
+   "fd": 1.92
   },
   "track": "quarter",
   "drafting": 0,
@@ -4321,16 +4365,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.325657955405972,
-   "trap": 200.60605683060024,
-   "top": 200.60605683060024,
+   "et": 6.356528335555297,
+   "trap": 201.36092601618427,
+   "top": 201.36092601618427,
    "finishedGear": 5,
-   "cls": 1013,
+   "cls": 1008,
    "letter": "X",
-   "garageHp": 3066,
+   "garageHp": 3018,
    "weight": 4818,
-   "cost": 2774000,
-   "launchRpm": 9100
+   "cost": 2754000,
+   "launchRpm": null
   }
  },
  {
@@ -4350,16 +4394,16 @@
     "Reddy T60E (24K Gold)"
    ],
    "intercooler": [
-    5,
-    "VX Gold"
+    11,
+    "PR X Silver"
    ],
    "intake": [
     5,
     "VX Honeycomb+"
    ],
    "pistons": [
-    8,
-    "VX Concept X"
+    6,
+    "VX Supreme+"
    ],
    "exhaust": [
     14,
@@ -4377,14 +4421,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.35,
-    2.73,
-    2.24,
-    1.93,
-    1.87,
-    1.17
+    1.41,
+    1.14,
+    0.95,
+    0.85,
+    0.82,
+    0.21
    ],
-   "fd": 1.74
+   "fd": 3.86
   },
   "track": "quarter",
   "drafting": 0,
@@ -4395,15 +4439,15 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.048518789138568,
-   "trap": 206.77776075056403,
-   "top": 206.77776075056403,
+   "et": 6.0502248152907,
+   "trap": 208.55080072234946,
+   "top": 208.55080072234946,
    "finishedGear": 5,
-   "cls": 1110,
+   "cls": 1114,
    "letter": "X",
-   "garageHp": 3378,
-   "weight": 4808,
-   "cost": 9735666,
+   "garageHp": 3395,
+   "weight": 4833,
+   "cost": 9715666,
    "launchRpm": 9100
   }
  },
@@ -4416,8 +4460,8 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 93,
-  "carName": "VW Karmann Ghia",
+  "carId": 140,
+  "carName": "Peugeot 205 GTI",
   "parts": {
    "engine": [
     14,
@@ -4455,14 +4499,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    2.21,
-    1.72,
-    1.39,
-    1.18,
-    1.14,
-    0.73
+    3.8,
+    3.03,
+    2.44,
+    2.1,
+    2.03,
+    1.33
    ],
-   "fd": 2.49
+   "fd": 1.38
   },
   "track": "quarter",
   "drafting": 0,
@@ -4473,16 +4517,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 5.869516076158024,
-   "trap": 215.39830482599106,
-   "top": 215.39830482599106,
+   "et": 5.892318927335892,
+   "trap": 216.11158465752257,
+   "top": 216.11158465752257,
    "finishedGear": 5,
    "cls": 1158,
    "letter": "X",
    "garageHp": 3717,
-   "weight": 1943,
+   "weight": 2072,
    "cost": 13360666,
-   "launchRpm": 8650
+   "launchRpm": 8700
   }
  },
  {
@@ -4490,12 +4534,12 @@
   "cat": "tournament",
   "title": "Low X class · Pro League",
   "sub": "Just over the X line · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 77% to win a whole Pro League tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "note": "Picked for tournament win odds, not just time: about 79% to win a whole Pro League tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 93,
-  "carName": "VW Karmann Ghia",
+  "carId": 63,
+  "carName": "Volkswagen Golf Mk1",
   "parts": {
    "engine": [
     7,
@@ -4510,8 +4554,8 @@
     "PR X Silver"
    ],
    "intake": [
-    3,
-    "Honeycomb"
+    4,
+    "VX Honeycomb"
    ],
    "pistons": [
     8,
@@ -4533,9 +4577,9 @@
   "boost": null,
   "tune": {
    "ratios": [
-    2.59,
-    1.98,
-    1.51,
+    2.75,
+    2.1,
+    1.57,
     1.23,
     1.03,
     0
@@ -4551,15 +4595,15 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.049930365242762,
-   "trap": 212.77638828551565,
-   "top": 212.77638828551565,
+   "et": 6.061504193797956,
+   "trap": 212.2021725790924,
+   "top": 212.73926274230587,
    "finishedGear": 5,
-   "cls": 951,
+   "cls": 954,
    "letter": "X",
-   "garageHp": 2722,
-   "weight": 1945,
-   "cost": 9857166,
+   "garageHp": 2736,
+   "weight": 2151,
+   "cost": 9881666,
    "launchRpm": 9800
   }
  },
@@ -4567,13 +4611,13 @@
   "id": "tourn-r2",
   "cat": "tournament",
   "title": "R2 class · Pro League",
-  "sub": "Top of R2",
-  "note": "Picked for tournament win odds, not just time: about 57% to win a whole Pro League tournament with good driving (±0.03 s). A normal 6th wins more often here than the glitch tune.",
+  "sub": "Top of R2 · glitch 6th",
+  "note": "Picked for tournament win odds, not just time: about 63% to win a whole Pro League tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 93,
-  "carName": "VW Karmann Ghia",
+  "carId": 140,
+  "carName": "Peugeot 205 GTI",
   "parts": {
    "engine": [
     2,
@@ -4588,16 +4632,16 @@
     "PR X Silver"
    ],
    "intake": [
-    2,
-    "VX Max Intake"
+    8,
+    "SUMIT DBL BARREL"
    ],
    "pistons": [
     8,
     "VX Concept X"
    ],
    "exhaust": [
-    16,
-    "MAXPower Racing Duals"
+    32,
+    "BlastPipes V5 (Side)"
    ],
    "nos": [
     7,
@@ -4611,14 +4655,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    1.9,
-    1.45,
-    1.09,
-    0.88,
-    0.74,
-    0.71
+    3.75,
+    3.01,
+    2.28,
+    1.83,
+    1.52,
+    0
    ],
-   "fd": 4.62
+   "fd": 2.24
   },
   "track": "quarter",
   "drafting": 0,
@@ -4629,16 +4673,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.116860926258571,
-   "trap": 214.64690472364464,
-   "top": 214.64690472364464,
-   "finishedGear": 6,
-   "cls": 894,
+   "et": 6.139008013602746,
+   "trap": 212.22616335546027,
+   "top": 212.60317072365729,
+   "finishedGear": 5,
+   "cls": 900,
    "letter": "R2",
-   "garageHp": 2437,
-   "weight": 1963,
-   "cost": 7354666,
-   "launchRpm": 10050
+   "garageHp": 2461,
+   "weight": 2094,
+   "cost": 7652666,
+   "launchRpm": 9600
   }
  },
  {
@@ -4646,7 +4690,7 @@
   "cat": "tournament",
   "title": "R1 class · Semi-Pro Kings",
   "sub": "Top of R1 · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 76% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "note": "Picked for tournament win odds, not just time: about 89% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
   "verified": false,
   "real": null,
   "credit": null,
@@ -4662,12 +4706,8 @@
     "Reddy T60AD (Ruby)"
    ],
    "intercooler": [
-    11,
-    "PR X Silver"
-   ],
-   "intake": [
-    6,
-    "VX Intake"
+    13,
+    "PR X Black"
    ],
    "pistons": [
     8,
@@ -4689,14 +4729,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.94,
-    3,
-    2.32,
-    1.88,
-    1.6,
+    3.91,
+    2.97,
+    2.28,
+    1.86,
+    1.56,
     0
    ],
-   "fd": 2.24
+   "fd": 2.27
   },
   "track": "quarter",
   "drafting": 0,
@@ -4707,16 +4747,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.312241831237987,
-   "trap": 210.31758737629642,
-   "top": 210.71344946851542,
+   "et": 6.341524522181802,
+   "trap": 213.27371106914993,
+   "top": 213.27371106914993,
    "finishedGear": 5,
-   "cls": 799,
+   "cls": 796,
    "letter": "R1",
-   "garageHp": 1986,
-   "weight": 2099,
-   "cost": 5795866,
-   "launchRpm": 10500
+   "garageHp": 1976,
+   "weight": 2079,
+   "cost": 7315666,
+   "launchRpm": 9900
   }
  },
  {
@@ -4724,7 +4764,7 @@
   "cat": "tournament",
   "title": "R class · Semi-Pro Kings",
   "sub": "Top of R · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 84% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "note": "Picked for tournament win odds, not just time: about 88% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
   "verified": false,
   "real": null,
   "credit": null,
@@ -4781,16 +4821,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.718352858774472,
-   "trap": 204.14145572486942,
-   "top": 204.31116840092577,
+   "et": 6.725165140683097,
+   "trap": 204.19965553168612,
+   "top": 204.36936820774247,
    "finishedGear": 5,
    "cls": 696,
    "letter": "R",
    "garageHp": 1589,
    "weight": 2174,
    "cost": 4773666,
-   "launchRpm": 9700
+   "launchRpm": 10000
   }
  },
  {
@@ -4798,7 +4838,7 @@
   "cat": "tournament",
   "title": "S class · Semi-Pro Kings",
   "sub": "Top of S · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 90% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "note": "Picked for tournament win odds, not just time: about 85% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
   "verified": false,
   "real": null,
   "credit": null,
@@ -4847,16 +4887,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 7.0684719594748024,
-   "trap": 191.55865597880012,
-   "top": 191.949963644085,
+   "et": 7.0994531487981005,
+   "trap": 191.72379789347528,
+   "top": 191.98402688166888,
    "finishedGear": 5,
    "cls": 600,
    "letter": "S",
    "garageHp": 1222,
    "weight": 2056,
    "cost": 3727666,
-   "launchRpm": 10450
+   "launchRpm": 9800
   }
  },
  {
@@ -4868,16 +4908,16 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 93,
-  "carName": "VW Karmann Ghia",
+  "carId": 22,
+  "carName": "SMART ForTwo",
   "parts": {
    "turbo": [
-    28,
-    "Reddy T60AD (Ruby)"
+    25,
+    "XR BLOWER (24K Gold)"
    ],
-   "intake": [
-    1,
-    "PR Intake"
+   "intercooler": [
+    10,
+    "VX Type S Black"
    ],
    "pistons": [
     8,
@@ -4895,14 +4935,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.15,
-    2.16,
-    1.63,
-    1.29,
-    1.04,
+    3.99,
+    2.99,
+    2.22,
+    1.73,
+    1.41,
     0
    ],
-   "fd": 4.03
+   "fd": 2.95
   },
   "track": "quarter",
   "drafting": 0,
@@ -4913,16 +4953,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 8.151963317352635,
-   "trap": 167.32424805318144,
-   "top": 167.41216148277474,
+   "et": 8.211716518384845,
+   "trap": 170.08111603117848,
+   "top": 170.3838557448816,
    "finishedGear": 5,
-   "cls": 399,
+   "cls": 400,
    "letter": "D",
-   "garageHp": 601,
-   "weight": 1850,
-   "cost": 4162166,
-   "launchRpm": 9800
+   "garageHp": 598,
+   "weight": 1608,
+   "cost": 7661966,
+   "launchRpm": 9650
   }
  },
  {
@@ -4995,9 +5035,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 7.018618138541792,
-   "trap": 186.52082960263886,
-   "top": 186.52082960263886,
+   "et": 7.02740907431957,
+   "trap": 186.7570928600582,
+   "top": 186.7570928600582,
    "finishedGear": 6,
    "cls": 807,
    "letter": "R2",
@@ -5073,9 +5113,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 8.926755858130525,
-   "trap": 154.94788708494949,
-   "top": 154.94788708494949,
+   "et": 8.961196719716035,
+   "trap": 154.95963215421017,
+   "top": 154.95963215421017,
    "finishedGear": 6,
    "cls": 408,
    "letter": "F",
@@ -5154,9 +5194,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.626578323048013,
-   "trap": 198.98409651134432,
-   "top": 198.98409651134432,
+   "et": 6.567589935809362,
+   "trap": 199.92514826189856,
+   "top": 199.92514826189856,
    "finishedGear": 6,
    "cls": 933,
    "letter": "X",
@@ -5202,9 +5242,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 11.93451789473112,
-   "trap": 115.36674226212283,
-   "top": 115.36674226212283,
+   "et": 11.974239227060163,
+   "trap": 115.33987605358845,
+   "top": 115.33987605358845,
    "finishedGear": 6,
    "cls": 135,
    "letter": "B",
@@ -5281,7 +5321,7 @@
   "result": {
    "et": null,
    "trap": 400.3179058368183,
-   "top": 400.31839444339136,
+   "top": 400.31888367498203,
    "finishedGear": 6,
    "cls": 889,
    "letter": "R2",
@@ -5358,7 +5398,7 @@
   "result": {
    "et": null,
    "trap": 400.31349356127856,
-   "top": 400.3143282460552,
+   "top": 400.3140441949716,
    "finishedGear": 6,
    "cls": 814,
    "letter": "R2",
@@ -5412,14 +5452,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    2.68,
-    1.78,
-    1.32,
-    1.04,
-    0.86,
-    0.73
+    3.95,
+    2.61,
+    1.8,
+    1.39,
+    1.15,
+    1.01
    ],
-   "fd": 3.59
+   "fd": 2.58
   },
   "track": "top",
   "drafting": 0,
@@ -5431,8 +5471,8 @@
   },
   "result": {
    "et": null,
-   "trap": 299.78197772569797,
-   "top": 299.78197772569797,
+   "trap": 299.781851251062,
+   "top": 299.781851251062,
    "finishedGear": 6,
    "cls": 627,
    "letter": "R",
@@ -5451,8 +5491,8 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 168,
-  "carName": "Autozam AZ-1",
+  "carId": 93,
+  "carName": "VW Karmann Ghia",
   "parts": {
    "engine": [
     10,
@@ -5467,8 +5507,8 @@
     "PR X Black"
    ],
    "intake": [
-    10,
-    "SUMIT SCOOP 1M"
+    12,
+    "HILBORN SCOOP"
    ],
    "pistons": [
     8,
@@ -5490,14 +5530,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    2.19,
-    1.58,
-    1.08,
-    0.76,
-    0.59,
-    0.47
+    3.91,
+    2.77,
+    1.8,
+    1.29,
+    1.03,
+    0.86
    ],
-   "fd": 3.71
+   "fd": 2.02
   },
   "track": "top",
   "drafting": 0.8,
@@ -5509,14 +5549,14 @@
   },
   "result": {
    "et": null,
-   "trap": 400.3425425851973,
-   "top": 400.34369599839437,
+   "trap": 400.3428276051846,
+   "top": 400.3438715147669,
    "finishedGear": 6,
-   "cls": 1017,
+   "cls": 1020,
    "letter": "X",
-   "garageHp": 2991,
-   "weight": 1728,
-   "cost": 19250666,
+   "garageHp": 2994,
+   "weight": 1943,
+   "cost": 19360666,
    "launchRpm": null
   }
  }

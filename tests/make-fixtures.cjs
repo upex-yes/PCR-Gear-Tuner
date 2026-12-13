@@ -1,12 +1,14 @@
 // Build tests/fixtures/scripted-runs.json from scripted emulator runs (logs from autodrive.py: auto-*.csv + .json).
 // Usage: node tests/make-fixtures.cjs <logs dir>. Keeps the latest valid run per build, with every input the replay needs.
+//        node tests/make-fixtures.cjs <logs dir> --all <file regex> <out.json>   keeps every matching run (e.g. tests/fixtures/heat-runs.json).
 const fs = require('fs'), path = require('path');
 const LOG = process.argv[2]; if (!LOG) { console.error('usage: node tests/make-fixtures.cjs <logs dir>'); process.exit(2); }
-const files = fs.readdirSync(LOG).filter((f) => /^auto-.*\.json$/.test(f)).sort();
+const ALL = process.argv.indexOf('--all'), MATCH = ALL > 0 ? new RegExp(process.argv[ALL + 1]) : /^auto-.*\.json$/;
+const files = fs.readdirSync(LOG).filter((f) => MATCH.test(f) && f.endsWith('.json')).sort();
 const byId = {};
 for (const jf of files) {
   const meta = JSON.parse(fs.readFileSync(path.join(LOG, jf))); if (!meta.result || meta.result.junk) continue;
-  const csvf = path.join(LOG, jf.replace('.json', '.csv')); if (fs.existsSync(csvf)) byId[meta.plan.id] = { meta, csvf, file: jf };
+  const csvf = path.join(LOG, jf.replace('.json', '.csv')); if (fs.existsSync(csvf)) byId[ALL > 0 ? jf : meta.plan.id] = { meta, csvf, file: jf };
 }
 const runs = [];
 for (const [id, { meta, csvf, file }] of Object.entries(byId)) {
@@ -29,6 +31,6 @@ for (const [id, { meta, csvf, file }] of Object.entries(byId)) {
   });
 }
 runs.sort((a, b) => a.id.localeCompare(b.id));
-const out = path.join(__dirname, 'fixtures', 'scripted-runs.json');
+const out = ALL > 0 ? process.argv[ALL + 2] : path.join(__dirname, 'fixtures', 'scripted-runs.json');
 fs.writeFileSync(out, JSON.stringify({ about: 'Scripted, frame-perfect runs in the real game (Android emulator, every internal variable logged per frame). Built by tests/make-fixtures.cjs.', runs }, null, 1));
 console.log(`wrote ${runs.length} runs to ${out}`);
