@@ -1,5 +1,22 @@
 # PCR Gear Tuner – Changelog
 
+## [v4.3.4] – December 13, 2026
+*Tournament opponents, the way the game makes them*
+
+### New
+- **A new tournament opponent every race.** Under the race replay, pick the quarterfinal, semifinal or final of your league; every press of Race rolls a fresh opponent the way the game does: its power, how late it reacts, how long it waits on each shift, its burnout, and **its car**, a random one with your drivetrain (Light Cup has its own smaller pool). Its rolled power shows on its label.
+
+### Improved
+- **Tournament odds use everything the game rolls** each round, decoded from the game's code: power, reaction (0–4 frames), and shift waits (up to 8 frames in a Light Cup quarterfinal, plus 0–3 per shift), instead of power alone.
+- **How the opponent is timed, found in the game's code:** both of you are timed from the green, but the opponent's position is rounded up every frame, worth about 2 frames over a quarter mile. Its reaction counts against it, and it bounces off the rev limiter instead of sitting on it. This reproduces the game's displayed opponent times within 0.002 s.
+- **Tournament odds are higher than before** for most builds (for example R2 from 63% to 88% to win the whole Pro League), because the opponent now reacts and shifts as late as the game makes it. The old model also let the opponent shift before reaching its shift RPM when it rolled a zero delay, which overstated how often a glitch 6th strands it. Most tournament presets still use the glitch 6th; the D-class one switched to a normal 6th.
+
+### Fixed
+- The race replay drew the tournament opponent one frame early, so in very close races it could look like it crossed first and still lose.
+
+### Known
+- The opponent model lands within about ±0.1 s of the real opponent in five logged rounds (RMS 0.06 s). That's looser than your own car's model, but small next to the 20–30% power roll each round.
+
 ## [v4.3.3] – December 13, 2026
 *Burnout heat, and a closer look at the launch*
 

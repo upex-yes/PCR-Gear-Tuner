@@ -159,13 +159,14 @@ Tournaments are always **¼ mile**, and **your class decides which one you can e
 | Copied | Different |
 |---|---|
 | Engine and bolt-on HP | Power × (1 + a random roll each round) |
-| Boost, turbo type, nitrous | Its launch: its own random burnout sets its kick (88–100%) |
-| Rev limiter, displacement, weight | Shifting: once RPM sits at your limiter − 500 for a rolled 0–3 frames, and **instantly** (no lost frame) |
-| Grip and wheelspin in 1st | From 2nd gear up it skips one of the wheelspin penalties |
+| Boost, turbo type, nitrous | Its launch: its own random burnout sets its kick (88–100%), and it reacts **0–4 frames** after the green |
+| Rev limiter, displacement, weight | Shifting: it arms a shift at your limiter − 500, then waits a rolled number of frames (table below), and shifts **instantly** (no lost frame) |
+| Grip and wheelspin | At the limiter it **bounces** (drops 300 RPM and keeps pulling) instead of sitting there |
 | Gearing | Same ratios, but with **different limits** (below) |
+| **Not copied: its looks** | A **random car with your drivetrain**. Light Cup uses a smaller pool (12 RWD, 5 AWD, 13 FWD cars); the other leagues 55 RWD, 16 AWD, 19 FWD. Only the looks change: the performance is always yours. |
 
 Measured in real Pro tournament rounds with every frame of the opponent logged: **[runs]**
-- **Its time is counted from its own launch, two frames after the green.** You're timed from the green. So it effectively starts **0.067 s ahead**, and you can cross the line first and still lose. That happened in our test final: 6.361 against its 6.312 on the board, though it physically crossed later.
+- **Both of you are timed from the green, but its position is rounded up every frame** (`ceil`, in the game's own code). That gains it about 150 units over a quarter mile, roughly **2 frames (0.067 s)**, so you can cross the line first and still lose. Its reaction delay counts against it. This rule reproduces the game's displayed opponent times within 0.002 s in three logged rounds. **[code, runs]** That happened in our test final: 6.361 against its 6.312 on the board, though it physically crossed later.
 - It hits nitrous before the green too (about 246 of a 250 shot at launch).
 
 ### The power roll
@@ -179,8 +180,18 @@ Each round, the opponent's power is multiplied by `1 + r`, with r rolled once pe
 
 Early rounds are easy, but **a Pro League final can give the opponent 3% more power than you.**
 
+The game also rolls how late it reacts and how long it waits to shift (each shift then adds another 0–3 frames): **[code]**
+
+| Tournament | Quarterfinal | Semifinal | Final |
+|---|---|---|---|
+| Light Cup | react 1–4, shift wait 2–8 | react 1–3, shift wait 1–7 | react 0–2, shift wait 0–5 |
+| Semi-Pro Kings | react 1–3, shift wait 4–7 | react 1–3, shift wait 0–5 | react 0–2, shift wait 0–3 |
+| Pro League | react 1–3, shift wait 0–5 | react 1–3, shift wait 0–4 | react 0–2, shift wait 0–3 |
+
+So finals aren't just more powerful, they're also sharper: the opponent reacts sooner and shifts closer to your limiter.
+
 ### Why a fast car can still lose
-The opponent is your own car with instant shifts and a 0.067 s head start on the clock. Late rounds can give it more power than you. A car that runs 6.36 s for you can lose a Pro League final to a copy of itself running 6.31. The tuner's **Tournament odds** card (on the Race page) simulates every round for your exact build and tune.
+The opponent is your own car with instant shifts and rounded-up distance (worth about 0.067 s). Late rounds can give it more power than you. A car that runs 6.36 s for you can lose a Pro League final to a copy of itself running 6.31. The tuner's **Tournament odds** card (on the Race page) simulates every round for your exact build and tune.
 
 ### How the opponent's gearing differs
 The opponent copies your ratios and FD, but clamps them: **[code]**
