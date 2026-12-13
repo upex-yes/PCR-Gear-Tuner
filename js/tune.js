@@ -121,8 +121,10 @@ function launchHtml(v) {
   if (isTop() || !v.lc) return '';
   const lc = v.lc;
   if (lc.gain < 0.002) return `<div class="lc off"><div class="txt"><div class="k">Launch control</div><div class="v" style="font-size:16px">Not needed</div><div class="d">Launching off the rev limiter is just as quick with this tune.</div></div></div>`;
-  const state = v.usingLC ? '<span class="chip good">In this prediction</span>' : v.hasLC === false ? '<span class="chip warn">Needs a +2STEP or FLUX ECU</span>' : S.drive.launch !== 'auto' ? '<button class="btn sm ghost" id="lcUse">Use it</button>' : '<span class="chip">Fit a +2STEP or FLUX ECU</span>';
-  return `<div class="lc"><div class="txt"><div class="k">Set launch control to</div><div class="v">${f0(lc.rpm)}<small>rpm</small></div><div class="d"><b>${lc.gain.toFixed(3)} s</b> quicker than launching off the limiter</div></div>${state}</div>`;
+  // the garage build's ECU has no launch control: don't tell them to set it, say what an upgrade would gain
+  if (v.hasLC === false) return `<div class="lc off"><div class="txt"><div class="k">Launch control</div><div class="v" style="font-size:16px">${v.info && v.info.b.ecu ? 'Not on this ECU' : 'No ECU fitted'}</div><div class="d">Launch off the rev limiter. A +2STEP or FLUX ECU set to ${f0(lc.rpm)} rpm would be <b>${lc.gain.toFixed(3)} s</b> quicker.</div></div></div>`;
+  const state = v.usingLC ? '<span class="chip good">In this prediction</span>' : v.hasLC && S.drive.launch !== 'auto' ? '<button class="btn sm ghost" id="lcUse">Use it</button>' : '<span class="chip">Needs a +2STEP or FLUX ECU</span>';
+  return `<div class="lc"><div class="txt"><div class="k">${v.hasLC ? 'Set launch control to' : 'With launch control, set it to'}</div><div class="v">${f0(lc.rpm)}<small>rpm</small></div><div class="d"><b>${lc.gain.toFixed(3)} s</b> quicker than launching off the limiter</div></div>${state}</div>`;
 }
 function warnings(v) {
   const res = v.res, tune = v.tune, c = v.c, w = [];
