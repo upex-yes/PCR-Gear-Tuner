@@ -3,7 +3,7 @@
 Everything we know about driving a PCR drag race fast: launching, shifting, nitrous, gearing, building the car, and tournaments. It comes from three sources, marked throughout:
 
 - **[code]**: read from the game's own code (see [decompile-findings.md](decompile-findings.md) and the [physics reference](PCR-physics-reference.md)).
-- **[runs]**: measured in the real game: scripted, frame-perfect runs of 9 builds with every internal variable logged each frame, plus videos of a 6.048 s run and the 5.796 s ¼-mile world record.
+- **[runs]**: measured in the real game: scripted, frame-perfect runs of 48 builds with every internal variable logged each frame, plus videos of a 6.048 s run and the 5.796 s ¼-mile world record.
 - **[model]**: what the tuner's race model predicts. It's checked against those runs, but it's a prediction.
 
 Short on time? Read the [quick guide](TECHNIQUE-QUICK.md).
@@ -62,6 +62,25 @@ On the launch frame the car gets the kick and nothing else: **[code, runs]**
 - Grip (`no_traction`) recovers **+0.07 per frame on AWD cars, or when 1st gear's effective ratio is under 2.5**, and only +0.02 per frame otherwise. A short (numerically high) 1st gear on a 2WD car therefore hooks up slower. **[runs, 48 builds]**
 - From **3rd gear on**, traction snaps to full within a few frames. **[code, runs]**
 - Dropping the clutch also resets the throttle RPM, which climbs back over the next few frames. **[runs]**
+
+### Tested: starting in 3rd, and skipping 2nd
+Since traction snaps to full from 3rd gear on, could you skip the wheelspin by launching in 3rd? We tested it.
+- **You can start in 3rd.** Upshift twice after the burnout, then stage and launch as usual. The game keeps 3rd through staging. **[runs]**
+- **You get perfect grip from the first frame, but no launch kick.** The kick only happens in 1st. In 3rd the revs fall to idle (800 RPM) when the clutch drops and the car pulls away from a standstill. **[runs]**
+- **It only pays off on the weakest cars, and never beats a normal tune.** With the same four ratios, launched from 1st and from 3rd (shifting at the limiter): **[runs, 7 builds]**
+
+  | Build | From 1st | From 3rd |
+  |---|---|---|
+  | Daihatsu Move (class A) | 11.948 | 11.858 (−0.090) |
+  | Subaru R-2 (class B) | 10.133 | 10.093 (−0.040) |
+  | Karmann Ghia (class C) | 9.166 | 9.277 (+0.111) |
+  | Civic CRX (class D) | 8.383 | 8.602 (+0.219) |
+  | Golf Mk1 (Semi-Pro tournament build) | 7.220 | 7.814 (+0.594) |
+  | Peugeot 205 (world record build) | 6.039 | 6.967 (+0.928) |
+  | Karmann Ghia (Pro League tournament build) | 6.023 | 7.573 (+1.550) |
+
+  Starting in 3rd also leaves you only four gears (3rd to 6th). The two builds it helped run 11.511 and 9.850 with their normal six-speed tunes, well ahead of their best from 3rd.
+- **Skipping 2nd (1st, then straight through 2nd into 3rd) is slower on every build.** By the time you leave 1st, most of the wheelspin is over, and only the `current_car_xpos` part of grip snaps in 3rd: `no_traction` keeps recovering at its usual rate. The extra shift (a frame with no drive, plus its speed loss) costs more. The model puts it at +0.008 to +0.55 s across all 48 ¼-mile presets. **[model]**
 
 ### Reaction time
 - **The race timer starts at the green, not when you move.** A late launch is in your time. **[code]**

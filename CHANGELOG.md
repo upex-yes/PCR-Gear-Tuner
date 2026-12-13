@@ -1,5 +1,11 @@
 # PCR Gear Tuner – Changelog
 
+## [v4.3.1] – December 13, 2026
+*Docs*
+
+### New
+- **Tested in the game: starting in 3rd, and skipping 2nd** (driving guide, section 2). Launching in 3rd gives full grip from the first frame but no launch kick; it only helps the weakest cars and never beats a normal six-speed tune. Skipping 2nd is slower on every build.
+
 ## [v4.3.0] – December 13, 2026
 *A race model checked on 48 builds, automated tests and a tidier codebase*
 
