@@ -4534,7 +4534,7 @@
   "cat": "tournament",
   "title": "Low X class · Pro League",
   "sub": "Just over the X line · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 79% to win a whole Pro League tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "note": "Picked for tournament win odds, not just time: about 95% to win a whole Pro League tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
   "verified": false,
   "real": null,
   "credit": null,
@@ -4612,7 +4612,7 @@
   "cat": "tournament",
   "title": "R2 class · Pro League",
   "sub": "Top of R2 · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 63% to win a whole Pro League tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "note": "Picked for tournament win odds, not just time: about 88% to win a whole Pro League tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
   "verified": false,
   "real": null,
   "credit": null,
@@ -4690,7 +4690,7 @@
   "cat": "tournament",
   "title": "R1 class · Semi-Pro Kings",
   "sub": "Top of R1 · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 89% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "note": "Picked for tournament win odds, not just time: about 98% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
   "verified": false,
   "real": null,
   "credit": null,
@@ -4764,7 +4764,7 @@
   "cat": "tournament",
   "title": "R class · Semi-Pro Kings",
   "sub": "Top of R · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 88% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "note": "Picked for tournament win odds, not just time: about 97% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
   "verified": false,
   "real": null,
   "credit": null,
@@ -4838,7 +4838,7 @@
   "cat": "tournament",
   "title": "S class · Semi-Pro Kings",
   "sub": "Top of S · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 85% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "note": "Picked for tournament win odds, not just time: about 95% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
   "verified": false,
   "real": null,
   "credit": null,
@@ -4903,21 +4903,21 @@
   "id": "tourn-d",
   "cat": "tournament",
   "title": "D class · Light Cup",
-  "sub": "Top of D · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 92% to win a whole Light Cup tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "sub": "Top of D",
+  "note": "Picked for tournament win odds, not just time: about 97% to win a whole Light Cup tournament with good driving (±0.03 s). A normal 6th wins more often here than the glitch tune.",
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 22,
-  "carName": "SMART ForTwo",
+  "carId": 48,
+  "carName": "Classic Mini Cooper",
   "parts": {
    "turbo": [
-    25,
-    "XR BLOWER (24K Gold)"
+    28,
+    "Reddy T60AD (Ruby)"
    ],
-   "intercooler": [
-    10,
-    "VX Type S Black"
+   "intake": [
+    6,
+    "VX Intake"
    ],
    "pistons": [
     8,
@@ -4928,21 +4928,21 @@
     "Demon 250 Shot"
    ],
    "ecu": [
-    8,
-    "SF Type R +VX FLUX"
+    7,
+    "SF Type R: PRO"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    3.99,
-    2.99,
-    2.22,
-    1.73,
-    1.41,
-    0
+    3.86,
+    3.18,
+    2.06,
+    1.57,
+    1.23,
+    1
    ],
-   "fd": 2.95
+   "fd": 4.16
   },
   "track": "quarter",
   "drafting": 0,
@@ -4953,16 +4953,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 8.211716518384845,
-   "trap": 170.08111603117848,
-   "top": 170.3838557448816,
-   "finishedGear": 5,
-   "cls": 400,
+   "et": 8.126732603070083,
+   "trap": 170.50834515826918,
+   "top": 170.55614062973228,
+   "finishedGear": 6,
+   "cls": 392,
    "letter": "D",
-   "garageHp": 598,
-   "weight": 1608,
-   "cost": 7661966,
-   "launchRpm": 9650
+   "garageHp": 567,
+   "weight": 1585,
+   "cost": 3860866,
+   "launchRpm": null
   }
  },
  {

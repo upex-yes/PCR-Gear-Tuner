@@ -274,15 +274,19 @@
         if (g === 0) {
           // 1st gear: a flat 0.05/frame while current_car_xpos < 1, not scaled by grip (logged on 48 builds; the grip-scaled
           // scrub made low-power and high-1st-gear cars up to 0.46 s too slow). The 4.0 model keeps the old rule.
-          if (V5) { if (tract < 1) v = Math.max(0, v - 0.05); }
+          if (V5) { if (tract < 1) v = Math.max(0, v - (opts.scrub1 ?? 0.05)); }
           else if (nt < 1) v = Math.max(0, v - 0.5 * clamp(1 - nt * 0.9, 0.1, 0.9));
         }
         else if (tract < 1 && opts.noScrub !== 'upper' && opts.noScrub !== 'upper+tract') v = Math.max(0, v - 0.5 * clamp(1 - tract * 0.9, 0.1, 0.9));
       }
       // Real runs get full distance for their speed (integrating video speed traces lands exactly
       // on the finish line), so wheelspin costs speed, not distance.
-      if (V5 && noDrive) v = Math.max(0, v - (gear[g] / 30 + 0.05)); // v5: off the gas, xspeed -= run_dec (gear/30 + 0.05)
-      x += (V5 || opts.gameDist) ? v * tract * nt : v; // v5: xpos += xspeed × current_car_xpos × no_traction
+      if (V5 && noDrive) v = Math.max(0, v - (opts.aiShift && rpm >= car.redline && !pendingShift ? (opts.aiLimiterDec ?? 0.62) : gear[g] / 30 + 0.05)); // the opponent bounces off its limiter: RPM drops 300, that frame loses ~0.62 (its run_dec is 0.7) // v5: off the gas, xspeed -= run_dec (gear/30 + 0.05)
+      if (opts.ceilDist) { // tournament opponent: x += ceil(xspeed × current_car_xpos × no_traction) (hspeed, game [0x4b3]); its clock runs from the green
+        const d = Math.ceil(v * tract * clamp(nt, 0, 1));
+        if (finishT === null && d > 0 && x + d >= track.units) finishT = (frame + (track.units - x) / d + (opts.clockOffset ?? 0)) / FPS;
+        x += d;
+      } else x += (V5 || opts.gameDist) ? v * tract * nt : v; // v5: xpos += xspeed × current_car_xpos × no_traction
       frame++;
 
       // turbo spool (boost drops to 10% on each shift, then rebuilds)
@@ -308,7 +312,8 @@
       if (trace) trace.push({ t: frame / FPS, mph: v * 2, v, rpm: Math.min(rpm, car.redline), rpmRaw: rpm, gear: g + 1, x, tract, nt, ws, boost, nosHp, runAcc, pcx: curPowerCx });
 
       // finish line: game interpolates the last frame
-      if (x + v >= track.units && finishT === null) {
+      if (opts.ceilDist && finishT !== null) break;
+      if (!opts.ceilDist && x + v >= track.units && finishT === null) {
         const frac = v > 0 ? clamp((track.units - x) / v, 0, 1) : 0;
         finishT = (frame + frac) / FPS;
         break;
@@ -335,7 +340,7 @@
         if (opts.aiShift && !opts.shiftFrames) { // tournament opponent: shift once RPM has been at REV_LIMIT − 500 for its rolled delay
           aiAbove = rpm >= car.redline - 500 ? aiAbove + 1 : 0;
           // the wait is rolled per shift: difficulty_offset_shift + irandom(4) (logged: 0–4 extra frames, mean 2.1)
-          doShift = aiAbove >= (opts.aiShift.delays ? opts.aiShift.delays[g] ?? opts.aiShift.delay ?? 1 : opts.aiShift.delay ?? 1) && g + 1 !== aiBlocked;
+          doShift = aiAbove > 0 && aiAbove > (opts.aiShift.delays ? opts.aiShift.delays[g] ?? opts.aiShift.delay ?? 1 : opts.aiShift.delay ?? 1) - (opts.aiShift.armOffset ?? 1) && g + 1 !== aiBlocked; // shift_up arms at REV_LIMIT-500, then waits shift_delay frames
           if (doShift) aiAbove = 0;
         } else if (opts.shiftFrames) doShift = true; else if (target == null) {
           // shift as soon as the next gear pulls harder (or at the limiter)
@@ -550,6 +555,32 @@
     king: [[-0.25, -0.05], [-0.15, 0], [-0.09, 0.02]],
     pro: [[-0.19, -0.09], [-0.10, 0], [-0.06, 0.03]],
   };
+  // Everything the game rolls for the opponent each round (ob_ai_car Step, decoded v4.3.4): power roll, reaction
+  // (frames before it moves; its clock still runs from the green), and difficulty_offset_shift (each shift then waits
+  // that + irandom(3) frames after reaching REV_LIMIT − 500). irandom(n) is 0..n inclusive.
+  const LEAGUE_AI = {
+    light: [{ reaction: [3, 1], shift: [2, 8] }, { reaction: [2, 1], shift: [1, 7] }, { reaction: [2, 0], shift: [0, 5] }],
+    king: [{ reaction: [2, 1], shift: [4, 7] }, { reaction: [2, 1], shift: [0, 5] }, { reaction: [2, 0], shift: [0, 3] }],
+    pro: [{ reaction: [2, 1], shift: [0, 5] }, { reaction: [2, 1], shift: [0, 4] }, { reaction: [2, 0], shift: [0, 3] }],
+  };
+  // The opponent's looks (car_choose_random, sampled in the game): a random car with your drivetrain, from a smaller
+  // pool in Light Cup. Repeats are weights. Its performance is always a copy of your car.
+  const OPP_CARS = {
+    rwd: { light: [13, 22, 35, 41, 46, 47, 51, 56, 66, 74, 78, 89],
+      other: [3, 7, 8, 9, 10, 11, 13, 14, 15, 17, 18, 19, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 41, 42, 43, 44, 46, 47, 49, 50, 51, 52, 56, 59, 60, 61, 62, 66, 68, 70, 71, 74, 75, 76, 78, 79, 80, 81, 88, 89] },
+    awd: { light: [64, 77, 83, 86, 87, 87], other: [2, 6, 20, 30, 38, 45, 53, 54, 57, 64, 67, 77, 83, 85, 86, 87, 87] },
+    fwd: { light: [4, 5, 12, 39, 48, 55, 58, 63, 65, 69, 72, 73, 82], other: [0, 1, 4, 5, 12, 16, 21, 39, 40, 40, 48, 55, 58, 63, 65, 69, 72, 73, 82, 84] },
+  };
+  const irandom = (rnd, n) => Math.floor(rnd() * (n + 1)), irange = (rnd, a, b) => a + irandom(rnd, b - a);
+  /** One round's opponent, rolled the way the game does. round: 0 quarterfinal, 1 semifinal, 2 final. */
+  function rollOpponent(league, round, rnd = Math.random, drive = 'rwd') {
+    const [lo, hi] = LEAGUES[league][round], ai = LEAGUE_AI[league][round];
+    const reaction = irandom(rnd, ai.reaction[0]) + ai.reaction[1];
+    const d = irange(rnd, ai.shift[0], ai.shift[1]);
+    const pool = (OPP_CARS[drive] || OPP_CARS.rwd)[league === 'light' ? 'light' : 'other'];
+    return { roll: lo + (hi - lo) * rnd(), reaction, shiftDelay: d, shiftDelays: Array.from({ length: 6 }, () => Math.min(30, d + irandom(rnd, 3))),
+      kick: 0.88 + 0.12 * rnd(), carId: pool[Math.floor(rnd() * pool.length)] };
+  }
   const ROUNDS = ['Quarterfinal', 'Semifinal', 'Final'];
   function opponentGears(tune) {
     const f = fdFactor(clamp(tune.fd, 2, 6));
@@ -559,10 +590,14 @@
   function simulateOpponent(car, tune, base = {}, o = {}) {
     const c = { ...car, power: car.power * (1 + (o.roll ?? 0)) };
     const r = simulate(c, { ratios: [0, 0, 0, 0, 0, 0], fd: tune.fd }, {
-      ...base, effOverride: opponentGears(tune), aiShift: { delay: o.shiftDelay ?? 1, delays: o.shiftDelays }, neutral: false,
+      ...base, effOverride: opponentGears(tune).map((r) => r * (o.gearScale ?? 1)), aiShift: { delay: o.shiftDelay ?? 1, delays: o.shiftDelays }, neutral: false,
       shiftFrames: o.shiftFrames, // shiftFrames / shiftDelays: replay a logged round
-      tireHeat: o.kick ?? 1, launchRpm: car.redline - 200, startX: 751.6, trace: !!o.trace, noScrub: o.noScrub ?? 'tract',
+      tireHeat: o.kick ?? 1, launchRpm: car.redline - 200, startX: 751.6, trace: !!o.trace, noScrub: o.noScrub ?? 'tract', // logged rounds sit between skipping and taking the 0.125 penalty; skipping it errs towards a slightly faster opponent
       nosAt: base.nosAt != null ? -3 : null, // it hits nitrous early: ~246 of a 250 shot at the green (logged)
+      // the game's opponent clock (ob_stage End Step): timer2 runs from the GREEN, and it moves by ceil(speed × grip) per frame.
+      // It launches max(1, reaction) + 1 frames after the green (logged: reaction 0/1 → frame 2, 3 → frame 4).
+      ceilDist: o.ceilDist ?? true, clockOffset: o.launchFrame ?? Math.max(1, o.reaction ?? 1) + 1,
+      ...(o.opts || {}), // extra physics options (validation)
     });
     return o.trace ? r : r.et;
   }
@@ -576,8 +611,7 @@
     const rounds = LEAGUES[league].map(([lo, hi], i) => {
       let wins = 0; const opp = [];
       for (let k = 0; k < samples; k++) {
-        const roll = lo + (hi - lo) * rnd();
-        const t = simulateOpponent(car, tune, base, { roll, shiftDelay: Math.floor(rnd() * 4), kick: 0.88 + 0.12 * rnd() });
+        const t = simulateOpponent(car, tune, base, rollOpponent(league, i, rnd));
         opp.push(t);
         if (myEt + gauss() * sigma < t) wins++;
       }
@@ -591,7 +625,7 @@
     FPS, UNITS_PER_MILE, START_X, TRACKS, GEAR_MIN, RATIO_LIMITS, FD_LIMITS, IDLE_RPM, GAS_RPM, DEFAULT_TUNE,
     clamp, round2, fdFactor, effectiveRatio, rpmAt, mphAt, engineAt, dyno, makeCar,
     simulate, geometric, ladder, fdForSpeed, tuneFromEffective, optimize, fitFinalDrive, bestLaunch,
-    LEAGUES, ROUNDS, opponentGears, simulateOpponent, tournamentOdds,
+    LEAGUES, LEAGUE_AI, OPP_CARS, ROUNDS, opponentGears, simulateOpponent, rollOpponent, tournamentOdds,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PCR = api;

@@ -9,7 +9,8 @@ const replay = (() => {
   const imgs = {};
   const img = (id) => { if (!imgs[id]) { imgs[id] = new Image(); imgs[id].src = sprite(id); imgs[id].onload = () => draw(); } return imgs[id]; };
   let t = 0, playing = false, t0 = 0, data = null, rafId = 0;
-  function makeData() {
+  let lastOpp = null;
+  function makeData(reroll = false) {
     const v = compute(); if (!v.ok) return null;
     const START = P.START_X || 745;
     const me = { label: 'You', id: v.info ? v.info.car.id : null, frames: [{ t: 0, x: START, mph: 0 }].concat(v.res.trace.map((p) => ({ t: p.t, x: p.x, mph: p.mph }))), et: v.res.et };
@@ -20,12 +21,19 @@ const replay = (() => {
       while (frames[frames.length - 1].t < 5.796) { const l = frames[frames.length - 1]; frames.push({ t: l.t + 1 / 30, x: l.x + 217 / 2, mph: 217 }); }
       ghost = { label: 'World record', id: 140, frames, et: 5.796 };
     } else if (g === 'b') ghost = { label: 'Setup ' + (S.slot === 'A' ? 'B' : 'A'), id: me.id, frames: [{ t: 0, x: START, mph: 0 }].concat(v.cmp.trace.map((p) => ({ t: p.t, x: p.x, mph: p.mph }))), et: v.cmp.et };
-    else if (g === 'tourn') {
-      // the league's final-round opponent at a typical power roll; it launches 2 frames after the green and its clock starts then
-      const [lo, hi] = P.LEAGUES[tournLeague(v)][2];
-      const r = P.simulateOpponent(v.c, v.tune, { ...v.opts, launchRpm: v.launchRpm }, { roll: (lo + hi) / 2, shiftDelay: 1, kick: 0.94, trace: true });
-      const D = 2 / 30;
-      ghost = { label: 'Tournament opponent', id: me.id, frames: [{ t: 0, x: START, mph: 0 }, { t: D, x: START, mph: 0 }].concat(r.trace.map((p) => ({ t: p.t + D, x: p.x, mph: p.mph }))), et: r.et };
+    else if (g.startsWith('tourn')) {
+      // A tournament opponent rolled the way the game does (power, reaction, shift delays, burnout, and a random car with
+      // your drivetrain): a new one every time you press Race. It copies your car's performance; its clock runs from the green.
+      const round = +(g.split(':')[1] ?? 2), lg = tournLeague(v);
+      const drive = v.c.awd ? 'awd' : (v.info ? v.info.car.drive : S.manual.drive) || 'rwd';
+      const key = JSON.stringify([lg, round, drive]);
+      if (reroll || !lastOpp || lastOpp.key !== key) lastOpp = { key, o: P.rollOpponent(lg, round, Math.random, drive) };
+      const o = lastOpp.o, r = P.simulateOpponent(v.c, v.tune, { ...v.opts, launchRpm: v.launchRpm }, { ...o, trace: true });
+      const L = Math.max(1, o.reaction) + 1; // it starts moving L frames after the green
+      const frames = Array.from({ length: L }, (_, i) => ({ t: i / 30, x: START, mph: 0 })).concat(r.trace.map((p) => ({ t: p.t + (L - 1) / 30, x: p.x, mph: p.mph })));
+      const pct = Math.round(o.roll * 100);
+      ghost = { label: `Opponent (${pct > 0 ? '+' : pct < 0 ? '−' : ''}${Math.abs(pct)}% power)`, id: o.carId, frames, et: r.et };
+      window.__lastOpponent = { ...o, et: r.et }; // for tests
     }
     else if (g.startsWith('saved:') || g.startsWith('preset:')) { const o = otherRun(g); if (o) ghost = { label: o.label, id: o.carId, frames: [{ t: 0, x: START, mph: 0 }].concat(o.res.trace.map((p) => ({ t: p.t, x: p.x, mph: p.mph }))), et: o.res.et }; }
     // The trace stops on the last whole frame before the line; the finish lands partway through the next one.
@@ -104,7 +112,7 @@ const replay = (() => {
     draw(); rafId = requestAnimationFrame(frame);
   }
   return {
-    play() { data = makeData(); if (!data) return; cancelAnimationFrame(rafId); playing = true; t = 0; t0 = performance.now(); $('playBtn').lastChild.textContent = 'Racing…'; rafId = requestAnimationFrame(frame); },
+    play() { data = makeData(true); if (!data) return; cancelAnimationFrame(rafId); playing = true; t = 0; t0 = performance.now(); $('playBtn').lastChild.textContent = 'Racing…'; rafId = requestAnimationFrame(frame); },
     reset() { cancelAnimationFrame(rafId); playing = false; data = makeData(); t = 0; draw(); $('playBtn').lastChild.textContent = 'Race'; },
     draw,
   };

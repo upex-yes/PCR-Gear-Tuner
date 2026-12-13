@@ -12,7 +12,7 @@ function ghostOptions() {
   const opts = [];
   if (S.track === 'quarter' && RUNS.wrQuarter) opts.push(['wr', 'vs world record (5.796)']);
   opts.push(['b', `vs Setup ${S.slot === 'A' ? 'B' : 'A'}`]);
-  if (S.track === 'quarter') opts.push(['tourn', `vs tournament opponent (${LEAGUE_NAME[tournLeague(compute())]} final)`]);
+  if (S.track === 'quarter') { const lg = LEAGUE_NAME[tournLeague(compute())]; ['quarterfinal', 'semifinal', 'final'].forEach((r, i) => opts.push([`tourn:${i}`, `vs tournament opponent: ${lg} ${r} (new roll each race)`])); }
   getSaved().forEach((b, i) => { if (b.mode === 'build' && b.build && b.build.car) opts.push([`saved:${i}`, `vs saved: ${b.name}`]); });
   PRESETS.filter((p) => p.track === S.track && p.carId).forEach((p) => opts.push([`preset:${p.id}`, `vs ${p.title}`]));
   opts.push(['none', 'Solo run']);
@@ -43,7 +43,7 @@ function otherRun(key) {
   const v = { label, carId, res, spec, cls: PL.classRating(spec), garageHp: PL.garageHp(spec), name: carName(car) };
   otherCache = { key: ck, v }; return v;
 }
-function ghostKey() { const o = ghostOptions().map(([k]) => k); return o.includes(S.ghost) ? S.ghost : o[0]; }
+function ghostKey() { const o = ghostOptions().map(([k]) => k), g = S.ghost === 'tourn' ? 'tourn:2' : S.ghost; return o.includes(g) ? g : o[0]; }
 $('ghostSel').addEventListener('change', () => { S.ghost = $('ghostSel').value; save(); renderH2H(compute()); replay.reset(); });
 function renderRace() {
   const v = compute();
@@ -64,7 +64,7 @@ function renderRace() {
 /* ---------------- head to head */
 function renderH2H(v) {
   const card = $('h2hCard'), g = ghostKey();
-  if (!v.ok || g === 'none' || g === 'wr' || g === 'tourn') { card.hidden = true; return; }
+  if (!v.ok || g === 'none' || g === 'wr' || g.startsWith('tourn')) { card.hidden = true; return; }
   let o;
   if (g === 'b') o = { label: 'Setup ' + (S.slot === 'A' ? 'B' : 'A'), res: v.cmp, spec: v.info && v.info.spec, cls: v.info && v.info.cls, garageHp: v.info && v.info.garageHp, name: v.info ? carName(v.info.car) : '' };
   else o = otherRun(g);
@@ -190,7 +190,7 @@ function renderTourn(v) {
     <div class="kpi" style="margin-top:10px"><span class="muted">Win the whole tournament</span> <b style="font-size:22px">${pct(o.champion)}</b> <span class="muted">· your time ${f3(v.res.et)} s</span></div>
     <p class="note">${altLine}</p>
     ${v.c.awd ? '<p class="note" style="color:var(--warn,#f5b041)">AWD: these odds assume the opponent launches like a 2WD car. Only 2WD opponents have been measured so far, and an AWD copy may launch weaker, so your real odds could be better.</p>' : ''}
-    <p class="note">The opponent is a copy of your car and tune with a random power roll each round, measured in real tournament rounds. Its time counts from its own launch, two frames after the green, so it effectively starts 0.067 s ahead.</p>`;
+    <p class="note">The opponent copies your car's performance and tune, but looks like a random car with your drivetrain. Each round the game rolls its power, how late it reacts to the green and how long it waits on each shift (decoded from the game and checked in real tournament rounds). Its position is rounded up every frame, worth about 2 frames over a quarter mile, so you can cross the line first and still lose. Pick a round under the race replay to race a fresh opponent each time.</p>`;
   const gb = $('tGlitch'); if (gb) gb.addEventListener('click', () => { slot().ratios[5] = 0; slot().mode = 'manual'; update(); toast('6th gear zeroed: the opponent gets a dead top gear'); });
 }
 /** Step-by-step instructions for driving this exact run. */
