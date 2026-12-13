@@ -17,14 +17,15 @@ The short version. Details and sources are in the [complete guide](TECHNIQUE.md)
 - **Finish a ¼ mile in 5th.** Every shift costs boost.
 
 ## Building
-- **Ride height maxed.** More top speed, +8 class.
-- **Weight under 2,500 lbs gains nothing.**
+- **Lower the car to −4.5 in.** More class (up to +8) and more top speed. Any lower and it scrapes and slows you down.
+- **Weight under about 2,140 lbs gains nothing.**
 - **Tires don't change launch grip.**
 - **Scoops and other heavy intakes need a supercharger or a 20 lb gem turbo** (T60D Diamond, T60E Black Gem, T60AD Ruby).
 - **Boost shows as psi − 3.**
 
 ## Tournaments
 - **Tournaments are ¼ mile only.**
-- **The opponent is a copy of your car:** your power, weight, boost, nitrous and gears, but **with perfect traction**. Each round it gets a random power roll, up to **+3%** in a Pro final.
-- **That's why a fast car can lose.** Your launch losses are exactly what it doesn't have.
+- **Your class picks your league:** Light Cup is classes A–D, Semi-Pro Kings F, S, R and R1, Pro League R2 and X.
+- **The opponent is a copy of your car:** your power, weight, boost, nitrous and gears. Each round it gets a random power roll, up to **+3%** in a Pro League final.
+- **That's why a fast car can lose.** It shifts instantly (your shifts cost a frame each), and its clock starts at its own launch two frames after the green, so it effectively starts 0.067 s ahead.
 - **Glitch tune:** set **6th gear to the minimum** and finish in 5th. The opponent copies your 6th, but the game raises its 6th to 0.25, a dead gear it shifts into and stops pulling. A final drive under 2 has a similar effect.

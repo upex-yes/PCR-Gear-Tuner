@@ -114,7 +114,7 @@ hp = 0.7 * abs( abs(HP)/5252 + abs(TQ + 0.5*boost_hp + 0.5*nos_hp)/5252 ) // [35
 - `car_power_prev` in the TQ term is the value from **before** this frame's `[355]` update. The compiler hoisted that sub-expression.
 - `global.car_liter = engine_liter`, set from the car's or engine's displacement / 10.
 - **Garage HP** (shop/stat code): `current_hp = stat_turbohp + hp_sum`, where `stat_turbohp = clamp(round((turbo_max_psi - 3) * 0.1360544217687075 * hp_sum * 0.55), 0, 4000)`. **[verified]** 3,595 matched exactly.
-- **Class:** `class = round(current_hp*0.26 + (REV_LIMIT-7000)*0.057 + car_s[15]*0.15 + current_grip*0.0095 + clamp(car_s[44],-1,4)*2)`. **[verified]** A maxed Ghia gives 1150 before the ride-height term, against an in-game 1156.
+- **Class:** `class = round(current_hp*0.26 + (REV_LIMIT-7000)*0.057 + car_s[15]*0.15 + current_grip*0.0095 + clamp(car_s[44],-1,4)*2)`. **[verified]** A max-parts Ghia gives 1150 before the ride-height term, against an in-game 1156.
 - **Class letter** (`draw_bar_options`, badge sprite `sp_class_badge`): `frame = (class − 1) × 0.01`, so each letter covers 100 points: A 1–100, B 101–200, C 201–300, D 301–400, F 401–500, S 501–600, R 601–700, R1 701–800, R2 801–900, X 901+. Leaderboards use the same order (`a`…`x` with `-quarter`, `-half` and `-mile`). **[decoded]**
 
 ---
@@ -133,7 +133,7 @@ run_acc = (0.1 + hp) * wind_friction * weight_to_power               // [492]
 // limiter [538]: RPM >= REV_LIMIT -> run_acc = 0
 xspeed += (run_acc + current_power_cx) * gear[g]                    // [598], in gear (g != 6)
 ```
-- **Weight factor** caps at 1.2, which is reached at **2,500 lbs**. Lighter cars gain nothing more.
+- **Weight factor** caps at 1.2, which is reached at **2,143 lbs** (3000 / w × 0.5 + 0.5 = 1.2). Lighter cars gain nothing more.
 - **`[477]`–`[478]`:** while `current_car_xpos < 1` (traction still hooking up), both `wind_friction` and `weight_to_power` are 1. **[verified]**: fitting 19 community runs on 11 cars (1,900–5,200 lbs) cut the error on heavy cars from 0.2–0.4 s to about 0.1 s.
 - **Aero ceiling** `[5140]`:
   `max_xspeed = round((R - 800)/180/0.75)*1.6 + (hp_sum + boost_max*54)*0.01 + clamp(car_y, -1, 4)*0.63`.
@@ -186,6 +186,8 @@ if (power_count > 10 || g == 2) { power_pre = 0; power_count = 0; power_c = 0; p
 **[decoded]**
 
 ### 6d. Observed launch, and how the model handles it **[measured]**
+
+> **Superseded in 4.1.** This section is the video-based fit used up to 4.0. Logging the real game frame by frame showed the decoded `xpos` line is right after all (wheelspin costs distance as well as speed), and the fitted hold/ramp is gone. The current model is in **section 16**.
 
 Two frame-by-frame videos give real speed traces read off the HUD: a **6.048 s** Ghia run and the **5.796 s ¼-mile world record** (Speedrun.com, Peugeot 205 GTI #140, class X 1158, 3,717 garage HP, 2,072 lbs, PC version).
 
@@ -383,7 +385,7 @@ else { nos_hp = lerp(nos_hp, 0, 0.3); nos_boot = 0 }           // refills +0.1 p
 
 | Test | Result |
 |---|---|
-| Garage HP, weight, grip, rev limiter, class | exact (the record car's class 1158 and 266 mph garage speed are matched with ride height maxed) |
+| Garage HP, weight, grip, rev limiter, class | exact (the record car's class 1158 and 266 mph garage speed are matched with ride height at −4.5 in) |
 | Dyno peak HP, without and with nitrous | exact (3,419 / 3,622) |
 | 12 real ¼-mile runs, one car, various tunes | RMS 0.08 s |
 | 20 community personal bests (PCR Discord), 11 cars | RMS 0.13 s, model ~0.06 s slower than the bests |
@@ -408,15 +410,15 @@ In tournaments (`global.tournament_mode == 1`) the opponent is **built from your
 - **Power:** `hp_set = global.hp + difficulty_offset_hp + car_s[9] + car_s[10] + car_s[12] + car_s[16]` (your engine plus your bolt-ons).
 - **Copied from you:** nitrous (`car_s[15]`), boost (`car_s[5]`), turbo type (`car_s[17]`), rev limiter (`obj12.REV_LIMIT`), displacement, and weight (`weight_to_power` uses `global.current_wieght`).
 - **Gears copied with different clamps:** `gear_final = clamp(car_s[51], 2, 6)`, then `gear[k] = clamp(car_s[44+k] × fdf, min_k, max_k)` with minimums **2 / 1.5 / 1 / 0.75 / 0.5 / 0.25** and maximums 6 / 6 / 6 / 5 / 5 / 5. The opponent uses all six gears.
-- **Perfect traction:** `wheel_spin = 1`, `no_traction = 1` from the start.
+- **Traction:** decoded as `wheel_spin = 1`, `no_traction = 1` from the start, but the real rounds logged in 4.2 (below) show it builds up grip like the player and only skips the −0.125 recovery penalty.
 - **Shifting:** at `REV_LIMIT − 500` (`shift_offset`; another branch uses `REV_LIMIT − 1000`), after `clamp(irandom(n) + difficulty_offset_shift, 0, 30)` frames. Reaction `irandom(n) (+1)`.
 - **Per-round power roll** (once per round): `difficulty_offset_hp = hp_set × random_range(lo, hi)`:
 
 | Type | Quarterfinal | Semifinal | Final |
 |---|---|---|---|
-| light | −0.30 … 0 | −0.25 … +0.01 | −0.20 … +0.02 |
-| king | −0.25 … −0.05 | −0.15 … 0 | −0.09 … +0.02 |
-| pro | −0.19 … −0.09 | −0.10 … 0 | −0.06 … +0.03 |
+| light: Light Cup (classes A–D) | −0.30 … 0 | −0.25 … +0.01 | −0.20 … +0.02 |
+| king: Semi-Pro Kings (F–R1) | −0.25 … −0.05 | −0.15 … 0 | −0.09 … +0.02 |
+| pro: Pro League (R2, X) | −0.19 … −0.09 | −0.10 … 0 | −0.06 … +0.03 |
 
 **Measured in real tournament rounds (v4.2), opponent logged every frame:**
 - Power: the model's engine matches the opponent's `hp` within 0.2% with `power × (1 + roll)`.
@@ -427,7 +429,7 @@ In tournaments (`global.tournament_mode == 1`) the opponent is **built from your
 - **Displayed time = its crossing time minus 2 frames** (counted from its own launch). The winner is decided on displayed times, so it effectively starts 0.067 s ahead.
 - Model vs logged rounds: 6.403 vs 6.438 and 6.343 vs 6.312. The quarterfinal model median (6.595) sits between two real Pro quarterfinals (6.570, 6.646).
 
-Consequence: you're racing a near-copy of your own car with perfect traction. A tune that's only fast because of your own launch and shifting can lose, and a tune with a near-zero 6th gear (clamped to 0.25 for the opponent) leaves the opponent stuck in a dead top gear (the "glitch tune").
+Consequence: you're racing a near-copy of your own car that shifts instantly and is timed from its own launch. A tune that's only fast because of your own launch and shifting can lose, and a tune with a near-zero 6th gear (clamped to 0.25 for the opponent) leaves the opponent stuck in a dead top gear (the "glitch tune").
 
 ## 16. Measured in the real game (v4.1) **[verified per frame]**
 

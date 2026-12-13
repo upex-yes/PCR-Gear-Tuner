@@ -87,7 +87,7 @@
             <div class="slots" id="slots"></div>
             <div class="grid2" style="margin-top:10px">
               <div class="field" id="boostField"><label for="boostIn">Boost (psi, as shown)</label><input id="boostIn" type="number" inputmode="decimal" min="0" max="60" step="1"></div>
-              <div class="field"><label for="rideIn">Ride height</label><select id="rideIn"><option value="4">Maxed (+8 class)</option><option value="0">Stock</option></select></div>
+              <div class="field"><label for="rideIn">Ride height</label><select id="rideIn"><option value="4">Lowered, −4.5 in</option><option value="0">Stock</option></select></div>
             </div>
             <div id="fitWarn"></div>
             <details class="adv">
@@ -242,7 +242,7 @@
         <div class="card" id="tournCard">
           <h2><svg class="ico"><use href="#i-flag"/></svg>Tournament odds</h2>
           <div class="row" style="margin-top:0;gap:10px;flex-wrap:wrap;align-items:flex-end">
-            <div class="field" style="margin:0"><label>League</label><div class="seg" id="tLeague" role="group" aria-label="League"></div></div>
+            <div class="field" style="margin:0" id="tLeagueField"><label>League</label><div class="seg" id="tLeague" role="group" aria-label="League"></div></div>
             <div class="field" style="margin:0"><label for="tSkill">Your driving</label><select id="tSkill"><option value="0.01">Near perfect (±0.01 s)</option><option value="0.03">Good (±0.03 s)</option><option value="0.06">Casual (±0.06 s)</option></select></div>
           </div>
           <div id="tournBody"></div>

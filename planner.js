@@ -34,7 +34,7 @@
       nos: b.nos && !b.nos.none ? b.nos.shot : 0,
       vtec: e && e.vtec ? e.vtec : null,
       launchControl: !!(b.ecu && b.ecu.launchControl),
-      // ride height maxed (the class formula's +4 step): raises the aero ceiling, as on the 5.796 s record car
+      // ride height lowered to −4.5 in (any lower and the car scrapes), modelled as the class formula's top step (+8 class): raises the aero ceiling, as on the 5.796 s record car
       rideHeight: MAX_RIDE,
     };
   }

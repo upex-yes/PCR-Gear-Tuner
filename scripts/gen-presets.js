@@ -102,7 +102,10 @@ for (const [budget, label] of [[250000, '$250K'], [1000000, '$1M'], [3000000, '$
 // The opponent copies your car and tune (power roll per round, clamped gears, 2-frame head start), so the
 // quickest build isn't always the best tournament build. For each class: take the planner's top builds, try
 // each with its own tune and with a glitch tune (6th zeroed, final drive refitted), and keep the best
-// Pro-tournament odds for "good" driving (±0.03 s), the app's default.
+// odds in the league that class is allowed into, for "good" driving (±0.03 s), the app's default.
+// Light Cup is classes A-D, Semi-Pro Kings F-R1, Pro League R2 and X.
+const LEAGUE_NAME = { light: 'Light Cup', king: 'Semi-Pro Kings', pro: 'Pro League' };
+const LEAGUE_OF = (L) => (['A', 'B', 'C', 'D'].includes(L) ? 'light' : ['F', 'S', 'R', 'R1'].includes(L) ? 'king' : 'pro');
 function tournOdds(spec, tune, league) {
   const c = PL.makeModelCar(spec);
   const o = { ...PL.raceOpts(spec, { track: 'quarter' }), nosAt: DRIVE.nosAt };
@@ -123,24 +126,25 @@ function tournamentPick(id, title, sub, R) {
         tune = { ratios: [...r.tune.ratios.slice(0, 5), 0], fd: r.tune.fd };
         tune = { ratios: tune.ratios, fd: P.fitFinalDrive(c, tune, { ...PL.raceOpts(r.spec, { track: 'quarter' }), nosAt: DRIVE.nosAt }).fd };
       }
-      const o = tournOdds(r.spec, tune, 'pro');
-      if (!pick || o.champion > pick.o.champion + 1e-9) pick = { r, tune, glitch, o };
+      const league = LEAGUE_OF(PL.classLetter(PL.classRating(r.spec)));
+      const o = tournOdds(r.spec, tune, league);
+      if (!pick || o.champion > pick.o.champion + 1e-9) pick = { r, tune, glitch, o, league };
     }
   }
   if (!pick) return;
   const pc = (x) => Math.round(x * 100) + '%';
-  const king = tournOdds(pick.r.spec, pick.tune, 'king').champion, light = tournOdds(pick.r.spec, pick.tune, 'light').champion;
-  const note = `Picked for tournament win odds, not just time: about ${pc(pick.o.champion)} to win a whole Pro tournament (King ${pc(king)}, Light ${pc(light)}) with good driving (±0.03 s). `
+  const note = `Picked for tournament win odds, not just time: about ${pc(pick.o.champion)} to win a whole ${LEAGUE_NAME[pick.league]} tournament with good driving (±0.03 s). `
     + (pick.glitch ? "Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th." : 'A normal 6th wins more often here than the glitch tune.');
-  push({ id, cat: 'tournament', title, sub: sub + (pick.glitch ? ' · glitch 6th' : ''), note }, pick.r.car.id, pick.r.parts, pick.tune, 'quarter');
-  log('   tournament odds', id, 'pro', pc(pick.o.champion), 'king', pc(king), 'light', pc(light), pick.glitch ? 'glitch' : 'normal');
+  push({ id, cat: 'tournament', title: `${title} · ${LEAGUE_NAME[pick.league]}`, sub: sub + (pick.glitch ? ' · glitch 6th' : ''), note }, pick.r.car.id, pick.r.parts, pick.tune, 'quarter');
+  log('   tournament odds', id, LEAGUE_NAME[pick.league], pc(pick.o.champion), pick.glitch ? 'glitch' : 'normal');
 }
-tournamentPick('tourn-x', 'X class tournament car', 'Max power', { targetLetter: 'X' });
-tournamentPick('tourn-x-low', 'Low X class tournament car', 'Just over the X line', { targetClass: 930, classSlack: 25 });
-tournamentPick('tourn-r2', 'R2 tournament car', 'Top of R2', { targetLetter: 'R2' });
-tournamentPick('tourn-r1', 'R1 tournament car', 'Top of R1', { targetLetter: 'R1' });
-tournamentPick('tourn-r', 'R class tournament car', 'Top of R', { targetLetter: 'R' });
-tournamentPick('tourn-s', 'S class tournament car', 'Top of S', { targetLetter: 'S' });
+tournamentPick('tourn-x', 'X class', 'Max power', { targetLetter: 'X' });
+tournamentPick('tourn-x-low', 'Low X class', 'Just over the X line', { targetClass: 930, classSlack: 25 });
+tournamentPick('tourn-r2', 'R2 class', 'Top of R2', { targetLetter: 'R2' });
+tournamentPick('tourn-r1', 'R1 class', 'Top of R1', { targetLetter: 'R1' });
+tournamentPick('tourn-r', 'R class', 'Top of R', { targetLetter: 'R' });
+tournamentPick('tourn-s', 'S class', 'Top of S', { targetLetter: 'S' });
+tournamentPick('tourn-d', 'D class', 'Top of D', { targetLetter: 'D' });
 community.tunes.filter((t) => t.cat === 'tournament').forEach(communityPush);
 community.tunes.filter((t) => t.cat === 'top').forEach(communityPush);
 

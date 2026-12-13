@@ -199,10 +199,10 @@ const paintPcat = seg('pcat', PCATS, () => S.pcat, (v) => { S.pcat = v; });
 const paintPtrack = seg('ptrack', TRACK_ITEMS.slice(0, 3), () => S.ptrack, (v) => { S.ptrack = v; });
 $('heroCars').innerHTML = [93, 140].map((id) => `<img class="px" src="${sprite(id)}" alt="">`).join('');
 const PNOTES = {
-  record: 'Real runs: the ¼-mile world record and the best tunes from the official PCR Discord tuning forum, with their posted times and full credit to their authors. Max-parts builds use the forum\'s pinned parts list, and each reproduces the class shown in its screenshot.',
+  record: 'Real runs: the ¼-mile world record and the best tunes from the official PCR Discord tuning forum, with their posted times and full credit to their authors. Max-parts builds use the forum\'s pinned parts list and match the class in each screenshot to within a couple of points (ride height varies between players).',
   community: 'Every build and tune shared by the community: the PCR Discord tuning forum and runs submitted through the app, credited to the people who made them. Got a run of your own? Load your build, enter your time in Rate my run on the Race page and press Submit this run.',
-  class: 'The quickest build in each class, from every car and part in the game. Predicted by the race model (about ±0.1 s).',
-  tournament: 'One build per class picked by the model for tournament win odds, not just time (most use a glitch 6th), plus tournament setups from the PCR Discord. The opponent is a copy of your car and tune with a random power roll each round and a 0.067 s head start on the clock; a zeroed 6th leaves it a dead top gear. Load one and check the Tournament odds card on the Race page, or race the opponent in the replay.',
+  class: 'The quickest build in each class, from every car and part in the game. Predicted by the race model (about ±0.05 s for a clean run).',
+  tournament: 'Builds picked by the model for tournament win odds, not just time (most use a glitch 6th), plus tournament setups from the PCR Discord. Your class decides your league: Light Cup is A–D, Semi-Pro Kings F–R1, Pro League R2 and X. The opponent is a copy of your car and tune with a random power roll each round and a 0.067 s head start on the clock; a zeroed 6th leaves it a dead top gear. Load one and check the Tournament odds card on the Race page, or race the opponent in the replay.',
   budget: 'Shop parts only, with the car\'s price included. Predicted by the race model.',
   top: 'Top-speed builds. With a full draft behind another car, the game\'s hard limit of 400 mph becomes the ceiling.',
 };
@@ -762,7 +762,7 @@ function ghostOptions() {
   const opts = [];
   if (S.track === 'quarter' && RUNS.wrQuarter) opts.push(['wr', 'vs world record (5.796)']);
   opts.push(['b', `vs Setup ${S.slot === 'A' ? 'B' : 'A'}`]);
-  if (S.track === 'quarter') opts.push(['tourn', `vs tournament opponent (${S.tourn.league[0].toUpperCase() + S.tourn.league.slice(1)} final)`]);
+  if (S.track === 'quarter') opts.push(['tourn', `vs tournament opponent (${LEAGUE_NAME[tournLeague(compute())]} final)`]);
   getSaved().forEach((b, i) => { if (b.mode === 'build' && b.build && b.build.car) opts.push([`saved:${i}`, `vs saved: ${b.name}`]); });
   PRESETS.filter((p) => p.track === S.track && p.carId).forEach((p) => opts.push([`preset:${p.id}`, `vs ${p.title}`]));
   opts.push(['none', 'Solo run']);
@@ -907,7 +907,13 @@ function submitRun(v, t, trap) {
   window.open('https://github.com/upex-yes/PCR-Gear-Tuner/issues/new?' + q.toString(), '_blank', 'noopener');
 }
 /* ---------------- tournament odds */
-const paintLeague = seg('tLeague', [['light', 'Light'], ['king', 'King'], ['pro', 'Pro']], () => S.tourn.league, (v) => { S.tourn.league = v; if (typeof replay !== 'undefined') replay.reset(); });
+// tournament leagues by class: Light Cup A-D, Semi-Pro Kings F-R1, Pro League R2 and X
+const LEAGUE_NAME = { light: 'Light Cup', king: 'Semi-Pro Kings', pro: 'Pro League' };
+const LEAGUE_CLASSES = { light: 'A–D', king: 'F, S, R and R1', pro: 'R2 and X' };
+const leagueOfLetter = (L) => (['A', 'B', 'C', 'D'].includes(L) ? 'light' : ['F', 'S', 'R', 'R1'].includes(L) ? 'king' : ['R2', 'X'].includes(L) ? 'pro' : null);
+/** The league this car is allowed into (from its class), or the picked one when the class isn't known. */
+const tournLeague = (v) => (v && v.info && v.info.cls != null && leagueOfLetter(PL.classLetter(v.info.cls))) || S.tourn.league;
+const paintLeague = seg('tLeague', [['light', 'Light Cup'], ['king', 'Semi-Pro Kings'], ['pro', 'Pro League']], () => S.tourn.league, (v) => { S.tourn.league = v; if (typeof replay !== 'undefined') replay.reset(); });
 $('tSkill').addEventListener('change', () => { S.tourn.skill = +$('tSkill').value; update(); });
 const pct = (x) => `${Math.round(x * 100)}%`;
 function renderTourn(v) {
@@ -916,7 +922,9 @@ function renderTourn(v) {
   if (!v.ok) { body.innerHTML = '<div class="empty">Load a car to see its odds.</div>'; return; }
   if (S.track !== 'quarter') { body.innerHTML = '<p class="note">Tournaments are ¼ mile only. Switch the track to ¼ mile to see your odds.</p>'; return; }
   const base = { ...v.opts, launchRpm: v.launchRpm };
-  const odds = (tune, et) => P.tournamentOdds(v.c, tune, base, et, { league: S.tourn.league, sigma: +S.tourn.skill, samples: 300 });
+  const known = !!(v.info && v.info.cls != null), lg = tournLeague(v);
+  $('tLeagueField').hidden = known;
+  const odds = (tune, et) => P.tournamentOdds(v.c, tune, base, et, { league: lg, sigma: +S.tourn.skill, samples: 300 });
   const o = odds(v.tune, v.res.et);
   const zeroed = (v.tune.ratios[5] || 0) < 0.05;
   const alt = zeroed ? { ...v.tune, ratios: [...v.tune.ratios.slice(0, 5), +(v.tune.ratios[4] * 0.85).toFixed(2)] } : { ...v.tune, ratios: [...v.tune.ratios.slice(0, 5), 0] };
@@ -926,7 +934,8 @@ function renderTourn(v) {
   const altLine = zeroed
     ? `This tune has a zeroed 6th (a glitch tune). With a normal 6th instead: <b>${pct(oa.champion)}</b> to win it all (${diff >= 0 ? '+' : ''}${Math.round(diff * 100)} points).`
     : `With 6th set to 0 (the glitch tune): <b>${pct(oa.champion)}</b> to win it all (${diff >= 0 ? '+' : ''}${Math.round(diff * 100)} points).${diff > 0.02 ? ' <button class="btn sm" id="tGlitch">Zero 6th</button>' : ''}`;
-  body.innerHTML = `<table><thead><tr><th>Round</th><th>Opponent's time</th><th>You win</th></tr></thead><tbody>${rows}</tbody></table>
+  const where = known ? `<p class="note" style="margin-top:0">Class ${v.info.cls} (${PL.classLetter(v.info.cls)}) races in the <b>${LEAGUE_NAME[lg]}</b>, for classes ${LEAGUE_CLASSES[lg]}.</p>` : `<p class="note" style="margin-top:0">${LEAGUE_NAME[lg]} is for classes ${LEAGUE_CLASSES[lg]}.</p>`;
+  body.innerHTML = `${where}<table><thead><tr><th>Round</th><th>Opponent's time</th><th>You win</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="kpi" style="margin-top:10px"><span class="muted">Win the whole tournament</span> <b style="font-size:22px">${pct(o.champion)}</b> <span class="muted">· your time ${f3(v.res.et)} s</span></div>
     <p class="note">${altLine}</p>
     ${v.c.awd ? '<p class="note" style="color:var(--warn,#f5b041)">AWD: these odds assume the opponent launches like a 2WD car. Only 2WD opponents have been measured so far, and an AWD copy may launch weaker, so your real odds could be better.</p>' : ''}
@@ -969,7 +978,7 @@ const replay = (() => {
     } else if (g === 'b') ghost = { label: 'Setup ' + (S.slot === 'A' ? 'B' : 'A'), id: me.id, frames: [{ t: 0, x: START, mph: 0 }].concat(v.cmp.trace.map((p) => ({ t: p.t, x: p.x, mph: p.mph }))), et: v.cmp.et };
     else if (g === 'tourn') {
       // the league's final-round opponent at a typical power roll; it launches 2 frames after the green and its clock starts then
-      const [lo, hi] = P.LEAGUES[S.tourn.league][2];
+      const [lo, hi] = P.LEAGUES[tournLeague(v)][2];
       const r = P.simulateOpponent(v.c, v.tune, { ...v.opts, launchRpm: v.launchRpm }, { roll: (lo + hi) / 2, shiftDelay: 1, kick: 0.94, trace: true });
       const D = 2 / 30;
       ghost = { label: 'Tournament opponent', id: me.id, frames: [{ t: 0, x: START, mph: 0 }, { t: D, x: START, mph: 0 }].concat(r.trace.map((p) => ({ t: p.t + D, x: p.x, mph: p.mph }))), et: r.et };
@@ -1129,7 +1138,7 @@ function setupLines(v) {
     L.push(`Car: ${carName(car)} (#${car.id}, ${carSub(car)})`);
     for (const [s, label, none] of SLOTS) L.push(`${(label + ':').padEnd(22)} ${b[s] ? `${b[s].name} (${statOf(s, b[s])})` : none}`);
     if (spec.turboPsiMax) L.push(`${'Boost:'.padEnd(22)} ${shownPsi(spec.boostMax)} psi (as shown)`);
-    L.push(`${'Ride height:'.padEnd(22)} ${S.build.ride >= 4 ? 'maxed' : 'stock'}`, `Garage HP ${f0(garageHp)} · Class ${cls} · ${f0(spec.weight)} lbs · Rev limiter ${f0(spec.redline)}`);
+    L.push(`${'Ride height:'.padEnd(22)} ${S.build.ride >= 4 ? '−4.5 in' : 'stock'}`, `Garage HP ${f0(garageHp)} · Class ${cls} · ${f0(spec.weight)} lbs · Rev limiter ${f0(spec.redline)}`);
   } else { const m = S.manual; L.push(`Custom car: ${f0(m.peakHp)} hp dyno, ${f0(m.redline)} rpm, ${f0(m.weight)} lbs, ${m.boost} psi, grip ${m.grip}, nitrous ${m.nos}`); }
   L.push('', `Gears: ${v.tune.ratios.map(f2).join(' / ')}`, `Final drive: ${f2(v.tune.fd)}`, '');
   L.push(`${P.TRACKS[S.track].label}: ${isTop() ? f1(spd(v.res.topMph)) + ' ' + uLbl() : f3(v.res.et) + ' s at ' + f1(spd(v.res.trap)) + ' ' + uLbl()}`);

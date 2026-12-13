@@ -7,9 +7,10 @@ Build, tune and race your *Pixel Car Racer* car with the game's own physics. Pic
 ## What's in it
 
 **Presets.** One-click builds that set up everything: car, parts, boost, gear tune and driving settings.
-* **Proven tunes:** the ¼-mile world-record build (5.796 s on Speedrun.com) and 20+ tunes from the official PCR Discord tuning forum with their real times, credited to their authors (Cruiser, Sadderslit, mowonkey and more).
+* **Proven tunes:** the ¼-mile world-record build (5.796 s on Speedrun.com) and 20+ tunes from the official PCR Discord tuning forum with their real times.
+* **Community:** every build and tune shared by the community, credited to their authors (Cruiser, Sadderslit, mowonkey, Leto and more). Submit your own run from the app.
 * **Best per class:** the quickest A through X build for the ¼, ½ and 1 mile.
-* **Tournament cars:** budget tournament setups from the Discord, plus glitch-tuned builds (see below).
+* **Tournament cars:** a build per class picked for win odds in its league (most glitch-tuned, see below), plus budget tournament setups from the Discord.
 * **Budget builds:** shop parts only, car price included, from $250K to $10M.
 * **Top speed:** including a drafting setup for the game's 400 mph cap.
 
@@ -19,13 +20,13 @@ Build, tune and race your *Pixel Car Racer* car with the game's own physics. Pic
 
 **Tune.** Gear ratios and final drive with **Best tune for track**, **Best final drive**, **Target speed**, auto-spaced gears, and A/B setups. Also your launch (burnout, launch control), nitrous timing, shifting style and drafting. It shows live RPM vs speed and the gear table.
 
-**Race.** The predicted time and trap speed. A **replay** of your run against the world record, your other setup, any preset or any saved build, with a **head-to-head** table. **How to drive it:** burnout, launch control RPM, when to hit nitrous, and every shift point. **Tournament odds** for every round (Light, King, Pro), with and without a glitch 6th. **Rate my run** tells you where your real time went. Plus share links, a **share card image**, save and export.
+**Race.** The predicted time and trap speed. A **replay** of your run against the world record, your other setup, any preset or any saved build, with a **head-to-head** table. **How to drive it:** burnout, launch control RPM, when to hit nitrous, and every shift point. **Tournament odds** for every round in your class's league (Light Cup A–D, Semi-Pro Kings F–R1, Pro League R2 and X), with and without a glitch 6th. **Rate my run** tells you where your real time went. Plus share links, a **share card image**, save and export.
 
 ## Things the game's code reveals
 
 * MPH = (RPM − 1300) ÷ (45 × ratio × (FD + 0.01)/3.55). A final drive above **5.31** does nothing.
 * **400 mph is the game's hard speed limit.** Internal speed is clamped at 200 and the HUD doubles it. With a full draft behind another car, drag nearly disappears and only the cap stops you.
-* **Tournament opponents are a copy of your own car**: your power, weight, boost, nitrous and gears, with a random power roll each round (up to +3% in a Pro final) and instant shifts. **Their time counts from their own launch, two frames after the green, so they effectively start 0.067 s ahead.** They raise your near-zero 6th gear to 0.25 and shift into it. That's how **glitch tunes** work.
+* **Tournament opponents are a copy of your own car**: your power, weight, boost, nitrous and gears, with a random power roll each round (up to +3% in a Pro League final) and instant shifts. Your class decides the league: Light Cup A–D, Semi-Pro Kings F–R1, Pro League R2 and X. **Their time counts from their own launch, two frames after the green, so they effectively start 0.067 s ahead.** They raise your near-zero 6th gear to 0.25 and shift into it. That's how **glitch tunes** work.
 * **Reaction times under 0.034 are random.** The timer starts at the green, so a late launch is in your time.
 * **Hit nitrous about 1.7 s before the green.** Its 1-second delay and ramp-in happen while you're staged, and the launch kick includes it.
 * **AWD cars can't do a burnout, so they neutral launch.** Into N during the countdown, into 1st on the green. That launch ignores tire heat.

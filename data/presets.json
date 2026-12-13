@@ -4450,9 +4450,9 @@
  {
   "id": "tourn-x",
   "cat": "tournament",
-  "title": "X class tournament car",
+  "title": "X class · Pro League",
   "sub": "Max power",
-  "note": "Picked for tournament win odds, not just time: about 100% to win a whole Pro tournament (King 100%, Light 100%) with good driving (±0.03 s). A normal 6th wins more often here than the glitch tune.",
+  "note": "Picked for tournament win odds, not just time: about 100% to win a whole Pro League tournament with good driving (±0.03 s). A normal 6th wins more often here than the glitch tune.",
   "verified": false,
   "real": null,
   "credit": null,
@@ -4528,9 +4528,9 @@
  {
   "id": "tourn-x-low",
   "cat": "tournament",
-  "title": "Low X class tournament car",
+  "title": "Low X class · Pro League",
   "sub": "Just over the X line · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 80% to win a whole Pro tournament (King 89%, Light 92%) with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "note": "Picked for tournament win odds, not just time: about 80% to win a whole Pro League tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
   "verified": false,
   "real": null,
   "credit": null,
@@ -4606,9 +4606,9 @@
  {
   "id": "tourn-r2",
   "cat": "tournament",
-  "title": "R2 tournament car",
+  "title": "R2 class · Pro League",
   "sub": "Top of R2 · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 87% to win a whole Pro tournament (King 93%, Light 97%) with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "note": "Picked for tournament win odds, not just time: about 87% to win a whole Pro League tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
   "verified": false,
   "real": null,
   "credit": null,
@@ -4684,9 +4684,9 @@
  {
   "id": "tourn-r1",
   "cat": "tournament",
-  "title": "R1 tournament car",
+  "title": "R1 class · Semi-Pro Kings",
   "sub": "Top of R1 · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 86% to win a whole Pro tournament (King 92%, Light 94%) with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "note": "Picked for tournament win odds, not just time: about 92% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
   "verified": false,
   "real": null,
   "credit": null,
@@ -4758,9 +4758,9 @@
  {
   "id": "tourn-r",
   "cat": "tournament",
-  "title": "R class tournament car",
+  "title": "R class · Semi-Pro Kings",
   "sub": "Top of R · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 77% to win a whole Pro tournament (King 85%, Light 90%) with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "note": "Picked for tournament win odds, not just time: about 85% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
   "verified": false,
   "real": null,
   "credit": null,
@@ -4828,9 +4828,9 @@
  {
   "id": "tourn-s",
   "cat": "tournament",
-  "title": "S class tournament car",
+  "title": "S class · Semi-Pro Kings",
   "sub": "Top of S · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 80% to win a whole Pro tournament (King 89%, Light 93%) with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "note": "Picked for tournament win odds, not just time: about 89% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
   "verified": false,
   "real": null,
   "credit": null,
@@ -4889,6 +4889,68 @@
    "weight": 2056,
    "cost": 3727666,
    "launchRpm": 10550
+  }
+ },
+ {
+  "id": "tourn-d",
+  "cat": "tournament",
+  "title": "D class · Light Cup",
+  "sub": "Top of D · glitch 6th",
+  "note": "Picked for tournament win odds, not just time: about 94% to win a whole Light Cup tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 46,
+  "carName": "Mazda RX-3 Savanna",
+  "parts": {
+   "turbo": [
+    25,
+    "XR BLOWER (24K Gold)"
+   ],
+   "pistons": [
+    5,
+    "VX Supreme"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.57,
+    2.54,
+    1.84,
+    1.44,
+    1.17,
+    0
+   ],
+   "fd": 3.7
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 8.314520917990416,
+   "trap": 163.5493470327902,
+   "top": 163.89377620681717,
+   "finishedGear": 5,
+   "cls": 399,
+   "letter": "D",
+   "garageHp": 581,
+   "weight": 2033,
+   "cost": 6670666,
+   "launchRpm": 9900
   }
  },
  {
