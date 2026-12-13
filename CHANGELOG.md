@@ -15,6 +15,7 @@
 
 ### Fixed
 - The model no longer shifts you into a zeroed 6th gear right before the line.
+- Rate my run: typing a decimal time like 6.123 no longer jumps the cursor to the start of the box when you type the period. The auto-spacing RPM boxes had the same problem.
 
 ## [v4.1.0] – December 10, 2026
 *A race model measured inside the real game*

@@ -651,7 +651,7 @@ function renderTune() {
   $('launchRpmField').hidden = S.drive.launch !== 'custom'; if (document.activeElement !== $('d_launchRpm')) $('d_launchRpm').value = S.drive.launchRpm;
   $('shiftRpmField').hidden = S.shiftMode !== 'fixed'; if (document.activeElement !== $('shiftRpm')) $('shiftRpm').value = S.shiftRpm;
   $('ladderBox').style.display = slot().mode === 'ladder' ? '' : 'none';
-  $('ladderShift').value = slot().ladderShift; $('ladderAfter').value = slot().ladderAfter;
+  for (const k of ['ladderShift', 'ladderAfter']) if (document.activeElement !== $(k)) $(k).value = slot()[k];
   $('otherSlot').textContent = S.slot === 'A' ? 'B' : 'A';
   refreshGears();
   const v = compute();
@@ -862,7 +862,8 @@ function mistakes(v) {
 }
 function renderRate(v) {
   const body = $('rateBody');
-  $('rateTime').value = S.rate.time; $('rateTrap').value = S.rate.trap; $('rateTrapLbl').textContent = `Trap speed, ${uLbl()} (optional)`;
+  // don't rewrite a box while it's being typed in: a number input reads "6." as "6", which would eat the period
+  for (const [id, k] of [['rateTime', 'time'], ['rateTrap', 'trap']]) { const el = $(id); if (document.activeElement !== el && el.value !== String(S.rate[k] ?? '')) el.value = S.rate[k] ?? ''; } $('rateTrapLbl').textContent = `Trap speed, ${uLbl()} (optional)`;
   if (!v.ok || isTop()) { body.innerHTML = v.ok ? '<p class="note">Rate my run works on drag times. Switch to a drag track.</p>' : ''; return; }
   const ms = mistakes(v);
   const t = parseFloat(S.rate.time), trap = parseFloat(S.rate.trap), clean = v.res.et;
