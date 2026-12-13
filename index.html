@@ -295,6 +295,14 @@
   <div class="row"><button class="btn primary" id="helpClose">Let's go</button></div>
 </dialog>
 
+<dialog id="docDlg" class="docdlg" aria-labelledby="docTitle">
+  <div class="dochead">
+    <div class="seg" id="docTabs" role="group" aria-label="Guide"><button data-doc="docs/TECHNIQUE-QUICK.md">Quick guide</button><button data-doc="docs/TECHNIQUE.md">Complete guide</button></div>
+    <button class="btn ghost sm" id="docClose" aria-label="Close">Close</button>
+  </div>
+  <article class="md" id="docBody"></article>
+</dialog>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script src="data/pcr-db.js"></script>
