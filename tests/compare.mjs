@@ -2,6 +2,9 @@
 // --ignore-canvas skips the chart fingerprints, which depend on the platform's fonts (use it on Linux CI).
 import { readFileSync } from 'node:fs';
 const [a, b] = process.argv.slice(2, 4).map((f) => JSON.parse(readFileSync(f, 'utf8')));
+// typeDiag records where the harness clicked to focus each input: pixel positions depend on fonts, so compare only
+// whether the input was visible and got focus.
+for (const s of [a, b]) for (const d of s.typeDiag || []) { delete d.x; delete d.y; }
 const ignore = process.argv.includes('--ignore-canvas') ? new Set(['rpmChart', 'timeChart']) : new Set();
 const diffs = [];
 (function walk(x, y, path) {
