@@ -1,7 +1,7 @@
 # PCR Gear Tuner – Changelog
 
-## [v4.3.0] – unreleased
-*Engineering: tests and a tidier codebase*
+## [v4.3.0] – December 13, 2026
+*A race model checked on 48 builds, automated tests and a tidier codebase*
 
 ### Changed
 - **The app's code is split into modules** (`js/`), one per page plus shared core and routing, instead of one 1,266-line file. No change in behaviour: checked against a full recording of the app before the split.
