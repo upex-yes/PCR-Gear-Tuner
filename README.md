@@ -55,7 +55,7 @@ If yours are off, please [open an issue](https://github.com/upex-yes/PCR-Gear-Tu
 | File | What it is |
 |---|---|
 | `index.html`, `app.css`, `js/` | The app: `js/main.js` is the entry point; one module per page plus `core.js` (state and the model glue) and `router.js` |
-| `tests/` | `snapshot.mjs` drives the app in headless Chrome and records what every page shows; compare against `baseline.json` |
+| `tests/` | Automated checks, run by GitHub Actions on every pull request (see below) |
 | `physics.js` | Game model and race simulator (also works in Node) |
 | `planner.js` | Build search over every car and part |
 | `data/pcr-db.json` | Every car and performance part, read from the game's code |
@@ -73,3 +73,13 @@ If yours are off, please [open an issue](https://github.com/upex-yes/PCR-Gear-Tu
 Community tunes are credited to their authors and come from the official Pixel Car Racer Discord's tuning forum. If you're an author and want your tune removed or credited differently, [open an issue](https://github.com/upex-yes/PCR-Gear-Tuner/issues).
 
 *Not affiliated with Studio Furukawa. Pixel Car Racer is their game. The car sprites and class icons in `assets/` are their art, included only so players can identify cars. They will be removed on request.*
+
+## Tests
+
+Run on every pull request by GitHub Actions (`.github/workflows/tests.yml`), or locally with Node 24+:
+
+* **Physics** (`npm test`, part 1): nine scripted, frame-perfect runs from the real game (logged in an Android emulator, `tests/fixtures/scripted-runs.json`) are replayed through the race model with their exact inputs. A prediction may not move more than 0.002 s from its recorded value (`tests/fixtures/physics-expected.json`), and must stay within 0.06 s of the real game (RMS under 0.03 s; currently 0.021 s). After a deliberate physics change, re-record with `node tests/physics.test.mjs --update`.
+* **Presets** (`npm test`, part 2): every preset's stored time, trap and class must match the model. Regenerate with `npm run presets`.
+* **Pages** (`npm run serve`, then `npm run test:pages`): headless Chrome loads seven presets and clicks through every page and the main actions, and everything shown must match `tests/baseline.json`. If a change is meant to alter what the app shows, record a new baseline with `node tests/snapshot.mjs tests/baseline.json`.
+
+Only runs scripted in the game become physics references. Runs submitted from the app are leads to reproduce in the emulator, never test data on their own.

@@ -1,0 +1,11 @@
+{
+  "name": "pcr-tuner",
+  "private": true,
+  "description": "PCR Tuner: build, tune and race Pixel Car Racer cars with the game's own physics",
+  "scripts": {
+    "test": "node tests/physics.test.mjs && node tests/presets.test.mjs",
+    "test:pages": "node tests/snapshot.mjs /tmp/pcr-snapshot.json && node tests/compare.mjs tests/baseline.json /tmp/pcr-snapshot.json",
+    "serve": "node tests/serve.js . 8765",
+    "presets": "node scripts/gen-presets.js"
+  }
+}

@@ -8,11 +8,12 @@ import { createHash } from 'node:crypto';
 
 const OUT = process.argv[2] || 'snapshot.json';
 const BASE = process.argv[3] || 'http://127.0.0.1:8765/';
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME = process.env.CHROME || (process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : 'google-chrome');
+const SLOW = +process.env.SLOW || 1; // timing multiplier for slow machines (CI)
 const PORT = 9400 + Math.floor(Math.random() * 400);
 const prof = mkdtempSync(join(tmpdir(), 'pcr-snap-'));
-const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, `--user-data-dir=${prof}`, '--window-size=1280,900', 'about:blank'], { stdio: 'ignore' });
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--no-sandbox', '--lang=en-US', `--remote-debugging-port=${PORT}`, `--user-data-dir=${prof}`, '--window-size=1280,900', 'about:blank'], { stdio: 'ignore' });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms * SLOW));
 const typeDiag = [], helpSeen = []; let ws, id = 0; const pend = new Map(); const errors = [];
 async function connect() {
   for (let i = 0; i < 50; i++) { try { const l = await (await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: 'PUT' })).json(); return l; } catch { await sleep(200); } }

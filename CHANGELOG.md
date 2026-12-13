@@ -1,5 +1,14 @@
 # PCR Gear Tuner – Changelog
 
+## [v4.3.0] – unreleased
+*Engineering: tests and a tidier codebase*
+
+### Changed
+- **The app's code is split into modules** (`js/`), one per page plus shared core and routing, instead of one 1,266-line file. No change in behaviour: checked against a full recording of the app before the split.
+
+### New
+- **Automated tests on every pull request** (GitHub Actions): the race model is replayed against nine scripted runs from the real game, every preset is checked against the model, and headless Chrome clicks through every page and compares what it shows with a recorded baseline.
+
 ## [v4.2.0] – December 10, 2026
 *Tournament odds, rate my run, head to head, and share cards*
 

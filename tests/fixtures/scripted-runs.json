@@ -1,0 +1,620 @@
+{
+ "about": "Scripted, frame-perfect runs in the real game (Android emulator, every internal variable logged per frame). Built by tests/make-fixtures.cjs.",
+ "runs": [
+  {
+   "id": "c-205-lt5",
+   "source": "auto-c-205-lt5-20261210-073521-3.json",
+   "carId": 140,
+   "parts": {
+    "engine": [
+     14,
+     "LT5"
+    ],
+    "turbo": [
+     27,
+     "Reddy T60D (Diamond)"
+    ],
+    "intercooler": [
+     13,
+     "PR X Black"
+    ],
+    "intake": [
+     12,
+     "HILBORN SCOOP"
+    ],
+    "pistons": [
+     8,
+     "VX Concept X"
+    ],
+    "exhaust": [
+     48,
+     "Short Pipe (Hood)"
+    ],
+    "nos": [
+     7,
+     "Demon 250 Shot"
+    ],
+    "ecu": [
+     8,
+     "SF Type R +VX FLUX"
+    ]
+   },
+   "boost": null,
+   "tune": {
+    "ratios": [
+     2.96,
+     2.32,
+     1.89,
+     1.58,
+     1.36,
+     0
+    ],
+    "fd": 2.1
+   },
+   "inputs": {
+    "neutral": false,
+    "launchRpm": 8200,
+    "heatAtGreen": 183.94,
+    "nitrousFromGreen": -22,
+    "shiftFrames": [
+     12,
+     35,
+     66,
+     111
+    ],
+    "startX": 751.561,
+    "effRatios": [
+     1.761425,
+     1.38303,
+     1.122968,
+     0.942824,
+     0.809562,
+     0
+    ]
+   },
+   "real": {
+    "et": 5.9077
+   }
+  },
+  {
+   "id": "c-alphard",
+   "source": "auto-c-alphard-20261210-082413-3.json",
+   "carId": 180,
+   "parts": {
+    "turbo": [
+     27,
+     "Reddy T60D (Diamond)"
+    ],
+    "intercooler": [
+     13,
+     "PR X Black"
+    ],
+    "intake": [
+     12,
+     "HILBORN SCOOP"
+    ],
+    "pistons": [
+     8,
+     "VX Concept X"
+    ],
+    "exhaust": [
+     48,
+     "Short Pipe (Hood)"
+    ],
+    "nos": [
+     7,
+     "Demon 250 Shot"
+    ],
+    "ecu": [
+     8,
+     "SF Type R +VX FLUX"
+    ]
+   },
+   "boost": null,
+   "tune": {
+    "ratios": [
+     3.55,
+     2.64,
+     2.09,
+     1.71,
+     1.42,
+     0
+    ],
+    "fd": 2.57
+   },
+   "inputs": {
+    "neutral": true,
+    "launchRpm": 9402,
+    "heatAtGreen": 86,
+    "nitrousFromGreen": -69,
+    "shiftFrames": [
+     14,
+     36,
+     69,
+     119
+    ],
+    "startX": 749.875,
+    "effRatios": [
+     2.588042,
+     1.918501,
+     1.525011,
+     1.245885,
+     1.03364,
+     0
+    ]
+   },
+   "real": {
+    "et": 7.0707
+   }
+  },
+  {
+   "id": "c-fordgt",
+   "source": "auto-c-fordgt-20261210-083214-3.json",
+   "carId": 186,
+   "parts": {
+    "turbo": [
+     27,
+     "Reddy T60D (Diamond)"
+    ],
+    "intercooler": [
+     13,
+     "PR X Black"
+    ],
+    "intake": [
+     12,
+     "HILBORN SCOOP"
+    ],
+    "pistons": [
+     8,
+     "VX Concept X"
+    ],
+    "exhaust": [
+     48,
+     "Short Pipe (Hood)"
+    ],
+    "nos": [
+     7,
+     "Demon 250 Shot"
+    ],
+    "ecu": [
+     8,
+     "SF Type R +VX FLUX"
+    ]
+   },
+   "boost": null,
+   "tune": {
+    "ratios": [
+     2.07,
+     1.64,
+     1.32,
+     1.09,
+     0.92,
+     0
+    ],
+    "fd": 3.55
+   },
+   "inputs": {
+    "neutral": false,
+    "launchRpm": 8800,
+    "heatAtGreen": 191.1,
+    "nitrousFromGreen": -22,
+    "shiftFrames": [
+     12,
+     34,
+     66,
+     116
+    ],
+    "startX": 751.4153,
+    "effRatios": [
+     2.076486,
+     1.642952,
+     1.329316,
+     1.093485,
+     0.922571,
+     0
+    ]
+   },
+   "real": {
+    "et": 6.3709
+   }
+  },
+  {
+   "id": "c-ghia-lt5",
+   "source": "auto-c-ghia-lt5-20261210-075014-3.json",
+   "carId": 93,
+   "parts": {
+    "engine": [
+     14,
+     "LT5"
+    ],
+    "turbo": [
+     27,
+     "Reddy T60D (Diamond)"
+    ],
+    "intercooler": [
+     13,
+     "PR X Black"
+    ],
+    "intake": [
+     12,
+     "HILBORN SCOOP"
+    ],
+    "pistons": [
+     8,
+     "VX Concept X"
+    ],
+    "exhaust": [
+     48,
+     "Short Pipe (Hood)"
+    ],
+    "nos": [
+     7,
+     "Demon 250 Shot"
+    ],
+    "ecu": [
+     8,
+     "SF Type R +VX FLUX"
+    ]
+   },
+   "boost": null,
+   "tune": {
+    "ratios": [
+     2.95,
+     2.32,
+     1.91,
+     1.58,
+     1.34,
+     0
+    ],
+    "fd": 2.1
+   },
+   "inputs": {
+    "neutral": false,
+    "launchRpm": 8200,
+    "heatAtGreen": 184.43,
+    "nitrousFromGreen": -22,
+    "shiftFrames": [
+     12,
+     36,
+     65,
+     114
+    ],
+    "startX": 751.5595,
+    "effRatios": [
+     1.756987,
+     1.380474,
+     1.1361,
+     0.939863,
+     0.797912,
+     0
+    ]
+   },
+   "real": {
+    "et": 5.9307
+   }
+  },
+  {
+   "id": "c-nismo",
+   "source": "auto-c-nismo-20261210-081622-3.json",
+   "carId": 95,
+   "parts": {
+    "turbo": [
+     27,
+     "Reddy T60D (Diamond)"
+    ],
+    "intercooler": [
+     13,
+     "PR X Black"
+    ],
+    "intake": [
+     12,
+     "HILBORN SCOOP"
+    ],
+    "pistons": [
+     8,
+     "VX Concept X"
+    ],
+    "exhaust": [
+     48,
+     "Short Pipe (Hood)"
+    ],
+    "nos": [
+     7,
+     "Demon 250 Shot"
+    ],
+    "ecu": [
+     8,
+     "SF Type R +VX FLUX"
+    ]
+   },
+   "boost": null,
+   "tune": {
+    "ratios": [
+     3.64,
+     2.56,
+     2.1,
+     1.78,
+     1.51,
+     1.34
+    ],
+    "fd": 2.46
+   },
+   "inputs": {
+    "neutral": true,
+    "launchRpm": 10000,
+    "heatAtGreen": 86,
+    "nitrousFromGreen": -69,
+    "shiftFrames": [
+     4,
+     24,
+     47,
+     76,
+     119
+    ],
+    "startX": 749.875,
+    "effRatios": [
+     2.628501,
+     1.854718,
+     1.516977,
+     1.286877,
+     1.093455,
+     0.932338
+    ]
+   },
+   "real": {
+    "et": 6.1954
+   }
+  },
+  {
+   "id": "class-quarter-A",
+   "source": "auto-class-quarter-A-20261210-084043-3.json",
+   "carId": 179,
+   "parts": {
+    "turbo": [
+     28,
+     "Reddy T60AD (Ruby)"
+    ],
+    "intake": [
+     6,
+     "VX Intake"
+    ]
+   },
+   "boost": null,
+   "tune": {
+    "ratios": [
+     3.96,
+     2.53,
+     1.71,
+     1.27,
+     1,
+     0.81
+    ],
+    "fd": 4.99
+   },
+   "inputs": {
+    "neutral": false,
+    "launchRpm": 7008,
+    "heatAtGreen": 186.62,
+    "nitrousFromGreen": null,
+    "shiftFrames": [
+     14,
+     38,
+     73,
+     129,
+     212
+    ],
+    "startX": 751.4359,
+    "effRatios": [
+     5.569021,
+     3.555216,
+     2.411458,
+     1.784898,
+     1.405518,
+     1.140845
+    ]
+   },
+   "real": {
+    "et": 11.6505
+   }
+  },
+  {
+   "id": "class-quarter-C",
+   "source": "auto-class-quarter-C-20261210-090240-3.json",
+   "carId": 93,
+   "parts": {
+    "turbo": [
+     25,
+     "XR BLOWER (24K Gold)"
+    ],
+    "nos": [
+     7,
+     "Demon 250 Shot"
+    ],
+    "ecu": [
+     7,
+     "SF Type R: PRO"
+    ]
+   },
+   "boost": null,
+   "tune": {
+    "ratios": [
+     3.83,
+     2.22,
+     1.67,
+     1.35,
+     1.1,
+     0.9
+    ],
+    "fd": 4.97
+   },
+   "inputs": {
+    "neutral": false,
+    "launchRpm": 10000,
+    "heatAtGreen": 186.95,
+    "nitrousFromGreen": -22,
+    "shiftFrames": [
+     13,
+     42,
+     70,
+     104,
+     160
+    ],
+    "startX": 751.4036,
+    "effRatios": [
+     5.369049,
+     3.117087,
+     2.335202,
+     1.897124,
+     1.542235,
+     1.262535
+    ]
+   },
+   "real": {
+    "et": 8.9224
+   }
+  },
+  {
+   "id": "class-quarter-D",
+   "source": "auto-class-quarter-D-20261210-085047-3.json",
+   "carId": 22,
+   "parts": {
+    "turbo": [
+     28,
+     "Reddy T60AD (Ruby)"
+    ],
+    "intercooler": [
+     9,
+     "VX Type S"
+    ],
+    "intake": [
+     6,
+     "VX Intake"
+    ],
+    "pistons": [
+     8,
+     "VX Concept X"
+    ],
+    "nos": [
+     7,
+     "Demon 250 Shot"
+    ],
+    "ecu": [
+     7,
+     "SF Type R: PRO"
+    ]
+   },
+   "boost": null,
+   "tune": {
+    "ratios": [
+     3.98,
+     2.45,
+     1.67,
+     1.27,
+     1.01,
+     0.83
+    ],
+    "fd": 4.99
+   },
+   "inputs": {
+    "neutral": false,
+    "launchRpm": 10000,
+    "heatAtGreen": 185.91,
+    "nitrousFromGreen": -22,
+    "shiftFrames": [
+     8,
+     28,
+     55,
+     93,
+     149
+    ],
+    "startX": 751.4921,
+    "effRatios": [
+     5.239657,
+     3.443224,
+     2.34624,
+     1.787218,
+     1.421215,
+     1.169014
+    ]
+   },
+   "real": {
+    "et": 8.2078
+   }
+  },
+  {
+   "id": "wr-quarter",
+   "source": "auto-wr-quarter-20261210-061252-3.json",
+   "carId": 140,
+   "parts": {
+    "engine": [
+     14,
+     "LT5"
+    ],
+    "turbo": [
+     28,
+     "Reddy T60AD (Ruby)"
+    ],
+    "intercooler": [
+     13,
+     "PR X Black"
+    ],
+    "intake": [
+     12,
+     "HILBORN SCOOP"
+    ],
+    "pistons": [
+     8,
+     "VX Concept X"
+    ],
+    "exhaust": [
+     48,
+     "Short Pipe (Hood)"
+    ],
+    "nos": [
+     7,
+     "Demon 250 Shot"
+    ],
+    "ecu": [
+     8,
+     "SF Type R +VX FLUX"
+    ]
+   },
+   "boost": null,
+   "tune": {
+    "ratios": [
+     2.18,
+     1.33,
+     1.1,
+     0.94,
+     0.8,
+     0.76
+    ],
+    "fd": 3.55
+   },
+   "inputs": {
+    "neutral": false,
+    "launchRpm": 8200,
+    "heatAtGreen": 188.23,
+    "nitrousFromGreen": -22,
+    "shiftFrames": [
+     4,
+     48,
+     79,
+     124
+    ],
+    "startX": 751.5806,
+    "effRatios": [
+     2.180313,
+     1.337089,
+     1.104133,
+     0.939643,
+     0.803864,
+     0.762141
+    ]
+   },
+   "real": {
+    "et": 6.1157
+   }
+  }
+ ]
+}

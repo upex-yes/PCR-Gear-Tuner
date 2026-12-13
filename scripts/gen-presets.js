@@ -22,20 +22,7 @@ const partsOf = (b) => Object.fromEntries(PL.SLOTS.filter((s) => b[s] && !b[s].n
 const r2 = (t) => ({ ratios: t.ratios.map((x) => Math.round(x * 100) / 100), fd: Math.round(t.fd * 100) / 100 });
 const carName = (id) => names[id] || `Car #${id}`;
 
-/** Race a car + parts + tune through the model, with the app's default driving settings. */
-function evaluate(carId, b, tune, track, extra = {}) {
-  const car = db.cars.find((c) => c.id === carId);
-  const spec = PL.buildSpec(car, b);
-  if (extra.boost != null && spec.turboPsiMax) spec.boostMax = Math.min(spec.turboPsiMax, extra.boost + 3);
-  const model = PL.makeModelCar(spec);
-  const o = { ...PL.raceOpts(spec, { track, drafting: extra.drafting }), ...extra.opts };
-  let res = P.simulate(model, tune, o), launch = null;
-  if (spec.launchControl && track !== 'top') {
-    launch = P.bestLaunch(model, tune, o);
-    if (launch && launch.gain > 0.001) res = P.simulate(model, tune, { ...o, launchRpm: launch.rpm - 300 });
-  }
-  return { spec, res, launch, cls: PL.classRating(spec), garageHp: Math.round(PL.garageHp(spec)) };
-}
+const { evaluate } = require('./preset-eval.js');
 
 function push(p, carId, b, tune, track, extra = {}) {
   const e = evaluate(carId, b, tune, track, extra);
