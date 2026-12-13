@@ -14,6 +14,9 @@
   - From 3rd gear on, traction snaps to full: AWD cars with short 1st gears (M5, F-Type, Stagea) were about 0.14 s too slow.
 - **Presets regenerated** with the new model.
 
+### Fixed
+- **Race replay clock** no longer jumps back at the finish (for example 8.927 → 8.900 s). The replay stopped on the last whole frame before the line; it now runs to the line, so the clock stays on your time.
+
 ### New
 - **Automated tests on every pull request** (GitHub Actions): the race model is replayed against 48 scripted runs from the real game, every preset is checked against the model, and headless Chrome clicks through every page and compares what it shows with a recorded baseline.
 

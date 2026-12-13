@@ -28,7 +28,11 @@ const replay = (() => {
       ghost = { label: 'Tournament opponent', id: me.id, frames: [{ t: 0, x: START, mph: 0 }, { t: D, x: START, mph: 0 }].concat(r.trace.map((p) => ({ t: p.t + D, x: p.x, mph: p.mph }))), et: r.et };
     }
     else if (g.startsWith('saved:') || g.startsWith('preset:')) { const o = otherRun(g); if (o) ghost = { label: o.label, id: o.carId, frames: [{ t: 0, x: START, mph: 0 }].concat(o.res.trace.map((p) => ({ t: p.t, x: p.x, mph: p.mph }))), et: o.res.et }; }
+    // The trace stops on the last whole frame before the line; the finish lands partway through the next one.
+    // Add that frame so the car reaches the line and the replay doesn't end (and freeze its clock) short of the time.
     const units = P.TRACKS[S.track].units;
+    const toLine = (run) => { const fr = run.frames, l = fr[fr.length - 1], k = fr[fr.length - 2]; if (Number.isFinite(units) && run.et != null && k && l.x < units) fr.push({ t: l.t + 1 / 30, x: l.x + (l.x - k.x), mph: l.mph }); };
+    toLine(me); if (ghost) toLine(ghost);
     const end = Math.max(me.frames[me.frames.length - 1].t, ghost ? ghost.frames[ghost.frames.length - 1].t : 0);
     return { me, ghost, units: Number.isFinite(units) ? units : null, end, top: isTop() };
   }
