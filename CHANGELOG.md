@@ -1,5 +1,30 @@
 # PCR Gear Tuner – Changelog
 
+## [v4.2.0] – December 10, 2026
+*Tournament odds, rate my run, head to head, and share cards*
+
+### New
+- **Tournament odds** (Race page): your chance of winning each round, and the whole tournament, in the league your class is allowed into (Light Cup A–D, Semi-Pro Kings F–R1, Pro League R2 and X), for your exact build and tune. Pick how consistent your driving is. It also shows how much a zeroed 6th (glitch tune) helps or hurts, with a one-click "Zero 6th" when it helps.
+  - The opponent model was measured in real tournament rounds with the opponent car logged every frame: it's a copy of your car with a random power roll each round, instant shifts at your limiter − 500, and **its time counts from its own launch two frames after the green, so it effectively starts 0.067 s ahead.** That's why you can cross the line first and still lose.
+- **Rate my run** (Race page): enter your real time (and trap speed if you have it) to see how far you are from a clean run and the most likely reasons: launch, tires, nitrous timing or shifting. It also lists what each common mistake costs on your build.
+- **Head to head:** race any preset or saved build in the replay, not just your other setup, with a side-by-side table (time, trap, class, power, weight, shifts) and who wins by how much. Both run with your driving settings.
+- **Share card:** turns your build and tune into an image for Discord or Reddit: car, class, predicted time, gear ratios, final drive, launch settings, parts and the app's link. On a phone it opens the share sheet.
+- **Race a tournament opponent:** the replay's "Race against" list now has your league's final-round opponent next to the world record and Setup B. It launches two frames after the green but its clock starts then, so you'll sometimes see yourself cross first and still lose, like in the game.
+- **Tournament presets picked for win odds:** one build per class (D, S, R, R1, top of R2, low X and max X), scored in the league that class races in. For each class the model tried the best builds with their normal tune and with a glitch 6th and kept the best odds; almost every one below max power uses the glitch tune. The PCR Discord tournament setups are still there.
+- **Submit your run:** after you enter a time in Rate my run, **Submit this run** opens a GitHub issue with your build, tune, launch settings, time and the model's prediction already filled in, plus a link that reopens the exact setup. Add a video or screenshot and it can become a community preset and a new check for the race model.
+- **Cars look like they do in the game:** every car picture now has its bumpers and stock wheels, built from the game's own sprite layers.
+- **The driving guide opens in the app** as a popup with Quick and Complete tabs, instead of a page of raw Markdown. Every guide link in the app opens there.
+- **Community tab** on the Presets page: every build and tune shared by the community (the PCR Discord tuning forum, the tournament setups and submitted runs) in one list, credited to the people who made them.
+- **"Take it with you" on the Tune page** too, and Tournament odds now sit above "How to drive it" on the Race page.
+
+### Fixed
+- The model no longer shifts you into a zeroed 6th gear right before the line.
+- **Ride height** no longer says "maxed". Measured in the game: the +8 class comes from the suspension part (VX Slams or Bags), not the ride-height slider; lowering raises top speed up to about −4 in, and below −4.5 in the car scrapes. The Garage setting is now "Suspension: Slams or Bags, lowered −4.5 in / Stock springs".
+- **Tournament odds only for your league.** The odds card, the tournament opponent in the replay and the tournament presets now use the league your class is allowed into, with the official names.
+- **Docs corrected:** the weight bonus caps at about 2,143 lbs, not 2,500. Tournament opponents build up grip like you do (the old "perfect traction" was the decoded code, not what the game does). The physics reference now marks the pre-4.1 launch fit as replaced.
+- The "Take it with you" buttons on the Tune page didn't do anything.
+- Rate my run: typing a decimal time like 6.123 no longer jumps the cursor to the start of the box when you type the period. The auto-spacing RPM boxes had the same problem.
+
 ## [v4.1.0] – December 10, 2026
 *A race model measured inside the real game*
 
@@ -33,7 +58,7 @@
 
 ### Model
 - **Launch fixed against real video:** wheelspin costs speed, not distance. After the kick, speed holds for a few frames and drive builds back over about 10 frames, matching two frame-by-frame videos including the 5.796 s ¼-mile record. Low-grip cars take proportionally longer to hook up.
-- **Ride height** is maxed by default in builds. It raises the aero ceiling and matches the record car's class (1158) and 266 mph garage speed exactly.
+- **Ride height** is set to −4.5 in by default in builds (any lower and the car scrapes). It raises the aero ceiling and matches the record car's class (1158) and 266 mph garage speed exactly.
 - **Weight factor only once traction hooks up** (decoded rule, now confirmed): heavy cars were 0.2–0.4 s too slow before.
 - Validation: 12 real runs at 0.08 s RMS, and 20 community personal bests on 11 cars at 0.13 s RMS.
 - Respects the game's intake rule: heavy intakes (scoops, barrels) only fit with a supercharger.

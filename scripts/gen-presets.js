@@ -76,7 +76,7 @@ function communityPush(t) {
   const real = t.real ? { et: t.real.et, trap: t.real.trap, approx: !!t.real.approx, src: t.credit ? `${t.credit}'s run` : 'posted run' } : null;
   const sub = t.sub || (t.real ? `${t.real.approx ? '~' : ''}${t.real.et.toFixed(3)} s real · PCR Discord` : 'PCR Discord tuning forum');
   push({ id: t.id, cat: t.cat, title: t.title, sub, note: t.note, verified: !!t.real, real, credit: { name: t.credit, src: 'PCR Discord tuning forum' } },
-    t.car, b, { ratios: t.g.slice(0, 6), fd: t.g[6] }, t.track, { boost: t.boost });
+    t.car, b, { ratios: t.g.slice(0, 6), fd: t.g[6] }, t.track, { boost: t.boost, drafting: t.drafting });
 }
 community.tunes.filter((t) => t.cat === 'record').sort((a, b) => (a.real ? a.real.et : 99) - (b.real ? b.real.et : 99)).forEach(communityPush);
 
@@ -98,21 +98,55 @@ for (const [budget, label] of [[250000, '$250K'], [1000000, '$1M'], [3000000, '$
     note: `Everything, car included, fits in ${label}.` }, r.car.id, r.parts, r.tune, 'quarter');
 }
 
-// ---------------------------------------------------------------- tournament (glitch-tuned)
-function tournament(id, title, sub, R) {
-  const r = best(R);
-  if (!r) return;
-  const car = PL.makeModelCar(r.spec);
-  // zero the 6th gear (the opponent's copy is raised to 0.25, a dead gear), then refit the final drive
-  let tune = { ratios: [...r.tune.ratios.slice(0, 5), 0], fd: r.tune.fd };
-  const fit = P.fitFinalDrive(car, tune, r.opts);
-  tune = { ratios: tune.ratios, fd: fit.fd };
-  push({ id, cat: 'tournament', title, sub, note: 'Opponents copy your tune but get their 6th gear raised to 0.25 and shift into it. You finish in 5th. Read from the code, not yet tested in a real tournament.' },
-    r.car.id, r.parts, tune, R.track);
+// ---------------------------------------------------------------- tournament (picked for win odds)
+// The opponent copies your car and tune (power roll per round, clamped gears, 2-frame head start), so the
+// quickest build isn't always the best tournament build. For each class: take the planner's top builds, try
+// each with its own tune and with a glitch tune (6th zeroed, final drive refitted), and keep the best
+// odds in the league that class is allowed into, for "good" driving (±0.03 s), the app's default.
+// Light Cup is classes A-D, Semi-Pro Kings F-R1, Pro League R2 and X.
+const LEAGUE_NAME = { light: 'Light Cup', king: 'Semi-Pro Kings', pro: 'Pro League' };
+const LEAGUE_OF = (L) => (['A', 'B', 'C', 'D'].includes(L) ? 'light' : ['F', 'S', 'R', 'R1'].includes(L) ? 'king' : 'pro');
+function tournOdds(spec, tune, league) {
+  const c = PL.makeModelCar(spec);
+  const o = { ...PL.raceOpts(spec, { track: 'quarter' }), nosAt: DRIVE.nosAt };
+  let launchRpm = o.launchRpm;
+  if (spec.launchControl) { const l = P.bestLaunch(c, tune, o); if (l && l.gain > 0.001) launchRpm = l.rpm - 300; }
+  const base = { ...o, launchRpm };
+  const et = P.simulate(c, tune, base).et;
+  return { et, ...P.tournamentOdds(c, tune, base, et, { league, sigma: 0.03, samples: 300 }) };
 }
+function tournamentPick(id, title, sub, R) {
+  const res = PL.plan(db, { ...R, track: 'quarter', top: 12, nosAt: DRIVE.nosAt }).results;
+  let pick = null;
+  for (const r of res) {
+    const c = PL.makeModelCar(r.spec);
+    for (const glitch of [false, true]) {
+      let tune = r.tune;
+      if (glitch) {
+        tune = { ratios: [...r.tune.ratios.slice(0, 5), 0], fd: r.tune.fd };
+        tune = { ratios: tune.ratios, fd: P.fitFinalDrive(c, tune, { ...PL.raceOpts(r.spec, { track: 'quarter' }), nosAt: DRIVE.nosAt }).fd };
+      }
+      const league = LEAGUE_OF(PL.classLetter(PL.classRating(r.spec)));
+      const o = tournOdds(r.spec, tune, league);
+      if (!pick || o.champion > pick.o.champion + 1e-9) pick = { r, tune, glitch, o, league };
+    }
+  }
+  if (!pick) return;
+  const pc = (x) => Math.round(x * 100) + '%';
+  const note = `Picked for tournament win odds, not just time: about ${pc(pick.o.champion)} to win a whole ${LEAGUE_NAME[pick.league]} tournament with good driving (±0.03 s). `
+    + (pick.glitch ? "Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th." : 'A normal 6th wins more often here than the glitch tune.');
+  push({ id, cat: 'tournament', title: `${title} · ${LEAGUE_NAME[pick.league]}`, sub: sub + (pick.glitch ? ' · glitch 6th' : ''), note }, pick.r.car.id, pick.r.parts, pick.tune, 'quarter');
+  log('   tournament odds', id, LEAGUE_NAME[pick.league], pc(pick.o.champion), pick.glitch ? 'glitch' : 'normal');
+}
+tournamentPick('tourn-x', 'X class', 'Max power', { targetLetter: 'X' });
+tournamentPick('tourn-x-low', 'Low X class', 'Just over the X line', { targetClass: 930, classSlack: 25 });
+tournamentPick('tourn-r2', 'R2 class', 'Top of R2', { targetLetter: 'R2' });
+tournamentPick('tourn-r1', 'R1 class', 'Top of R1', { targetLetter: 'R1' });
+tournamentPick('tourn-r', 'R class', 'Top of R', { targetLetter: 'R' });
+tournamentPick('tourn-s', 'S class', 'Top of S', { targetLetter: 'S' });
+tournamentPick('tourn-d', 'D class', 'Top of D', { targetLetter: 'D' });
 community.tunes.filter((t) => t.cat === 'tournament').forEach(communityPush);
-tournament('tourn-quarter-x', 'Tournament killer · ¼ mile', 'Max power, glitch-tuned 6th', { track: 'quarter' });
-tournament('tourn-quarter-3m', 'Budget tournament car', '$3M shop build, glitch-tuned 6th', { track: 'quarter', budget: 3000000, includeCarPrice: true, shopOnly: true });
+community.tunes.filter((t) => t.cat === 'top').forEach(communityPush);
 
 // ---------------------------------------------------------------- top speed
 {

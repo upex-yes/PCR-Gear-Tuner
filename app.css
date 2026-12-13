@@ -273,3 +273,22 @@ footer a{color:var(--muted)}
   .carbar .res b{font-size:18px}
   .carbar .go{display:none}
 }
+
+.verdict{border-radius:12px;padding:10px 12px;border:1px solid var(--line2);background:var(--card2);font-size:14px;line-height:1.45}
+.verdict.good{border-color:#2ecc7155}.verdict.ok{border-color:#f5b04155}.verdict.bad{border-color:#e74c3c55}
+.hint{font-size:13px;line-height:1.45;margin:6px 0;padding-left:10px;border-left:2px solid var(--accent)}
+
+/* guide / docs viewer */
+.docdlg{max-width:min(760px,94vw);width:760px;max-height:88vh;padding:0;display:none;flex-direction:column}
+.docdlg[open]{display:flex}
+.dochead{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line2);position:sticky;top:0;background:var(--card);z-index:1}
+.md{padding:6px 22px 22px;overflow:auto;line-height:1.55;color:var(--text)}
+.md h1{font-size:22px;margin:16px 0 6px}.md h2{font-size:18px;margin:22px 0 6px}.md h3{font-size:16px;margin:18px 0 4px}.md h4{font-size:14px;margin:14px 0 4px}
+.md p,.md li{color:var(--muted)}.md b,.md strong{color:var(--text)}
+.md ul,.md ol{padding-left:22px}.md li{margin:5px 0}
+.md code{background:#ffffff14;border-radius:5px;padding:1px 5px;font-size:.92em}
+.md pre{background:#00000040;border:1px solid var(--line2);border-radius:10px;padding:10px;overflow:auto}.md pre code{background:none;padding:0}
+.md table{border-collapse:collapse;margin:10px 0;font-size:14px;display:block;overflow:auto}.md th,.md td{border:1px solid var(--line2);padding:5px 8px;text-align:left}
+.md blockquote{margin:10px 0;padding:4px 12px;border-left:3px solid var(--line2);color:var(--muted)}
+.md hr{border:0;border-top:1px solid var(--line2);margin:18px 0}
+.md a{color:var(--accent,#7dd3fc)}

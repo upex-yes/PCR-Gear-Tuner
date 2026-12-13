@@ -39,7 +39,7 @@ This was found with a frame-by-frame screen recording of a real 6.048 s run. Add
 * The dyno pulls in 4th gear with the ratio forced to 1.00 and reports the same HP/TQ the race uses. The **rev limiter and peak HP are enough to rebuild the whole curve**.
 * HP starts tapering at **87% of the rev limiter**.
 * Displacement adds torque below 5,252 RPM. In practice it barely matters for drag runs.
-* Acceleration each frame is the drive force × the gear ratio × a weight factor, `clamp(3000/weight × 0.5 + 0.5, 0.5, 1.2)`. **Under 2,500 lbs there's no further gain.**
+* Acceleration each frame is the drive force × the gear ratio × a weight factor, `clamp(3000/weight × 0.5 + 0.5, 0.5, 1.2)`. **Under about 2,143 lbs there's no further gain.**
 * The aero ceiling depends on the rev limiter, total HP, turbo size and ride height. Acceleration fades to nothing as you approach it.
 
 ## The launch
@@ -170,23 +170,23 @@ The full list is in [`data/pcr-db.json`](../data/pcr-db.json).
 * **Total HP** = (swapped engine HP, or the car's stock HP) + intercooler + intake + pistons + exhaust. Turbo boost and nitrous then add on top during the race.
 * **Rev limiter** = (swapped engine revs, or the car's base revs) + ECU rev gain (+750, +1,300, +1,800 or +2,300).
 * **Weight** = car + turbo + intercooler + intake + pistons + nitrous + exhaust + tires. **The engine's listed weight is never added.**
-* **Weight below 2,500 lbs gives no extra acceleration.** The weight factor caps at 1.2×.
+* **Weight below about 2,143 lbs gives no extra acceleration.** The weight factor caps at 1.2× there.
 * **Tires don't change launch grip.** Races use only the car's base grip. Tire grip only raises the garage stat and the class rating.
 * **Engine swaps** replace HP, revs and displacement. The **K20 and Spoon have VTEC**: 271 hp above 5,800 RPM (200 below), and 300 hp above 6,000 RPM (260 below).
 * **Turbos weighing 100 lbs or more lag** below about 4,700 RPM. Superchargers (about 55 lbs) don't.
 * Boost and launch-control RPM are tuning sliders. Only the **+2STEP** and **FLUX** ECUs have launch control.
-* **Class rating** = round(HP × 0.26 + (rev limiter − 7,000) × 0.057 + nitrous × 0.15 + garage grip × 0.0095 + ride height × 2).
+* **Class rating** = round(HP × 0.26 + (rev limiter − 7,000) × 0.057 + nitrous × 0.15 + garage grip × 0.0095 + ride height × 2). The "ride height" in the class formula is `car_s[44]`, the **suspension part's maximum drop** (5 in for VX Slams, 5.5 for VX Bags, 0 for stock springs), capped at 4: Slams or Bags give +8 class, stock 0. **The ride-height slider (`car_s[6]`) doesn't change class**; it raises the aero ceiling (capped at 4 in). Verified in the game by moving the slider and swapping suspensions. Lower than −4.5 in the car scrapes.
 
 ## Tournaments
 
-Tournament opponents are **a copy of your own car**: your engine and bolt-on HP, your boost, turbo type, nitrous, rev limiter, weight and your gear ratios. The differences:
+Tournaments are ¼ mile only, and your class decides the league: **Light Cup** A–D, **Semi-Pro Kings** F–R1, **Pro League** R2 and X. The opponents are **a copy of your own car**: your engine and bolt-on HP, your boost, turbo type, nitrous, rev limiter, weight and your gear ratios. The differences:
 
-* **Their power is rolled each round:** quarterfinal −30% to 0% (light) down to −19 to −9% (pro). By the final it's up to +2% (light/king) or **+3% (pro)** more than yours.
-* **They have perfect traction**: no wheelspin at all.
+* **Their power is rolled each round:** quarterfinal −30% to 0% (Light Cup) down to −19 to −9% (Pro League). By the final it's up to +2% (Light Cup, Semi-Pro Kings) or **+3% (Pro League)** more than yours.
+* **Traction:** the code reads as perfect traction, but in real rounds (logged in 4.2) the opponent builds up grip like you do. It only skips one wheelspin penalty.
 * **Their gears are clamped differently:** final drive 2–6, and the effective ratios have minimums of 2 / 1.5 / 1 / 0.75 / 0.5 / 0.25.
 * They shift at 500 RPM below your limiter, with random delays.
 
-This is why a quick car can still lose a tournament: the opponent has your power with no wheelspin. It's also how "glitch tunes" work. A near-zero 6th gear is clamped up to 0.25 for the opponent, which then shifts into a dead gear and stops accelerating, while you finish the ¼ mile in 5th.
+This is why a quick car can still lose a tournament: the opponent has your power, shifts instantly, and its clock starts at its own launch two frames after the green (0.067 s ahead). It's also how "glitch tunes" work. A near-zero 6th gear is clamped up to 0.25 for the opponent, which then shifts into a dead gear and stops accelerating, while you finish the ¼ mile in 5th.
 
 ## Open questions
 

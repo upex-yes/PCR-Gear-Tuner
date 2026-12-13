@@ -102,7 +102,7 @@ Distance per frame is `xspeed × current_car_xpos × clamp(no_traction, 0, 1)`. 
 
 ## Turbo spool
 
-Each frame on the throttle, `boost_set` gains `0.8 + clamp(RPM × 0.0001, 0, 1.5)` above 1,500 RPM, and gets another `0.8 + clamp(RPM × 0.0001, 0, 1)` in 1st or neutral above 2,500 RPM. It only bleeds off (−1 per frame) below 1,500 RPM. Every upshift multiplies `boost_set` by 0.1, so boost rebuilds over roughly half a second in 2nd gear and up.
+Each frame on the throttle, `boost_set` gains `0.8 + clamp(RPM × 0.0001, 0, 1.5)` above 1,500 RPM, and the decoded code adds another `0.8 + clamp(RPM × 0.0001, 0, 1)` when `g == 0` above 2,500 RPM. That isn't 1st gear: logged in the real game, boost rebuilds at the normal rate in 1st, so the tuner doesn't use it. It only bleeds off (−1 per frame) below 1,500 RPM. Every upshift multiplies `boost_set` by 0.1, so boost rebuilds over roughly half a second in 2nd gear and up.
 
 ## Reaction time and the timer
 

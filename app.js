@@ -51,6 +51,8 @@ const defaults = () => ({
   slots: { A: defTune(), B: defTune() },
   find: { track: 'quarter', car: 'mine', target: '', budget: '', owned: 'free', shop: false, induction: 'any', region: '', drive: '', maxPart: '', noSwap: false, noNos: false, carPrice: false },
   pcat: 'record', ptrack: 'quarter', ghost: 'auto',
+  tourn: { league: 'pro', skill: 0.03 },
+  rate: { time: '', trap: '' },
 });
 function merge(a, b) { for (const k in b) { if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object') merge(a[k], b[k]); else if (b[k] !== undefined) a[k] = b[k]; } return a; }
 function loadState() {
@@ -192,26 +194,29 @@ function renderCarbar() {
 }
 
 /* ================================================================ PRESETS */
-const PCATS = [['record', 'Proven tunes'], ['class', 'Best per class'], ['tournament', 'Tournament'], ['budget', 'Budget'], ['top', 'Top speed']];
+const PCATS = [['record', 'Proven tunes'], ['community', 'Community'], ['class', 'Best per class'], ['tournament', 'Tournament'], ['budget', 'Budget'], ['top', 'Top speed']];
 const paintPcat = seg('pcat', PCATS, () => S.pcat, (v) => { S.pcat = v; });
 const paintPtrack = seg('ptrack', TRACK_ITEMS.slice(0, 3), () => S.ptrack, (v) => { S.ptrack = v; });
 $('heroCars').innerHTML = [93, 140].map((id) => `<img class="px" src="${sprite(id)}" alt="">`).join('');
 const PNOTES = {
-  record: 'Real runs: the ¼-mile world record and the best tunes from the official PCR Discord tuning forum, with their posted times and full credit to their authors. Max-parts builds use the forum\'s pinned parts list, and each reproduces the class shown in its screenshot.',
-  class: 'The quickest build in each class, from every car and part in the game. Predicted by the race model (about ±0.1 s).',
-  tournament: 'Budget tournament setups from the PCR Discord, plus glitch-tuned builds. Tournament opponents copy your car and tune but get perfect traction; a zeroed 6th gear leaves them a dead top gear. The glitch-tuned builds are read from the code and untested in real tournaments.',
+  record: 'Real runs: the ¼-mile world record and the best tunes from the official PCR Discord tuning forum, with their posted times and full credit to their authors. Max-parts builds use the forum\'s pinned parts list and match the class in each screenshot to within a couple of points (suspension setups vary between players).',
+  community: 'Every build and tune shared by the community: the PCR Discord tuning forum and runs submitted through the app, credited to the people who made them. Got a run of your own? Load your build, enter your time in Rate my run on the Race page and press Submit this run.',
+  class: 'The quickest build in each class, from every car and part in the game. Predicted by the race model (about ±0.05 s for a clean run).',
+  tournament: 'Builds picked by the model for tournament win odds, not just time (most use a glitch 6th), plus tournament setups from the PCR Discord. Your class decides your league: Light Cup is A–D, Semi-Pro Kings F–R1, Pro League R2 and X. The opponent is a copy of your car and tune with a random power roll each round and a 0.067 s head start on the clock; a zeroed 6th leaves it a dead top gear. Load one and check the Tournament odds card on the Race page, or race the opponent in the replay.',
   budget: 'Shop parts only, with the car\'s price included. Predicted by the race model.',
   top: 'Top-speed builds. With a full draft behind another car, the game\'s hard limit of 400 mph becomes the ceiling.',
 };
 function renderPresets() {
   paintPcat(); paintPtrack();
   $('ptrack').style.display = S.pcat === 'class' ? '' : 'none';
-  const list = PRESETS.filter((p) => p.cat === S.pcat && (S.pcat !== 'class' || p.track === S.ptrack));
+  const list = S.pcat === 'community'
+    ? PRESETS.filter((p) => p.credit).sort((a, b) => { const tr = (p) => ['quarter', 'half', 'mile', 'top'].indexOf(p.track), et = (p) => (p.real ? p.real.et : p.result.et) ?? -(p.result.top || 0); return tr(a) - tr(b) || et(a) - et(b); })
+    : PRESETS.filter((p) => p.cat === S.pcat && (S.pcat !== 'class' || p.track === S.ptrack));
   $('pnote').textContent = PNOTES[S.pcat] || '';
   if (!PRESETS.length) { $('pgrid').innerHTML = '<div class="empty">Presets are still being generated. Reload in a moment.</div>'; return; }
   $('pgrid').innerHTML = list.map((p) => {
     const r = p.result;
-    const tag = p.verified ? '<span class="tag ok">Real run</span>' : p.credit ? '<span class="tag pred">Community</span>' : p.cat === 'tournament' ? '<span class="tag exp">Untested</span>' : '<span class="tag pred">Predicted</span>';
+    const tag = p.verified ? '<span class="tag ok">Real run</span>' : p.credit ? '<span class="tag pred">Community</span>' : '<span class="tag pred">Predicted</span>';
     const big = p.real ? `<b>${p.real.approx ? '~' + f1(p.real.et) : f3(p.real.et)}</b><span>s real${p.real.trap ? ' · ' + f0(spd(p.real.trap)) + ' ' + uLbl() : ''} · ${P.TRACKS[p.track].label}<br>model predicts ${f3(r.et)} s</span>`
       : p.track === 'top' ? `<b>${f1(spd(r.top))}</b><span>${uLbl()} top speed</span>` : `<b>${f3(r.et)}</b><span>s · ${f0(spd(r.trap))} ${uLbl()} · ${P.TRACKS[p.track].label}</span>`;
     const chips = [`${f0(r.garageHp)} hp`, `${f0(r.weight)} lbs`, `class ${r.cls}`, r.cost ? fmt$(r.cost) + ' parts' : ''].filter(Boolean).map((t) => `<span class="chip">${t}</span>`).join('');
@@ -649,7 +654,7 @@ function renderTune() {
   $('launchRpmField').hidden = S.drive.launch !== 'custom'; if (document.activeElement !== $('d_launchRpm')) $('d_launchRpm').value = S.drive.launchRpm;
   $('shiftRpmField').hidden = S.shiftMode !== 'fixed'; if (document.activeElement !== $('shiftRpm')) $('shiftRpm').value = S.shiftRpm;
   $('ladderBox').style.display = slot().mode === 'ladder' ? '' : 'none';
-  $('ladderShift').value = slot().ladderShift; $('ladderAfter').value = slot().ladderAfter;
+  for (const k of ['ladderShift', 'ladderAfter']) if (document.activeElement !== $(k)) $(k).value = slot()[k];
   $('otherSlot').textContent = S.slot === 'A' ? 'B' : 'A';
   refreshGears();
   const v = compute();
@@ -756,23 +761,186 @@ bindTip('rpm'); bindTip('time');
 function ghostOptions() {
   const opts = [];
   if (S.track === 'quarter' && RUNS.wrQuarter) opts.push(['wr', 'vs world record (5.796)']);
-  opts.push(['b', `vs Setup ${S.slot === 'A' ? 'B' : 'A'}`], ['none', 'Solo run']);
+  opts.push(['b', `vs Setup ${S.slot === 'A' ? 'B' : 'A'}`]);
+  if (S.track === 'quarter') opts.push(['tourn', `vs tournament opponent (${LEAGUE_NAME[tournLeague(compute())]} final)`]);
+  getSaved().forEach((b, i) => { if (b.mode === 'build' && b.build && b.build.car) opts.push([`saved:${i}`, `vs saved: ${b.name}`]); });
+  PRESETS.filter((p) => p.track === S.track && p.carId).forEach((p) => opts.push([`preset:${p.id}`, `vs ${p.title}`]));
+  opts.push(['none', 'Solo run']);
   return opts;
 }
+/** Simulate another build (a saved build or a preset) with your current driving settings, for the head-to-head. */
+let otherCache = { key: null, v: null };
+function otherRun(key) {
+  const ck = JSON.stringify([key, S.track, S.drive, S.units]);
+  if (otherCache.key === ck) return otherCache.v;
+  let label, carId, parts, boost = null, ride = 4, tune;
+  if (key.startsWith('saved:')) {
+    const b = getSaved()[+key.slice(6)]; if (!b || !b.build) return null;
+    label = b.name; carId = b.build.car; parts = b.build.parts; boost = b.build.boost; ride = b.build.ride ?? 4; tune = tuneOf(b.tune);
+  } else if (key.startsWith('preset:')) {
+    const p = PRESETS.find((x) => x.id === key.slice(7)); if (!p) return null;
+    label = p.title; carId = p.carId; parts = p.parts; boost = p.boost; tune = { ratios: p.tune.ratios.slice(), fd: p.tune.fd };
+  } else return null;
+  const car = findCar(carId); if (!car) return null;
+  const b = {};
+  for (const [s2, val] of Object.entries(parts || {})) { const id = Array.isArray(val) ? val[0] : val && val.id, nm = Array.isArray(val) ? val[1] : val && val.name; const part = findPart(s2, id, nm); if (part) b[s2] = part; }
+  const spec = PL.buildSpec(car, b); spec.rideHeight = +ride;
+  if (spec.turboPsiMax && boost != null) spec.boostMax = clamp(+boost + 3, 3, spec.turboPsiMax);
+  const c = PL.makeModelCar(spec), o = baseOpts(c);
+  let launchRpm = c.awd ? c.redline - 200 : c.redline - 300;
+  if (!c.awd && spec.launchControl && S.track !== 'top') { const lc = P.bestLaunch(c, tune, o); if (lc && lc.gain > 0.001) launchRpm = lc.rpm - 300; }
+  const res = P.simulate(c, tune, { ...o, launchRpm, trace: true });
+  const v = { label, carId, res, spec, cls: PL.classRating(spec), garageHp: PL.garageHp(spec), name: carName(car) };
+  otherCache = { key: ck, v }; return v;
+}
 function ghostKey() { const o = ghostOptions().map(([k]) => k); return o.includes(S.ghost) ? S.ghost : o[0]; }
-$('ghostSel').addEventListener('change', () => { S.ghost = $('ghostSel').value; save(); replay.reset(); });
+$('ghostSel').addEventListener('change', () => { S.ghost = $('ghostSel').value; save(); renderH2H(compute()); replay.reset(); });
 function renderRace() {
   const v = compute();
   $('ghostSel').innerHTML = ghostOptions().map(([k, t]) => `<option value="${k}">${t}</option>`).join(''); $('ghostSel').value = ghostKey();
   if (!v.ok) {
     $('raceResult').innerHTML = `<h2>Result</h2><div class="empty">Load a preset or pick a car in the <a href="#garage" data-go="garage">Garage</a>.</div>`;
-    $('shiftCard').innerHTML = ''; replay.reset(); chart('time'); return;
+    $('shiftCard').innerHTML = ''; renderTourn(v); renderRate(v); replay.reset(); chart('time'); return;
   }
   $('raceResult').innerHTML = `<h2>Predicted run <span class="right">${v.info ? clsIcon(PL.classLetter(v.info.cls), 'sm') + ' <span class="muted" style="font-size:12px">class ' + v.info.cls + '</span>' : ''}</span></h2>${kpis(v)}${launchHtml(v)}${warnings(v)}`;
   bindLc();
   $('shiftCard').innerHTML = runSheet(v);
+  renderTourn(v);
+  renderRate(v);
+  renderH2H(v);
   replay.reset();
   chart('time');
+}
+/* ---------------- head to head */
+function renderH2H(v) {
+  const card = $('h2hCard'), g = ghostKey();
+  if (!v.ok || g === 'none' || g === 'wr' || g === 'tourn') { card.hidden = true; return; }
+  let o;
+  if (g === 'b') o = { label: 'Setup ' + (S.slot === 'A' ? 'B' : 'A'), res: v.cmp, spec: v.info && v.info.spec, cls: v.info && v.info.cls, garageHp: v.info && v.info.garageHp, name: v.info ? carName(v.info.car) : '' };
+  else o = otherRun(g);
+  if (!o) { card.hidden = true; return; }
+  card.hidden = false;
+  const me = { label: 'You', res: v.res, spec: v.info && v.info.spec, cls: v.info && v.info.cls, garageHp: v.info && v.info.garageHp, name: v.info ? carName(v.info.car) : 'Custom car' };
+  const top = isTop();
+  const row = (k, a, b, better) => { const wa = better && a != null && b != null && better(a, b), wb = better && a != null && b != null && better(b, a);
+    return `<tr><td class="muted">${k}</td><td>${wa ? '<b>' + fmtv(a, k) + '</b>' : fmtv(a, k)}</td><td>${wb ? '<b>' + fmtv(b, k) + '</b>' : fmtv(b, k)}</td></tr>`; };
+  const fmtv = (x, k) => x == null ? '–' : typeof x === 'string' ? esc(x) : k === 'Time' ? f3(x) + ' s' : k === 'Trap' || k === 'Top speed' ? f1(spd(x)) + ' ' + uLbl() : k === 'Weight' ? f0(x) + ' lbs' : k === 'Power' ? f0(x) + ' hp' : f0(x);
+  const lo = (a, b) => a < b - 1e-9, hi = (a, b) => a > b + 1e-9;
+  const rows = [
+    row('Car', me.name, o.name), top ? row('Top speed', me.res.topMph, o.res.topMph, hi) : row('Time', me.res.et, o.res.et, lo),
+    top ? '' : row('Trap', me.res.trap, o.res.trap, hi), row('Class', me.cls, o.cls), row('Power', me.garageHp, o.garageHp, hi),
+    row('Weight', me.spec && me.spec.weight, o.spec && o.spec.weight, lo), row('Shifts', me.res.shifts.length, o.res.shifts.length), row('Finishes in', GEARS[me.res.finishedGear - 1], GEARS[o.res.finishedGear - 1]),
+  ].join('');
+  const d = top ? me.res.topMph - o.res.topMph : (o.res.et ?? 99) - (me.res.et ?? 99);
+  const verdict = Math.abs(d) < (top ? 0.05 : 0.0005) ? 'Dead heat.' : top ? `You're ${f1(Math.abs(spd(d)))} ${uLbl()} ${d > 0 ? 'faster' : 'slower'} at the top.` : `You ${d > 0 ? 'win' : 'lose'} by <b>${Math.abs(d).toFixed(3)} s</b>.`;
+  $('h2hBody').innerHTML = `<div class="verdict ${d > 0 ? 'good' : 'bad'}" style="margin-bottom:10px">${verdict} Same driving settings for both. Press Race to watch it.</div>
+    <table><thead><tr><th></th><th>You</th><th>${esc(o.label)}</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+/* ---------------- rate my run */
+['rateTime', 'rateTrap'].forEach((id) => $(id).addEventListener('input', () => { S.rate[id === 'rateTime' ? 'time' : 'trap'] = $(id).value; save(); renderRate(compute()); }));
+/** What each common mistake costs on this exact build (time and trap vs the clean run). */
+function mistakes(v) {
+  const base = { ...v.opts, launchRpm: v.launchRpm }, c = v.c, clean = v.res, hasNos = c.nos > 0;
+  const run = (o) => P.simulate(c, v.tune, { ...base, ...o });
+  const list = [];
+  const add = (name, fix, o, frames) => {
+    const r = o ? run(o) : null;
+    const dEt = r ? r.et - clean.et : frames / 30, dTrap = r ? spd(r.trap) - spd(clean.trap) : 0;
+    if (Number.isFinite(dEt)) list.push({ name, fix, dEt, dTrap });
+  };
+  add('Late off the line (3 frames)', 'Launch on the green: every frame late costs 0.033 s and the trap stays the same.', null, 3);
+  if (c.awd) add('Clutch launch on an AWD car', 'AWD can\'t warm its tires, so use the neutral launch: into N during the countdown, into 1st on the green.', { neutral: false, tireHeat: 86 / 180 });
+  else {
+    add('Cold tires (no burnout)', 'Burn out until the TIRE HEAT bar turns red, then let go.', { tireHeat: 86 / 180 });
+    add('Short burnout', 'Keep burning until the bar turns red; it cools into the green zone by the lights.', { tireHeat: 0.8 });
+  }
+  if (hasNos) {
+    add('Nitrous pressed at the green', 'Press nitrous about 1.7 s before the green so it\'s at full strength at launch.', { nosAt: 0 });
+    add('Nitrous 1 s into the run', 'Press nitrous during the countdown, not after launch.', { nosAt: 1 });
+  }
+  add('Launching at low revs', v.usingLC ? `Set launch control to ${f0(v.lc.rpm)} rpm and hold the throttle down while staged.` : 'Hold the throttle pinned while staged.', { launchRpm: Math.max(3000, c.redline - 3500) });
+  add('Shifting early (1,000 rpm short)', 'Shift at the limiter (or the frame before).', { shift: c.redline - 1000 });
+  add('Slow shifts', 'Shift as soon as you reach the limiter; sitting on it gives no drive.', { minShiftGap: 0.6 });
+  return list;
+}
+function renderRate(v) {
+  const body = $('rateBody');
+  // don't rewrite a box while it's being typed in: a number input reads "6." as "6", which would eat the period
+  for (const [id, k] of [['rateTime', 'time'], ['rateTrap', 'trap']]) { const el = $(id); if (document.activeElement !== el && el.value !== String(S.rate[k] ?? '')) el.value = S.rate[k] ?? ''; } $('rateTrapLbl').textContent = `Trap speed, ${uLbl()} (optional)`;
+  if (!v.ok || isTop()) { body.innerHTML = v.ok ? '<p class="note">Rate my run works on drag times. Switch to a drag track.</p>' : ''; return; }
+  const ms = mistakes(v);
+  const t = parseFloat(S.rate.time), trap = parseFloat(S.rate.trap), clean = v.res.et;
+  const table = `<table><thead><tr><th>Mistake</th><th>Costs</th><th>Trap</th></tr></thead><tbody>${ms.map((m) => `<tr><td>${m.name}</td><td>+${m.dEt.toFixed(3)} s</td><td>${Math.abs(m.dTrap) < 0.05 ? 'same' : (m.dTrap > 0 ? '+' : '−') + Math.abs(m.dTrap).toFixed(1)}</td></tr>`).join('')}</tbody></table>`;
+  if (!(t > 1)) { body.innerHTML = `<p class="note">Enter your real time for this build and tune. A clean run predicts <b>${f3(clean)} s</b>. Here's what the usual mistakes cost on this build:</p>${table}`; return; }
+  const gap = t - clean, trapDiff = trap > 0 ? trap - spd(v.res.trap) : null;
+  let verdict, cls = 'good';
+  if (gap < -0.03) { verdict = `<b>${(-gap).toFixed(3)} s quicker</b> than the model's clean run. Either you've got technique the model doesn't (please share the run!), or the build in the game differs from this one.`; }
+  else if (gap <= 0.03) verdict = `<b>A clean run.</b> Within ${Math.abs(gap).toFixed(3)} s of the model's best for this build.`;
+  else if (gap <= 0.08) { verdict = `<b>Good run</b>, ${gap.toFixed(3)} s off a clean one.`; cls = 'ok'; }
+  else { verdict = `<b>${gap.toFixed(3)} s off</b> a clean run (${f3(clean)} s). There's time to find.`; cls = 'bad'; }
+  let likely = '';
+  if (gap > 0.03) {
+    const late = Math.min(3, Math.max(1, Math.round(gap * 30))); // a real launch delay is a few frames at most
+    const scale = (m) => m.name.startsWith('Late off') ? { ...m, dEt: late / 30, name: `Late off the line (~${late} frame${late > 1 ? 's' : ''})` } : m;
+    const scored = ms.map(scale).map((m) => {
+      const tErr = (m.dEt - gap) / Math.max(0.03, gap * 0.35);
+      const pErr = trapDiff == null ? 0 : (m.dTrap - trapDiff) / 2;
+      return { ...m, score: tErr * tErr + pErr * pErr };
+    }).sort((a, b) => a.score - b.score).slice(0, 2);
+    likely = `<div class="sub2">Most likely</div>${scored.map((m) => `<div class="hint"><b>${m.name}</b> (about +${m.dEt.toFixed(3)} s${m.dTrap && Math.abs(m.dTrap) >= 0.05 ? `, trap ${m.dTrap > 0 ? '+' : '−'}${Math.abs(m.dTrap).toFixed(1)}` : ''}). ${m.fix}</div>`).join('')}
+      ${trapDiff == null ? '<p class="note">Add your trap speed to tell launch problems (same trap, slower time) from shifting and nitrous problems (lower trap).</p>' : ''}`;
+  }
+  body.innerHTML = `<div class="verdict ${cls}">${verdict}</div>${likely}<details style="margin-top:10px"><summary class="muted">What each mistake costs on this build</summary>${table}</details>
+    <div class="row" style="margin-top:12px;align-items:center"><button class="btn sm" id="submitRun"><svg><use href="#i-share"/></svg>Submit this run</button><span class="note" style="margin:0">Opens a GitHub issue with this build, tune and time filled in. Add a video or screenshot and it helps make the model better.</span></div>`;
+  $('submitRun').addEventListener('click', () => submitRun(v, t, trap));
+}
+/** Open a pre-filled run submission (GitHub issue form, .github/ISSUE_TEMPLATE/submit-run.yml). */
+function submitRun(v, t, trap) {
+  if (S.mode === 'build' && !v.info) { toast('Pick a car first'); return; }
+  const car = S.mode === 'build' ? carName(v.info.car) : 'Custom car';
+  const q = new URLSearchParams({
+    template: 'submit-run.yml',
+    title: `[Run] ${car} · ${t.toFixed(3)} s · ${P.TRACKS[S.track].label}`,
+    time: t.toFixed(3), trap: trap > 0 ? `${trap} ${uLbl()}` : '', track: P.TRACKS[S.track].label, car,
+    setup: setupLines(v).join('\n') + `\n\nModel's clean run: ${f3(v.res.et)} s`, share: shareUrl(),
+  });
+  window.open('https://github.com/upex-yes/PCR-Gear-Tuner/issues/new?' + q.toString(), '_blank', 'noopener');
+}
+/* ---------------- tournament odds */
+// tournament leagues by class: Light Cup A-D, Semi-Pro Kings F-R1, Pro League R2 and X
+const LEAGUE_NAME = { light: 'Light Cup', king: 'Semi-Pro Kings', pro: 'Pro League' };
+const LEAGUE_CLASSES = { light: 'A–D', king: 'F, S, R and R1', pro: 'R2 and X' };
+const leagueOfLetter = (L) => (['A', 'B', 'C', 'D'].includes(L) ? 'light' : ['F', 'S', 'R', 'R1'].includes(L) ? 'king' : ['R2', 'X'].includes(L) ? 'pro' : null);
+/** The league this car is allowed into (from its class), or the picked one when the class isn't known. */
+const tournLeague = (v) => (v && v.info && v.info.cls != null && leagueOfLetter(PL.classLetter(v.info.cls))) || S.tourn.league;
+const paintLeague = seg('tLeague', [['light', 'Light Cup'], ['king', 'Semi-Pro Kings'], ['pro', 'Pro League']], () => S.tourn.league, (v) => { S.tourn.league = v; if (typeof replay !== 'undefined') replay.reset(); });
+$('tSkill').addEventListener('change', () => { S.tourn.skill = +$('tSkill').value; update(); });
+const pct = (x) => `${Math.round(x * 100)}%`;
+function renderTourn(v) {
+  paintLeague(); $('tSkill').value = String(S.tourn.skill);
+  const body = $('tournBody');
+  if (!v.ok) { body.innerHTML = '<div class="empty">Load a car to see its odds.</div>'; return; }
+  if (S.track !== 'quarter') { body.innerHTML = '<p class="note">Tournaments are ¼ mile only. Switch the track to ¼ mile to see your odds.</p>'; return; }
+  const base = { ...v.opts, launchRpm: v.launchRpm };
+  const known = !!(v.info && v.info.cls != null), lg = tournLeague(v);
+  $('tLeagueField').hidden = known;
+  const odds = (tune, et) => P.tournamentOdds(v.c, tune, base, et, { league: lg, sigma: +S.tourn.skill, samples: 300 });
+  const o = odds(v.tune, v.res.et);
+  const zeroed = (v.tune.ratios[5] || 0) < 0.05;
+  const alt = zeroed ? { ...v.tune, ratios: [...v.tune.ratios.slice(0, 5), +(v.tune.ratios[4] * 0.85).toFixed(2)] } : { ...v.tune, ratios: [...v.tune.ratios.slice(0, 5), 0] };
+  const oa = odds(alt, P.simulate(v.c, alt, base).et);
+  const rows = o.rounds.map((r) => `<tr><td>${r.name}</td><td>${f3(r.oppMedian)} <span class="muted">(${f3(r.oppBest)}–${f3(r.oppWorst)})</span></td><td><b>${pct(r.win)}</b></td></tr>`).join('');
+  const diff = oa.champion - o.champion;
+  const altLine = zeroed
+    ? `This tune has a zeroed 6th (a glitch tune). With a normal 6th instead: <b>${pct(oa.champion)}</b> to win it all (${diff >= 0 ? '+' : ''}${Math.round(diff * 100)} points).`
+    : `With 6th set to 0 (the glitch tune): <b>${pct(oa.champion)}</b> to win it all (${diff >= 0 ? '+' : ''}${Math.round(diff * 100)} points).${diff > 0.02 ? ' <button class="btn sm" id="tGlitch">Zero 6th</button>' : ''}`;
+  const where = known ? `<p class="note" style="margin-top:0">Class ${v.info.cls} (${PL.classLetter(v.info.cls)}) races in the <b>${LEAGUE_NAME[lg]}</b>, for classes ${LEAGUE_CLASSES[lg]}.</p>` : `<p class="note" style="margin-top:0">${LEAGUE_NAME[lg]} is for classes ${LEAGUE_CLASSES[lg]}.</p>`;
+  body.innerHTML = `${where}<table><thead><tr><th>Round</th><th>Opponent's time</th><th>You win</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="kpi" style="margin-top:10px"><span class="muted">Win the whole tournament</span> <b style="font-size:22px">${pct(o.champion)}</b> <span class="muted">· your time ${f3(v.res.et)} s</span></div>
+    <p class="note">${altLine}</p>
+    ${v.c.awd ? '<p class="note" style="color:var(--warn,#f5b041)">AWD: these odds assume the opponent launches like a 2WD car. Only 2WD opponents have been measured so far, and an AWD copy may launch weaker, so your real odds could be better.</p>' : ''}
+    <p class="note">The opponent is a copy of your car and tune with a random power roll each round, measured in real tournament rounds. Its time counts from its own launch, two frames after the green, so it effectively starts 0.067 s ahead.</p>`;
+  const gb = $('tGlitch'); if (gb) gb.addEventListener('click', () => { slot().ratios[5] = 0; slot().mode = 'manual'; update(); toast('6th gear zeroed: the opponent gets a dead top gear'); });
 }
 /** Step-by-step instructions for driving this exact run. */
 function runSheet(v) {
@@ -808,6 +976,14 @@ const replay = (() => {
       while (frames[frames.length - 1].t < 5.796) { const l = frames[frames.length - 1]; frames.push({ t: l.t + 1 / 30, x: l.x + 217 / 2, mph: 217 }); }
       ghost = { label: 'World record', id: 140, frames, et: 5.796 };
     } else if (g === 'b') ghost = { label: 'Setup ' + (S.slot === 'A' ? 'B' : 'A'), id: me.id, frames: [{ t: 0, x: START, mph: 0 }].concat(v.cmp.trace.map((p) => ({ t: p.t, x: p.x, mph: p.mph }))), et: v.cmp.et };
+    else if (g === 'tourn') {
+      // the league's final-round opponent at a typical power roll; it launches 2 frames after the green and its clock starts then
+      const [lo, hi] = P.LEAGUES[tournLeague(v)][2];
+      const r = P.simulateOpponent(v.c, v.tune, { ...v.opts, launchRpm: v.launchRpm }, { roll: (lo + hi) / 2, shiftDelay: 1, kick: 0.94, trace: true });
+      const D = 2 / 30;
+      ghost = { label: 'Tournament opponent', id: me.id, frames: [{ t: 0, x: START, mph: 0 }, { t: D, x: START, mph: 0 }].concat(r.trace.map((p) => ({ t: p.t + D, x: p.x, mph: p.mph }))), et: r.et };
+    }
+    else if (g.startsWith('saved:') || g.startsWith('preset:')) { const o = otherRun(g); if (o) ghost = { label: o.label, id: o.carId, frames: [{ t: 0, x: START, mph: 0 }].concat(o.res.trace.map((p) => ({ t: p.t, x: p.x, mph: p.mph }))), et: o.res.et }; }
     const units = P.TRACKS[S.track].units;
     const end = Math.max(me.frames[me.frames.length - 1].t, ghost ? ghost.frames[ghost.frames.length - 1].t : 0);
     return { me, ghost, units: Number.isFinite(units) ? units : null, end, top: isTop() };
@@ -889,29 +1065,90 @@ $('playBtn').addEventListener('click', () => replay.play());
 new ResizeObserver(() => replay.draw()).observe($('replay'));
 
 /* ================================================================ share / export */
+function shareUrl() {
+  const o = { v: 4, mode: S.mode, build: S.mode === 'build' ? S.build : undefined, manual: S.mode === 'manual' ? S.manual : undefined, tune: { ratios: slot().ratios, fd: slot().fd }, track: S.track, drive: S.drive, shiftMode: S.shiftMode, shiftRpm: S.shiftRpm };
+  return location.origin + location.pathname + '#s=' + b64(o);
+}
 async function share() {
   const v = compute();
   if (S.mode === 'build' && !v.info) { toast('Pick a car first'); return; }
-  const o = { v: 4, mode: S.mode, build: S.mode === 'build' ? S.build : undefined, manual: S.mode === 'manual' ? S.manual : undefined, tune: { ratios: slot().ratios, fd: slot().fd }, track: S.track, drive: S.drive, shiftMode: S.shiftMode, shiftRpm: S.shiftRpm };
-  const url = location.origin + location.pathname + '#s=' + b64(o);
+  const url = shareUrl();
   try { if (navigator.share && matchMedia('(pointer:coarse)').matches) { await navigator.share({ title: 'PCR build', url }); return; } await navigator.clipboard.writeText(url); toast('Link copied'); }
   catch (e) { prompt('Copy this link:', url); }
 }
 $('shareBtn').addEventListener('click', share);
-$('exportBtn').addEventListener('click', () => {
-  const v = compute(); if (!v.ok) { toast('Nothing to export yet'); return; }
-  const L = ['PCR Tuner — build & tune', new Date().toLocaleString(), ''];
+/* ---------------- share card (PNG) */
+const loadImg = (src) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+async function makeCard() {
+  const v = compute(); if (!v.ok) { toast('Load a car first'); return null; }
+  const W = 1200, H = 675, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d'); x.imageSmoothingEnabled = false;
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1b2540'); g.addColorStop(0.55, '#121a2c'); g.addColorStop(0.551, '#0d1220'); g.addColorStop(1, '#0b0f19');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const font = (w, sz) => `${w} ${sz}px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif`;
+  const txt = (t, X, Y, f, c = '#e8edf7', align = 'left') => { x.font = f; x.fillStyle = c; x.textAlign = align; x.fillText(t, X, Y); };
+  // header
+  txt('PCR Tuner', 48, 64, font(800, 30), '#ff7a3d'); txt('Pixel Car Racer, by the numbers', 210, 64, font(500, 18), '#8b97ad');
+  const info = v.info, car = info ? info.car : null;
+  txt(car ? carName(car) : 'Custom car', 48, 118, font(800, 44));
+  const L = info ? PL.classLetter(info.cls) : null;
+  if (L) { const ci = await loadImg(`assets/class/${L}.png`); if (ci) x.drawImage(ci, 48, 136, 36, 36); txt(`Class ${info.cls} · ${f0(info.garageHp)} hp · ${f0(info.spec.weight)} lbs`, 94, 162, font(600, 20), '#b8c2d6'); }
+  // car sprite, pixel-scaled
+  if (car) { const im = await loadImg(sprite(car.id)); if (im) { const sc = Math.floor(Math.min(520 / im.width, 210 / im.height)); x.drawImage(im, 48, 360 - im.height * sc, im.width * sc, im.height * sc); } }
+  // result
+  const top = isTop();
+  txt(top ? f1(spd(v.res.topMph)) : f3(v.res.et), 640, 150, font(800, 72), '#ffb547');
+  txt(top ? uLbl() + ' top speed' : `s · ${f1(spd(v.res.trap))} ${uLbl()} · ${P.TRACKS[S.track].label}`, 640, 186, font(600, 22), '#b8c2d6');
+  txt('predicted by the PCR Tuner race model', 640, 214, font(500, 16), '#8b97ad');
+  // tune
+  const t = v.tune; let y = 270;
+  txt('TUNE', 640, y, font(800, 15), '#8b97ad');
+  t.ratios.forEach((r, i) => { const cx = 640 + i * 88; txt(GEARS[i], cx, y + 30, font(600, 15), '#8b97ad'); txt(r ? r.toFixed(2) : '0', cx, y + 60, font(800, 28)); });
+  txt(`Final drive ${(+t.fd).toFixed(2)}`, 640, y + 98, font(700, 20));
+  const lc = v.usingLC ? `Launch control ${f0(v.lc.rpm)} rpm` : v.c.awd ? 'Neutral launch (AWD)' : `Launch ~${f0(v.launchRpm)} rpm`;
+  const nos = v.c.nos > 0 && S.drive.nosAt > -90 ? ` · nitrous ${S.drive.nosAt < 0 ? -S.drive.nosAt + ' s before the green' : 'at launch'}` : '';
+  txt(lc + nos, 640, y + 128, font(500, 17), '#b8c2d6');
+  // parts
+  if (info) {
+    txt('PARTS', 48, 410, font(800, 15), '#8b97ad');
+    const SHORT = { turbo: 'Turbo', intercooler: 'Intercooler', nos: 'Nitrous' };
+    const ps = SLOTS.map(([s2, lbl]) => [SHORT[s2] || lbl, info.b[s2] ? info.b[s2].name : null]).filter(([, n]) => n);
+    ps.slice(0, 8).forEach(([lbl, n], i) => { const cx = 48 + (i % 2) * 540, cy = 444 + Math.floor(i / 2) * 34; txt(lbl, cx, cy, font(600, 15), '#8b97ad'); txt(n, cx + 150, cy, font(700, 18)); });
+  }
+  // footer
+  x.fillStyle = '#ffffff12'; x.fillRect(0, H - 56, W, 56);
+  txt('upex-yes.github.io/PCR-Gear-Tuner', 48, H - 21, font(700, 20), '#ff7a3d');
+  txt('Physics measured in the real game · not affiliated with Studio Furukawa', W - 48, H - 21, font(500, 15), '#8b97ad', 'right');
+  return cv;
+}
+$('cardBtn').addEventListener('click', async () => {
+  const cv = await makeCard(); if (!cv) return;
+  const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
+  const name = `pcr-tune-${(compute().info ? carName(compute().info.car) : 'car').replace(/[^a-z0-9]+/gi, '-').toLowerCase()}.png`;
+  const file = new File([blob], name, { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'PCR Tuner build' }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('Card saved');
+});
+/** The build, tune and predicted run as plain text (Export .txt and run submissions). */
+function setupLines(v) {
+  const L = [];
   if (S.mode === 'build') {
     const { car, b, spec, cls, garageHp } = v.info;
     L.push(`Car: ${carName(car)} (#${car.id}, ${carSub(car)})`);
     for (const [s, label, none] of SLOTS) L.push(`${(label + ':').padEnd(22)} ${b[s] ? `${b[s].name} (${statOf(s, b[s])})` : none}`);
     if (spec.turboPsiMax) L.push(`${'Boost:'.padEnd(22)} ${shownPsi(spec.boostMax)} psi (as shown)`);
-    L.push(`${'Ride height:'.padEnd(22)} ${S.build.ride >= 4 ? 'maxed' : 'stock'}`, `Garage HP ${f0(garageHp)} · Class ${cls} · ${f0(spec.weight)} lbs · Rev limiter ${f0(spec.redline)}`);
+    L.push(`${'Suspension:'.padEnd(22)} ${S.build.ride >= 4 ? 'VX Slams or Bags, lowered −4.5 in' : 'stock springs'}`, `Garage HP ${f0(garageHp)} · Class ${cls} · ${f0(spec.weight)} lbs · Rev limiter ${f0(spec.redline)}`);
   } else { const m = S.manual; L.push(`Custom car: ${f0(m.peakHp)} hp dyno, ${f0(m.redline)} rpm, ${f0(m.weight)} lbs, ${m.boost} psi, grip ${m.grip}, nitrous ${m.nos}`); }
   L.push('', `Gears: ${v.tune.ratios.map(f2).join(' / ')}`, `Final drive: ${f2(v.tune.fd)}`, '');
   L.push(`${P.TRACKS[S.track].label}: ${isTop() ? f1(spd(v.res.topMph)) + ' ' + uLbl() : f3(v.res.et) + ' s at ' + f1(spd(v.res.trap)) + ' ' + uLbl()}`);
   if (v.usingLC) L.push(`Launch control: ${f0(v.lc.rpm)} rpm`);
   v.res.shifts.forEach((s) => L.push(`Shift ${s.from}→${s.from + 1}: ${f0(spd(s.mph))} ${uLbl()}, ${f0(s.rpm)} rpm, ${f2(s.t)} s`));
+  return L;
+}
+$('exportBtn').addEventListener('click', () => {
+  const v = compute(); if (!v.ok) { toast('Nothing to export yet'); return; }
+  const L = ['PCR Tuner — build & tune', new Date().toLocaleString(), '', ...setupLines(v)];
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\n')], { type: 'text/plain' }));
   a.download = `PCR_${S.mode === 'build' && v.info ? 'car' + v.info.car.id : 'custom'}_${S.track}.txt`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
@@ -958,4 +1195,72 @@ buildGears();
 boxes.forEach((b) => b.refresh());
 go(start || (S.build.car != null || S.mode === 'manual' ? S.view || 'garage' : 'presets'), { noScroll: true });
 if (!localStorage.getItem(SEEN)) { try { localStorage.setItem(SEEN, '1'); } catch (e) {} setTimeout(() => $('helpDlg').showModal(), 500); }
+
+// tune page copy of "Take it with you"
+[['shareBtnT', 'shareBtn'], ['saveBtnT', 'saveBtn2'], ['cardBtnT', 'cardBtn'], ['exportBtnT', 'exportBtn']].forEach(([a, b]) => { const el = $(a); if (el) el.addEventListener('click', () => $(b).click()); });
+
+/* ================================================================ guide viewer (renders the docs' Markdown in a popup) */
+function mdInline(t) {
+  return esc(t)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, txt, href) => `<a href="${href}">${txt}</a>`);
+}
+function mdToHtml(src) {
+  const L = src.replace(/\r/g, '').split('\n'), out = []; let i = 0;
+  const isTable = (k) => /^\s*\|.*\|\s*$/.test(L[k] || '') && /^\s*\|?\s*:?-{2,}/.test(L[k + 1] || '');
+  while (i < L.length) {
+    const l = L[i];
+    if (/^```/.test(l)) { const buf = []; i++; while (i < L.length && !/^```/.test(L[i])) buf.push(esc(L[i++])); i++; out.push(`<pre><code>${buf.join('\n')}</code></pre>`); continue; }
+    const h = l.match(/^(#{1,4})\s+(.*)/); if (h) { out.push(`<h${h[1].length}>${mdInline(h[2])}</h${h[1].length}>`); i++; continue; }
+    if (/^\s*(-{3,}|\*{3,})\s*$/.test(l)) { out.push('<hr>'); i++; continue; }
+    if (isTable(i)) {
+      const row = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map((c) => mdInline(c.trim()));
+      const head = row(L[i]); i += 2; const body = [];
+      while (i < L.length && /^\s*\|/.test(L[i])) body.push(row(L[i++]));
+      out.push(`<table><thead><tr>${head.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`); continue;
+    }
+    if (/^\s*([-*+]|\d+\.)\s+/.test(l)) {
+      const ordered = /^\s*\d+\./.test(l), items = [];
+      while (i < L.length && /^\s*([-*+]|\d+\.)\s+/.test(L[i])) {
+        let it = L[i++].replace(/^\s*([-*+]|\d+\.)\s+/, '');
+        while (i < L.length && /^\s{2,}\S/.test(L[i]) && !/^\s*([-*+]|\d+\.)\s+/.test(L[i])) it += ' ' + L[i++].trim();
+        items.push(`<li>${mdInline(it)}</li>`);
+      }
+      out.push(ordered ? `<ol>${items.join('')}</ol>` : `<ul>${items.join('')}</ul>`); continue;
+    }
+    if (/^>\s?/.test(l)) { const buf = []; while (i < L.length && /^>\s?/.test(L[i])) buf.push(L[i++].replace(/^>\s?/, '')); out.push(`<blockquote>${mdInline(buf.join(' '))}</blockquote>`); continue; }
+    if (!l.trim()) { i++; continue; }
+    const buf = [l]; i++;
+    while (i < L.length && L[i].trim() && !/^(#{1,4}\s|```|>|\s*([-*+]|\d+\.)\s+|\s*\|)/.test(L[i])) buf.push(L[i++]);
+    out.push(`<p>${mdInline(buf.join(' '))}</p>`);
+  }
+  return out.join('\n');
+}
+const docCache = {};
+async function openDoc(path) {
+  const dlg = $('docDlg'), body = $('docBody');
+  $('docTabs').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.doc === path)));
+  $('docTabs').style.display = /TECHNIQUE/.test(path) ? '' : 'none';
+  if (!dlg.open) dlg.showModal();
+  body.innerHTML = '<p class="note">Loading…</p>';
+  try {
+    if (!docCache[path]) { const r = await fetch(path); if (!r.ok) throw new Error(r.status); docCache[path] = await r.text(); }
+    body.innerHTML = mdToHtml(docCache[path]); body.scrollTop = 0; body.dataset.base = path.replace(/[^/]*$/, '');
+  } catch (e) { body.innerHTML = `<p class="note">Couldn't load the guide here. <a href="${esc(path)}" target="_blank" rel="noopener">Open it directly</a>.</p>`; }
+}
+// any link to a docs Markdown file opens in the viewer; links inside a doc resolve relative to it
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href]'); if (!a) return;
+  const raw = a.getAttribute('href'); if (/^(https?:|mailto:|#)/.test(raw)) return;
+  const inDoc = a.closest('#docBody');
+  const path = inDoc ? (inDoc.dataset.base || '') + raw.replace(/^\.\//, '') : raw;
+  const clean = path.split('#')[0];
+  if (/\.md$/i.test(clean) && /^docs\//.test(clean)) { e.preventDefault(); openDoc(clean); }
+  else if (inDoc) { e.preventDefault(); window.open(path, '_blank', 'noopener'); }
+});
+$('docTabs').addEventListener('click', (e) => { const b = e.target.closest('button[data-doc]'); if (b) openDoc(b.dataset.doc); });
+$('docClose').addEventListener('click', () => $('docDlg').close());
+$('docDlg').addEventListener('click', (e) => { if (e.target === $('docDlg')) $('docDlg').close(); });
 })();

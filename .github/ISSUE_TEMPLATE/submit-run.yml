@@ -1,0 +1,81 @@
+name: Submit a run
+description: Share a real run (time, build and tune) so it can be added to the community presets and used to check the race model.
+title: "[Run] "
+labels: ["run submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing! The easiest way to fill this in is from the app: load your build, enter your time under **Rate my run** on the Race page and press **Submit this run**. Everything below except the proof gets filled in for you.
+  - type: input
+    id: time
+    attributes:
+      label: Time (seconds, as the game shows it)
+      placeholder: "6.123"
+    validations:
+      required: true
+  - type: input
+    id: trap
+    attributes:
+      label: Trap / top speed (optional)
+      placeholder: "214 mph"
+  - type: input
+    id: track
+    attributes:
+      label: Track
+      placeholder: "¼ mile"
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: Car
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Build and tune
+      description: Parts, boost, ride height, gear ratios, final drive, launch control. The app fills this in.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: share
+    attributes:
+      label: App link for this setup (optional)
+      description: The app's share link opens this exact car, parts and tune.
+  - type: input
+    id: proof
+    attributes:
+      label: Video or screenshot of the run
+      description: A link to a clip (YouTube, Streamable, Discord) or a screenshot of the results screen.
+    validations:
+      required: true
+  - type: dropdown
+    id: launch
+    attributes:
+      label: How did you launch?
+      options:
+        - Clutch launch (clutch in during the countdown, drop it on the green)
+        - Neutral drop
+        - Launch control off the gas, no clutch
+        - Not sure
+  - type: dropdown
+    id: glitch
+    attributes:
+      label: Glitch tune (zeroed 6th)?
+      options:
+        - "No"
+        - "Yes"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Technique, staging tricks, tire heat, nitrous timing, or whether you'd like your name credited differently.
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - label: It's OK to add this run to the app's community presets, credited to my GitHub or Discord name.

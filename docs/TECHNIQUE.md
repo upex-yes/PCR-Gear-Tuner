@@ -104,42 +104,51 @@ On the launch frame the car gets the kick and nothing else: **[code, runs]**
 
 ## 5. Building the car
 
-- **Ride height maxed.** Ride height raises the aero ceiling (top speed) and adds up to +8 class. The world-record car runs it maxed: class 1158 and a 266 mph garage speed, both matched exactly by the model at maximum ride height. **[code, runs]**
-- **Weight under 2,500 lbs gains nothing more.** The weight bonus caps at 1.2× there. **[code]**
+- **Fit VX Slams or VX Bags and lower the car to about −4.5 in.** Two separate effects: **[code, runs, community]**
+  - **Class:** +8 comes from the suspension *part*. The class uses how far the part can drop the car (5 in for Slams, 5.5 for Bags), capped at 4 in, so either gives the full +8 and stock springs give 0. **Moving the ride-height slider doesn't change class at all** (checked in the game).
+  - **Top speed:** the slider raises the aero ceiling as you lower the car, up to 4 in. **Lower than −4.5 in, the car scrapes and slows down.**
+  - The world-record car's class 1158 and 266 mph garage speed are both matched this way.
+- **Weight under about 2,140 lbs gains nothing more.** The weight factor, `clamp(3000 / weight × 0.5 + 0.5, 0.5, 1.2)`, reaches its 1.2× cap at 2,143 lbs. **[code]**
 - **Tires don't change launch grip.** Races use the car's base grip; tire grip only raises the garage stat and the class. **[code]**
 - **The engine's listed weight is never added.** Swapping in a big engine costs nothing in weight. **[code]**
 - **Heavy intakes need a supercharger or a gem turbo.** Any intake weighing 14 lbs or more (all the scoops and barrels) only fits with a part of 55 lbs or less in the turbo slot: the superchargers and the 20 lb Reddy gem turbos (T60D Diamond, T60E Black Gem, T60AD Ruby). The game greys out the equip button otherwise. **[code, confirmed by the community max-parts list]**
 - **Big turbos (100 lbs or more) lag** below about 4,700 RPM. Superchargers and small turbos don't. **[code]**
 - **Boost is shown as psi − 3.** "31 psi" in the garage is 34 internally. **[code, verified on the dyno]**
-- **Front-wheel drive isn't a handicap.** The ¼-mile record is a front-wheel-drive Peugeot 205 GTI, and the planner's best ¼-mile build is the same car. **[runs, model]**
+- **Front-wheel drive isn't a handicap.** The ¼-mile record is a front-wheel-drive Peugeot 205 GTI, and the planner's best 205 build is within about 0.01 s of its best ¼-mile build overall (a Karmann Ghia). **[runs, model]**
 - The build planner searches every car and part for your track, budget and class.
 
 ---
 
 ## 6. Tournaments
 
-Tournaments are always **¼ mile**. They don't race you against a fixed opponent. **The opponent is built from your own car.** **[code]**
+Tournaments are always **¼ mile**, and **your class decides which one you can enter**: **Light Cup** is for classes A–D, **Semi-Pro Kings** for F, S, R and R1, and **Pro League** for R2 and X. They don't race you against a fixed opponent. **The opponent is built from your own car.** **[code]**
 
 ### What the opponent copies from you
-| Copied | Not copied |
+| Copied | Different |
 |---|---|
-| Engine and bolt-on HP | Your wheelspin: **the opponent has perfect traction** |
-| Boost, turbo type, nitrous | Your shifting: it shifts 500 RPM before your limiter, with random delays |
-| Rev limiter, displacement, weight | Your exact gearing: it copies your ratios with **different limits** (below) |
+| Engine and bolt-on HP | Power × (1 + a random roll each round) |
+| Boost, turbo type, nitrous | Its launch: its own random burnout sets its kick (88–100%) |
+| Rev limiter, displacement, weight | Shifting: once RPM sits at your limiter − 500 for a rolled 0–3 frames, and **instantly** (no lost frame) |
+| Grip and wheelspin in 1st | From 2nd gear up it skips one of the wheelspin penalties |
+| Gearing | Same ratios, but with **different limits** (below) |
+
+Measured in real Pro tournament rounds with every frame of the opponent logged: **[runs]**
+- **Its time is counted from its own launch, two frames after the green.** You're timed from the green. So it effectively starts **0.067 s ahead**, and you can cross the line first and still lose. That happened in our test final: 6.361 against its 6.312 on the board, though it physically crossed later.
+- It hits nitrous before the green too (about 246 of a 250 shot at launch).
 
 ### The power roll
 Each round, the opponent's power is multiplied by `1 + r`, with r rolled once per round: **[code]**
 
 | Tournament | Quarterfinal | Semifinal | Final |
 |---|---|---|---|
-| Light | −30% to 0% | −25% to +1% | −20% to +2% |
-| King | −25% to −5% | −15% to 0% | −9% to +2% |
-| Pro | −19% to −9% | −10% to 0% | −6% to +3% |
+| Light Cup (A–D) | −30% to 0% | −25% to +1% | −20% to +2% |
+| Semi-Pro Kings (F–R1) | −25% to −5% | −15% to 0% | −9% to +2% |
+| Pro League (R2, X) | −19% to −9% | −10% to 0% | −6% to +3% |
 
-Early rounds are easy, but **a Pro final can give the opponent 3% more power than you.**
+Early rounds are easy, but **a Pro League final can give the opponent 3% more power than you.**
 
 ### Why a fast car can still lose
-Your car is quick partly because you launch it well. The opponent has **the same power and weight with no wheelspin at all**, so your launch losses are exactly what it doesn't have. A car that runs 6.0 s for you can still lose to a copy of itself. Gearing for your own launch doesn't help here; gearing against the opponent does.
+The opponent is your own car with instant shifts and a 0.067 s head start on the clock. Late rounds can give it more power than you. A car that runs 6.36 s for you can lose a Pro League final to a copy of itself running 6.31. The tuner's **Tournament odds** card (on the Race page) simulates every round for your exact build and tune.
 
 ### How the opponent's gearing differs
 The opponent copies your ratios and FD, but clamps them: **[code]**
@@ -159,7 +168,7 @@ The opponent copies your ratios and FD, but clamps them: **[code]**
 ### Glitch tunes: how they work
 A "glitch tune" sets **6th gear to (nearly) zero**:
 - **You** finish the ¼ mile in 5th and never touch 6th.
-- **The opponent's** 6th is clamped up to an effective 0.25, which is far too tall. When it shifts into 6th (500 RPM before the limiter in 5th), RPM collapses and it stops accelerating.
+- **The opponent's** 6th is clamped up to an effective 0.25, which is far too tall. When it shifts into 6th (500 RPM before the limiter in 5th), RPM collapses to about 3,000 and it stops accelerating. It drops back to 5th about 20 frames later. **[runs]**
 - The same idea works with the final drive. Set it under 2 and the opponent's is raised to 2, making all its gears shorter. It reaches the limiter, and its dead 6th, sooner.
 
 The documented "5.8 tune" for the Karmann Ghia (2.95 / 2.32 / 1.91 / 1.58 / 1.34 / **0**, FD 2.10) has exactly this zeroed 6th.
@@ -169,7 +178,7 @@ To build one:
 2. Set 6th to the minimum.
 3. Check in the tuner that you finish in 5th: the result card shows "Finishes in".
 
-These rules are read from the code but not yet timed in a real tournament. If you try one, the round-by-round results would be worth sharing.
+In our logged Pro rounds with a zeroed 6th, the opponent shifted into the dead gear just before the line. A glitch tune helps most when your gearing makes the opponent reach the 5th-gear limiter well before the finish. The Tournament odds card shows the difference for your tune. **[runs, model]**
 
 ---
 
@@ -182,9 +191,9 @@ These rules are read from the code but not yet timed in a real tournament. If yo
 
 ## 8. From the community
 
-Tips and setups from the official PCR Discord tuning forum. The tunes themselves are one-click presets in the app's **Proven tunes** tab, credited to their authors (Cruiser, Sadderslit, mowonkey, Leto, fomahaultcoredemshau and others).
+Tips and setups from the official PCR Discord tuning forum. The tunes themselves are one-click presets in the app's **Community** tab (the ones with posted times are also under **Proven tunes**), credited to their authors: Cruiser, Sadderslit, mowonkey, Leto, Jort Utility Vehicle, TheLostKingStig, lopniTag, mr._.jr0822, fomahaultcoredemshau and others.
 
-- **The max-parts list** (forum pinned): Reddy T60D (Diamond) turbo, PR X Black intercooler, Hilborn Scoop, VX Concept X pistons, Short Pipe (Hood) exhaust, Demon 250 Shot, SF Type R +VX FLUX ECU, Advan Dragster tires, VX Slams suspension at −4.5 in. Every max-parts tune in the app reproduces the class shown in its author's screenshot. The 20 lb **Diamond turbo takes the Hilborn Scoop**, which confirms the game's intake rule (heavy intakes need a turbo-slot part of 55 lbs or less).
+- **The max-parts list** (forum pinned): Reddy T60D (Diamond) turbo, PR X Black intercooler, Hilborn Scoop, VX Concept X pistons, Short Pipe (Hood) exhaust, Demon 250 Shot, SF Type R +VX FLUX ECU, Advan Dragster tires, VX Slams suspension at −4.5 in. Every max-parts tune in the app matches the class in its author's screenshot to within a couple of points; the difference is the suspension part, which varies between players. The 20 lb **Diamond turbo takes the Hilborn Scoop**, which confirms the game's intake rule (heavy intakes need a turbo-slot part of 55 lbs or less).
 - **When to swap engines** (forum flowchart): for a ¼ mile, FWD and RWD cars take the **LT5**. For ½ and 1 mile, and for AWD cars, the **F1X**. Don't swap the Hellcat Charger, C7 Corvette, HSV/Chevy SS, Ford GT or LFA (¼ mile), or the R8, RS6, RS7 and R35 (AWD).
 - **Launch control at peak torque + 300 rpm** (mowonkey). The app's launch-control number is usually close to that.
 - **Neutral launch:** stage in neutral and shift into 1st on the green. Several of the best tunes say "launch in neutral".

@@ -409,10 +409,10 @@
    "launch": "auto"
   },
   "result": {
-   "et": 5.983627538924684,
-   "trap": 213.75860184179618,
-   "top": 213.90790356576525,
-   "finishedGear": 6,
+   "et": 5.983024841029082,
+   "trap": 214.88135040209548,
+   "top": 214.88135040209548,
+   "finishedGear": 5,
    "cls": 1122,
    "letter": "X",
    "garageHp": 3554,
@@ -827,16 +827,98 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.256319211230641,
-   "trap": 207.93022767648708,
-   "top": 208.0730899923438,
-   "finishedGear": 6,
+   "et": 6.254273582850977,
+   "trap": 208.5784883222452,
+   "top": 208.80441143714685,
+   "finishedGear": 5,
    "cls": 1062,
    "letter": "X",
    "garageHp": 3191,
    "weight": 3703,
    "cost": 17360666,
    "launchRpm": 9200
+  }
+ },
+ {
+  "id": "c-nismo-leto",
+  "cat": "record",
+  "title": "GT-R R35 Nismo · Leto's universal AWD tune",
+  "sub": "6.154 s real · PCR Discord",
+  "note": "AWD, neutral launch with nitrous. Leto's universal AWD tune: also works for the 1JZ, 2JZ, RB26, VR38, F1X and the stock-engine Audi R8 with the final drive adjusted. Time is Leto's PB in the stock-engine Nismo.",
+  "verified": true,
+  "real": {
+   "et": 6.154,
+   "trap": null,
+   "approx": false,
+   "src": "Leto's run"
+  },
+  "credit": {
+   "name": "Leto",
+   "src": "PCR Discord tuning forum"
+  },
+  "carId": 95,
+  "carName": "Nissan GTR R35 Nismo",
+  "parts": {
+   "turbo": [
+    27,
+    "Reddy T60D (Diamond)"
+   ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "intake": [
+    12,
+    "HILBORN SCOOP"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.53,
+    2.72,
+    2.15,
+    1.76,
+    1.49,
+    1.29
+   ],
+   "fd": 2.58
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.215326047110237,
+   "trap": 208.55794445604843,
+   "top": 208.55794445604843,
+   "finishedGear": 6,
+   "cls": 1074,
+   "letter": "X",
+   "garageHp": 3191,
+   "weight": 3983,
+   "cost": 17360666,
+   "launchRpm": 9000
   }
  },
  {
@@ -991,9 +1073,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.303811106226794,
-   "trap": 204.07256535676,
-   "top": 204.2340714600464,
+   "et": 6.303716505513776,
+   "trap": 204.59363132603653,
+   "top": 204.59363132603653,
    "finishedGear": 5,
    "cls": 1004,
    "letter": "X",
@@ -1001,6 +1083,88 @@
    "weight": 3628,
    "cost": 17360666,
    "launchRpm": 9150
+  }
+ },
+ {
+  "id": "c-m5-neutral",
+  "cat": "record",
+  "title": "BMW M5 F90 · neutral-launch tune",
+  "sub": "6.244 s real · PCR Discord",
+  "note": "AWD, launch in neutral. A 6-gear alternative to Sadderslit's 5-gear M5 tune.",
+  "verified": true,
+  "real": {
+   "et": 6.244,
+   "trap": 209,
+   "approx": false,
+   "src": "mr._.jr0822's run"
+  },
+  "credit": {
+   "name": "mr._.jr0822",
+   "src": "PCR Discord tuning forum"
+  },
+  "carId": 121,
+  "carName": "BMW M5 F90",
+  "parts": {
+   "turbo": [
+    27,
+    "Reddy T60D (Diamond)"
+   ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "intake": [
+    12,
+    "HILBORN SCOOP"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    1.76,
+    1.38,
+    1.14,
+    0.98,
+    0.86,
+    0.77
+   ],
+   "fd": 4.2
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.2964252051012615,
+   "trap": 211.56946163711143,
+   "top": 212.0520926230269,
+   "finishedGear": 6,
+   "cls": 1062,
+   "letter": "X",
+   "garageHp": 3191,
+   "weight": 3703,
+   "cost": 17360666,
+   "launchRpm": 9600
   }
  },
  {
@@ -1073,10 +1237,10 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.369518402958748,
-   "trap": 205.96816888229594,
-   "top": 206.11716204887824,
-   "finishedGear": 6,
+   "et": 6.3681412884245,
+   "trap": 206.3844908097845,
+   "top": 206.8297560387607,
+   "finishedGear": 5,
    "cls": 1018,
    "letter": "X",
    "garageHp": 3021,
@@ -1241,10 +1405,10 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.394667056121308,
-   "trap": 196.44090449713852,
-   "top": 196.57506377807852,
-   "finishedGear": 6,
+   "et": 6.39284225805307,
+   "trap": 196.89924088578903,
+   "top": 197.26094784831335,
+   "finishedGear": 5,
    "cls": 1017,
    "letter": "X",
    "garageHp": 3283,
@@ -1577,10 +1741,10 @@
    "launch": "auto"
   },
   "result": {
-   "et": 7.0595228389894835,
-   "trap": 182.42726681757816,
-   "top": 182.5865125903887,
-   "finishedGear": 6,
+   "et": 7.058279257645259,
+   "trap": 182.91166766616146,
+   "top": 183.25633181047252,
+   "finishedGear": 5,
    "cls": 782,
    "letter": "R1",
    "garageHp": 2159,
@@ -1659,9 +1823,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 7.259734602970472,
-   "trap": 187.62986087568888,
-   "top": 187.80071157991424,
+   "et": 7.25957511581502,
+   "trap": 188.13216040762484,
+   "top": 188.13216040762484,
    "finishedGear": 5,
    "cls": 635,
    "letter": "R",
@@ -1669,6 +1833,92 @@
    "weight": 3185,
    "cost": 17360666,
    "launchRpm": 9450
+  }
+ },
+ {
+  "id": "c-a110-f1x-mile",
+  "cat": "record",
+  "title": "Alpine A110 (original) · F1X · 1 mile",
+  "sub": "17.787 s real · PCR Discord",
+  "note": "Jort Utility Vehicle's full-mile F1X tune. Max parts with a PR X Silver intercooler reproduces the screenshot's class 1018 (a VX open intake instead gives the same class and time).",
+  "verified": true,
+  "real": {
+   "et": 17.787,
+   "trap": null,
+   "approx": false,
+   "src": "Jort Utility Vehicle's run"
+  },
+  "credit": {
+   "name": "Jort Utility Vehicle",
+   "src": "PCR Discord tuning forum"
+  },
+  "carId": 143,
+  "carName": "Renault Alpine A110",
+  "parts": {
+   "engine": [
+    10,
+    "F1X"
+   ],
+   "turbo": [
+    27,
+    "Reddy T60D (Diamond)"
+   ],
+   "intercooler": [
+    11,
+    "PR X Silver"
+   ],
+   "intake": [
+    12,
+    "HILBORN SCOOP"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    2.1,
+    1.63,
+    1.33,
+    1.1,
+    0.96,
+    0.88
+   ],
+   "fd": 2.84
+  },
+  "track": "mile",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 17.84630554266996,
+   "trap": 270.5751265425383,
+   "top": 270.5751265425383,
+   "finishedGear": 6,
+   "cls": 1018,
+   "letter": "X",
+   "garageHp": 2987,
+   "weight": 1709,
+   "cost": 27840666,
+   "launchRpm": 9400
   }
  },
  {
@@ -1750,6 +2000,87 @@
    "weight": 2943,
    "cost": 29360666,
    "launchRpm": null
+  }
+ },
+ {
+  "id": "c-a110-f1x-half",
+  "cat": "record",
+  "title": "Alpine A110 (original) · F1X · ½ mile",
+  "sub": "½ mile · PCR Discord",
+  "note": "Jort Utility Vehicle's half-mile F1X tune. Max parts with a PR X Silver intercooler reproduces the screenshot's class 1018 (a VX open intake instead gives the same class and time). No time posted.",
+  "verified": false,
+  "real": null,
+  "credit": {
+   "name": "Jort Utility Vehicle",
+   "src": "PCR Discord tuning forum"
+  },
+  "carId": 143,
+  "carName": "Renault Alpine A110",
+  "parts": {
+   "engine": [
+    10,
+    "F1X"
+   ],
+   "turbo": [
+    27,
+    "Reddy T60D (Diamond)"
+   ],
+   "intercooler": [
+    11,
+    "PR X Silver"
+   ],
+   "intake": [
+    12,
+    "HILBORN SCOOP"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    1.6,
+    1.3,
+    1.11,
+    0.93,
+    0.79,
+    0.68
+   ],
+   "fd": 4
+  },
+  "track": "half",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 10.210611465848851,
+   "trap": 249.63163737206736,
+   "top": 249.63163737206736,
+   "finishedGear": 6,
+   "cls": 1018,
+   "letter": "X",
+   "garageHp": 2987,
+   "weight": 1709,
+   "cost": 27840666,
+   "launchRpm": 9450
   }
  },
  {
@@ -4117,6 +4448,512 @@
   }
  },
  {
+  "id": "tourn-x",
+  "cat": "tournament",
+  "title": "X class · Pro League",
+  "sub": "Max power",
+  "note": "Picked for tournament win odds, not just time: about 100% to win a whole Pro League tournament with good driving (±0.03 s). A normal 6th wins more often here than the glitch tune.",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 93,
+  "carName": "VW Karmann Ghia",
+  "parts": {
+   "engine": [
+    14,
+    "LT5"
+   ],
+   "turbo": [
+    28,
+    "Reddy T60AD (Ruby)"
+   ],
+   "intercooler": [
+    11,
+    "PR X Silver"
+   ],
+   "intake": [
+    12,
+    "HILBORN SCOOP"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.39,
+    2.62,
+    2.14,
+    1.81,
+    1.75,
+    0.9
+   ],
+   "fd": 1.62
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 5.8933730934078445,
+   "trap": 215.11509562446906,
+   "top": 215.11509562446906,
+   "finishedGear": 5,
+   "cls": 1156,
+   "letter": "X",
+   "garageHp": 3710,
+   "weight": 1953,
+   "cost": 11840666,
+   "launchRpm": 8700
+  }
+ },
+ {
+  "id": "tourn-x-low",
+  "cat": "tournament",
+  "title": "Low X class · Pro League",
+  "sub": "Just over the X line · glitch 6th",
+  "note": "Picked for tournament win odds, not just time: about 80% to win a whole Pro League tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 140,
+  "carName": "Peugeot 205 GTI",
+  "parts": {
+   "engine": [
+    7,
+    "VR38"
+   ],
+   "turbo": [
+    28,
+    "Reddy T60AD (Ruby)"
+   ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "intake": [
+    3,
+    "Honeycomb"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    2.89,
+    2.02,
+    1.54,
+    1.25,
+    1.05,
+    0
+   ],
+   "fd": 3.08
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.064168284756951,
+   "trap": 216.74824439905336,
+   "top": 216.74824439905336,
+   "finishedGear": 5,
+   "cls": 952,
+   "letter": "X",
+   "garageHp": 2729,
+   "weight": 2064,
+   "cost": 11377166,
+   "launchRpm": 9400
+  }
+ },
+ {
+  "id": "tourn-r2",
+  "cat": "tournament",
+  "title": "R2 class · Pro League",
+  "sub": "Top of R2 · glitch 6th",
+  "note": "Picked for tournament win odds, not just time: about 87% to win a whole Pro League tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 93,
+  "carName": "VW Karmann Ghia",
+  "parts": {
+   "engine": [
+    2,
+    "2JZ"
+   ],
+   "turbo": [
+    28,
+    "Reddy T60AD (Ruby)"
+   ],
+   "intercooler": [
+    11,
+    "PR X Silver"
+   ],
+   "intake": [
+    8,
+    "SUMIT DBL BARREL"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    32,
+    "BlastPipes V5 (Side)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.91,
+    2.85,
+    2.16,
+    1.78,
+    1.49,
+    0
+   ],
+   "fd": 2.26
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.097375457548058,
+   "trap": 214.6376673015217,
+   "top": 214.96470204330572,
+   "finishedGear": 5,
+   "cls": 900,
+   "letter": "R2",
+   "garageHp": 2461,
+   "weight": 1965,
+   "cost": 7652666,
+   "launchRpm": 9600
+  }
+ },
+ {
+  "id": "tourn-r1",
+  "cat": "tournament",
+  "title": "R1 class · Semi-Pro Kings",
+  "sub": "Top of R1 · glitch 6th",
+  "note": "Picked for tournament win odds, not just time: about 92% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 134,
+  "carName": "Subaru R-2",
+  "parts": {
+   "engine": [
+    15,
+    "Spoon"
+   ],
+   "turbo": [
+    28,
+    "Reddy T60AD (Ruby)"
+   ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    16,
+    "MAXPower Racing Duals"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    2.77,
+    2.11,
+    1.56,
+    1.23,
+    1.04,
+    0
+   ],
+   "fd": 3.31
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.311831953388449,
+   "trap": 214.68693315418406,
+   "top": 214.68693315418406,
+   "finishedGear": 5,
+   "cls": 799,
+   "letter": "R1",
+   "garageHp": 2010,
+   "weight": 1293,
+   "cost": 7470666,
+   "launchRpm": 10500
+  }
+ },
+ {
+  "id": "tourn-r",
+  "cat": "tournament",
+  "title": "R class · Semi-Pro Kings",
+  "sub": "Top of R · glitch 6th",
+  "note": "Picked for tournament win odds, not just time: about 85% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 100,
+  "carName": "Toyota Corolla AE85 Levin",
+  "parts": {
+   "engine": [
+    15,
+    "Spoon"
+   ],
+   "turbo": [
+    25,
+    "XR BLOWER (24K Gold)"
+   ],
+   "intercooler": [
+    5,
+    "VX Gold"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.95,
+    2.82,
+    2.08,
+    1.64,
+    1.36,
+    0
+   ],
+   "fd": 2.73
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.644833198085215,
+   "trap": 203.3757044961309,
+   "top": 203.5456838388539,
+   "finishedGear": 5,
+   "cls": 697,
+   "letter": "R",
+   "garageHp": 1593,
+   "weight": 2188,
+   "cost": 8440666,
+   "launchRpm": 10700
+  }
+ },
+ {
+  "id": "tourn-s",
+  "cat": "tournament",
+  "title": "S class · Semi-Pro Kings",
+  "sub": "Top of S · glitch 6th",
+  "note": "Picked for tournament win odds, not just time: about 89% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 63,
+  "carName": "Volkswagen Golf Mk1",
+  "parts": {
+   "engine": [
+    15,
+    "Spoon"
+   ],
+   "turbo": [
+    28,
+    "Reddy T60AD (Ruby)"
+   ],
+   "pistons": [
+    3,
+    "VX Forge+"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.98,
+    2.74,
+    2.07,
+    1.65,
+    1.36,
+    0
+   ],
+   "fd": 2.87
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 7.165019884667129,
+   "trap": 193.33333192143144,
+   "top": 193.74241883247308,
+   "finishedGear": 5,
+   "cls": 600,
+   "letter": "S",
+   "garageHp": 1222,
+   "weight": 2056,
+   "cost": 3727666,
+   "launchRpm": 10550
+  }
+ },
+ {
+  "id": "tourn-d",
+  "cat": "tournament",
+  "title": "D class · Light Cup",
+  "sub": "Top of D · glitch 6th",
+  "note": "Picked for tournament win odds, not just time: about 94% to win a whole Light Cup tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 46,
+  "carName": "Mazda RX-3 Savanna",
+  "parts": {
+   "turbo": [
+    25,
+    "XR BLOWER (24K Gold)"
+   ],
+   "pistons": [
+    5,
+    "VX Supreme"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.57,
+    2.54,
+    1.84,
+    1.44,
+    1.17,
+    0
+   ],
+   "fd": 3.7
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 8.314520917990416,
+   "trap": 163.5493470327902,
+   "top": 163.89377620681717,
+   "finishedGear": 5,
+   "cls": 399,
+   "letter": "D",
+   "garageHp": 581,
+   "weight": 2033,
+   "cost": 6670666,
+   "launchRpm": 9900
+  }
+ },
+ {
   "id": "c-tourn-m5",
   "cat": "tournament",
   "title": "Pro League · BMW M5 F90",
@@ -4127,10 +4964,10 @@
    "et": 7,
    "trap": null,
    "approx": true,
-   "src": "posted run"
+   "src": "Leto's run"
   },
   "credit": {
-   "name": null,
+   "name": "Leto",
    "src": "PCR Discord tuning forum"
   },
   "carId": 121,
@@ -4358,32 +5195,79 @@
   }
  },
  {
-  "id": "tourn-quarter-x",
+  "id": "c-tourn-eclipse-light",
   "cat": "tournament",
-  "title": "Tournament killer · ¼ mile",
-  "sub": "Max power, glitch-tuned 6th",
-  "note": "Opponents copy your tune but get their 6th gear raised to 0.25 and shift into it. You finish in 5th. Read from the code, not yet tested in a real tournament.",
+  "title": "Light Cup · Mitsubishi Eclipse 2G",
+  "sub": "Budget Light Cup tune · from Cruiser's $20K tournament video",
+  "note": "lopniTag's tune, used in Cruiser's video on winning tournaments for under $20,000. The parts from the video aren't listed, so this preset is a stock Eclipse: fit the cheap parts from the video and the tune still applies.",
   "verified": false,
   "real": null,
-  "credit": null,
-  "carId": 93,
-  "carName": "VW Karmann Ghia",
+  "credit": {
+   "name": "lopniTag",
+   "src": "PCR Discord tuning forum"
+  },
+  "carId": 87,
+  "carName": "Mitsubishi Eclipse 2G",
+  "parts": {},
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.79,
+    2.82,
+    2.21,
+    1.85,
+    1.56,
+    1.33
+   ],
+   "fd": 3.35
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 12.099438467522363,
+   "trap": 115.22593353012343,
+   "top": 115.22593353012343,
+   "finishedGear": 6,
+   "cls": 135,
+   "letter": "B",
+   "garageHp": 210,
+   "weight": 3075,
+   "cost": 0,
+   "launchRpm": null
+  }
+ },
+ {
+  "id": "c-elise-2jz-top",
+  "cat": "top",
+  "title": "Lotus Elise · 2JZ · 400 mph",
+  "sub": "Top speed in Cruise · PCR Discord",
+  "note": "TheLostKingStig's 400 mph 2JZ tune. Reach 400 mph in Cruise by drafting behind another car. Max parts without an intake (class 889, as in the screenshot).",
+  "verified": false,
+  "real": null,
+  "credit": {
+   "name": "TheLostKingStig",
+   "src": "PCR Discord tuning forum"
+  },
+  "carId": 91,
+  "carName": "Lotus Elise",
   "parts": {
    "engine": [
-    14,
-    "LT5"
+    2,
+    "2JZ"
    ],
    "turbo": [
-    28,
-    "Reddy T60AD (Ruby)"
+    27,
+    "Reddy T60D (Diamond)"
    ],
    "intercooler": [
     13,
     "PR X Black"
-   ],
-   "intake": [
-    7,
-    "VX OPEN INTAKE"
    ],
    "pistons": [
     8,
@@ -4405,17 +5289,17 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.39,
-    2.62,
-    2.14,
-    1.81,
-    1.75,
-    0
+    3.5,
+    2.66,
+    1.98,
+    1.52,
+    1.27,
+    0.92
    ],
-   "fd": 1.59
+   "fd": 1.87
   },
-  "track": "quarter",
-  "drafting": 0,
+  "track": "top",
+  "drafting": 0.8,
   "drive": {
    "heat": 1,
    "shiftGap": 0.2,
@@ -4423,73 +5307,76 @@
    "launch": "auto"
   },
   "result": {
-   "et": 5.902655008942404,
-   "trap": 216.4795056539696,
-   "top": 216.4795056539696,
-   "finishedGear": 4,
-   "cls": 1156,
-   "letter": "X",
-   "garageHp": 3710,
-   "weight": 1933,
-   "cost": 13249666,
-   "launchRpm": 8550
+   "et": null,
+   "trap": 400.3179058368183,
+   "top": 400.3182780509111,
+   "finishedGear": 6,
+   "cls": 889,
+   "letter": "R2",
+   "garageHp": 2417,
+   "weight": 2162,
+   "cost": 19110666,
+   "launchRpm": null
   }
  },
  {
-  "id": "tourn-quarter-3m",
-  "cat": "tournament",
-  "title": "Budget tournament car",
-  "sub": "$3M shop build, glitch-tuned 6th",
-  "note": "Opponents copy your tune but get their 6th gear raised to 0.25 and shift into it. You finish in 5th. Read from the code, not yet tested in a real tournament.",
+  "id": "c-elise-spoon-top",
+  "cat": "top",
+  "title": "Lotus Elise · Spoon · 400 mph",
+  "sub": "Top speed in Cruise · PCR Discord",
+  "note": "TheLostKingStig's Spoon tune for 400 mph in Cruise (draft behind another car). Only the ratios were posted: the parts here are assumed to match his 2JZ Elise (max parts without an intake).",
   "verified": false,
   "real": null,
-  "credit": null,
-  "carId": 114,
-  "carName": "Dodge Charger 2011-",
+  "credit": {
+   "name": "TheLostKingStig",
+   "src": "PCR Discord tuning forum"
+  },
+  "carId": 91,
+  "carName": "Lotus Elise",
   "parts": {
+   "engine": [
+    15,
+    "Spoon"
+   ],
    "turbo": [
-    1,
-    "Reddy T58 (24K Gold)"
+    27,
+    "Reddy T60D (Diamond)"
    ],
    "intercooler": [
-    2,
-    "VX R Type"
-   ],
-   "intake": [
-    3,
-    "Honeycomb"
+    13,
+    "PR X Black"
    ],
    "pistons": [
-    5,
-    "VX Supreme"
+    8,
+    "VX Concept X"
    ],
    "exhaust": [
-    14,
-    "VX Titanium-S"
+    48,
+    "Short Pipe (Hood)"
    ],
    "nos": [
-    3,
-    "N2O 200 Shot"
+    7,
+    "Demon 250 Shot"
    ],
    "ecu": [
-    7,
-    "SF Type R: PRO"
+    8,
+    "SF Type R +VX FLUX"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    1.45,
-    1.15,
-    0.93,
-    0.78,
-    0.75,
-    0
+    3.7,
+    2.8,
+    2.12,
+    1.58,
+    1.2,
+    0.87
    ],
-   "fd": 4.18
+   "fd": 2
   },
-  "track": "quarter",
-  "drafting": 0,
+  "track": "top",
+  "drafting": 0.8,
   "drive": {
    "heat": 1,
    "shiftGap": 0.2,
@@ -4497,15 +5384,15 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.363632250275535,
-   "trap": 202.1671077413117,
-   "top": 202.1671077413117,
-   "finishedGear": 4,
-   "cls": 1013,
-   "letter": "X",
-   "garageHp": 3037,
-   "weight": 4818,
-   "cost": 2766500,
+   "et": null,
+   "trap": 400.31349356127856,
+   "top": 400.3136257513542,
+   "finishedGear": 6,
+   "cls": 814,
+   "letter": "R2",
+   "garageHp": 2044,
+   "weight": 2162,
+   "cost": 17710666,
    "launchRpm": null
   }
  },
