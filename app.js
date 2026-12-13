@@ -199,7 +199,7 @@ const paintPcat = seg('pcat', PCATS, () => S.pcat, (v) => { S.pcat = v; });
 const paintPtrack = seg('ptrack', TRACK_ITEMS.slice(0, 3), () => S.ptrack, (v) => { S.ptrack = v; });
 $('heroCars').innerHTML = [93, 140].map((id) => `<img class="px" src="${sprite(id)}" alt="">`).join('');
 const PNOTES = {
-  record: 'Real runs: the ¼-mile world record and the best tunes from the official PCR Discord tuning forum, with their posted times and full credit to their authors. Max-parts builds use the forum\'s pinned parts list and match the class in each screenshot to within a couple of points (ride height varies between players).',
+  record: 'Real runs: the ¼-mile world record and the best tunes from the official PCR Discord tuning forum, with their posted times and full credit to their authors. Max-parts builds use the forum\'s pinned parts list and match the class in each screenshot to within a couple of points (suspension setups vary between players).',
   community: 'Every build and tune shared by the community: the PCR Discord tuning forum and runs submitted through the app, credited to the people who made them. Got a run of your own? Load your build, enter your time in Rate my run on the Race page and press Submit this run.',
   class: 'The quickest build in each class, from every car and part in the game. Predicted by the race model (about ±0.05 s for a clean run).',
   tournament: 'Builds picked by the model for tournament win odds, not just time (most use a glitch 6th), plus tournament setups from the PCR Discord. Your class decides your league: Light Cup is A–D, Semi-Pro Kings F–R1, Pro League R2 and X. The opponent is a copy of your car and tune with a random power roll each round and a 0.067 s head start on the clock; a zeroed 6th leaves it a dead top gear. Load one and check the Tournament odds card on the Race page, or race the opponent in the replay.',
@@ -1138,7 +1138,7 @@ function setupLines(v) {
     L.push(`Car: ${carName(car)} (#${car.id}, ${carSub(car)})`);
     for (const [s, label, none] of SLOTS) L.push(`${(label + ':').padEnd(22)} ${b[s] ? `${b[s].name} (${statOf(s, b[s])})` : none}`);
     if (spec.turboPsiMax) L.push(`${'Boost:'.padEnd(22)} ${shownPsi(spec.boostMax)} psi (as shown)`);
-    L.push(`${'Ride height:'.padEnd(22)} ${S.build.ride >= 4 ? '−4.5 in' : 'stock'}`, `Garage HP ${f0(garageHp)} · Class ${cls} · ${f0(spec.weight)} lbs · Rev limiter ${f0(spec.redline)}`);
+    L.push(`${'Suspension:'.padEnd(22)} ${S.build.ride >= 4 ? 'VX Slams or Bags, lowered −4.5 in' : 'stock springs'}`, `Garage HP ${f0(garageHp)} · Class ${cls} · ${f0(spec.weight)} lbs · Rev limiter ${f0(spec.redline)}`);
   } else { const m = S.manual; L.push(`Custom car: ${f0(m.peakHp)} hp dyno, ${f0(m.redline)} rpm, ${f0(m.weight)} lbs, ${m.boost} psi, grip ${m.grip}, nitrous ${m.nos}`); }
   L.push('', `Gears: ${v.tune.ratios.map(f2).join(' / ')}`, `Final drive: ${f2(v.tune.fd)}`, '');
   L.push(`${P.TRACKS[S.track].label}: ${isTop() ? f1(spd(v.res.topMph)) + ' ' + uLbl() : f3(v.res.et) + ' s at ' + f1(spd(v.res.trap)) + ' ' + uLbl()}`);

@@ -175,7 +175,7 @@ The full list is in [`data/pcr-db.json`](../data/pcr-db.json).
 * **Engine swaps** replace HP, revs and displacement. The **K20 and Spoon have VTEC**: 271 hp above 5,800 RPM (200 below), and 300 hp above 6,000 RPM (260 below).
 * **Turbos weighing 100 lbs or more lag** below about 4,700 RPM. Superchargers (about 55 lbs) don't.
 * Boost and launch-control RPM are tuning sliders. Only the **+2STEP** and **FLUX** ECUs have launch control.
-* **Class rating** = round(HP × 0.26 + (rev limiter − 7,000) × 0.057 + nitrous × 0.15 + garage grip × 0.0095 + ride height × 2). The ride-height value grows as you lower the car, capped at 4 (+8 class); lower than −4.5 in the car scrapes. Posted screenshots at −4.5 in imply values from about 3.1 to 4 depending on the car, so the inches-to-value mapping isn't pinned down yet.
+* **Class rating** = round(HP × 0.26 + (rev limiter − 7,000) × 0.057 + nitrous × 0.15 + garage grip × 0.0095 + ride height × 2). The "ride height" in the class formula is `car_s[44]`, the **suspension part's maximum drop** (5 in for VX Slams, 5.5 for VX Bags, 0 for stock springs), capped at 4: Slams or Bags give +8 class, stock 0. **The ride-height slider (`car_s[6]`) doesn't change class**; it raises the aero ceiling (capped at 4 in). Verified in the game by moving the slider and swapping suspensions. Lower than −4.5 in the car scrapes.
 
 ## Tournaments
 

@@ -34,7 +34,8 @@
       nos: b.nos && !b.nos.none ? b.nos.shot : 0,
       vtec: e && e.vtec ? e.vtec : null,
       launchControl: !!(b.ecu && b.ecu.launchControl),
-      // ride height lowered to −4.5 in (any lower and the car scrapes), modelled as the class formula's top step (+8 class): raises the aero ceiling, as on the 5.796 s record car
+      // VX Slams/Bags lowered to −4.5 in. Measured in the game: the class term uses the suspension part's maximum drop (car_s[44], 5 for Slams, 5.5 for Bags,
+      // clamped at 4 → +8 class; stock springs 0), not the slider. The slider (car_s[6]) raises the aero ceiling up to 4 in; below −4.5 in the car scrapes.
       rideHeight: MAX_RIDE,
     };
   }

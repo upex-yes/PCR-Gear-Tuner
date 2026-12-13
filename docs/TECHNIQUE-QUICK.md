@@ -17,7 +17,7 @@ The short version. Details and sources are in the [complete guide](TECHNIQUE.md)
 - **Finish a ¼ mile in 5th.** Every shift costs boost.
 
 ## Building
-- **Lower the car to −4.5 in.** More class (up to +8) and more top speed. Any lower and it scrapes and slows you down.
+- **Fit VX Slams or VX Bags and lower the car to about −4.5 in.** The suspension part gives the +8 class (the slider doesn't change class). Lowering raises top speed up to about −4 in; any lower than −4.5 in and it scrapes and slows you down.
 - **Weight under about 2,140 lbs gains nothing.**
 - **Tires don't change launch grip.**
 - **Scoops and other heavy intakes need a supercharger or a 20 lb gem turbo** (T60D Diamond, T60E Black Gem, T60AD Ruby).

@@ -19,7 +19,7 @@
 
 ### Fixed
 - The model no longer shifts you into a zeroed 6th gear right before the line.
-- **Ride height** no longer says "maxed": the best setting is lowered to −4.5 in. Lower than that, the car scrapes.
+- **Ride height** no longer says "maxed". Measured in the game: the +8 class comes from the suspension part (VX Slams or Bags), not the ride-height slider; lowering raises top speed up to about −4 in, and below −4.5 in the car scrapes. The Garage setting is now "Suspension: Slams or Bags, lowered −4.5 in / Stock springs".
 - **Tournament odds only for your league.** The odds card, the tournament opponent in the replay and the tournament presets now use the league your class is allowed into, with the official names.
 - **Docs corrected:** the weight bonus caps at about 2,143 lbs, not 2,500. Tournament opponents build up grip like you do (the old "perfect traction" was the decoded code, not what the game does). The physics reference now marks the pre-4.1 launch fit as replaced.
 - The "Take it with you" buttons on the Tune page didn't do anything.

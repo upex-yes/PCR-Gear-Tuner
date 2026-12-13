@@ -14,7 +14,7 @@ Build, tune and race your *Pixel Car Racer* car with the game's own physics. Pic
 * **Budget builds:** shop parts only, car price included, from $250K to $10M.
 * **Top speed:** including a drafting setup for the game's 400 mph cap.
 
-**Garage.** Pick any of the 189 cars and see it on the lift, with garage-style stat bars. Fit parts from searchable lists, set boost and ride height, and see class, garage HP, dyno and launch control. Don't know your parts? Switch to **Dyno numbers** and enter what the in-game dyno shows.
+**Garage.** Pick any of the 189 cars and see it on the lift, with garage-style stat bars. Fit parts from searchable lists, set boost and suspension, and see class, garage HP, dyno and launch control. Don't know your parts? Switch to **Dyno numbers** and enter what the in-game dyno shows.
 * **Find a better build:** searches every car and part for your track, with a target class (A–X), a budget, shop parts only, parts you already own counted as free, and more.
 * **Saved builds** stay in your browser, and **Share** gives a link that opens your exact car and tune.
 

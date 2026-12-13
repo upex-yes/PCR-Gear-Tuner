@@ -114,7 +114,7 @@ hp = 0.7 * abs( abs(HP)/5252 + abs(TQ + 0.5*boost_hp + 0.5*nos_hp)/5252 ) // [35
 - `car_power_prev` in the TQ term is the value from **before** this frame's `[355]` update. The compiler hoisted that sub-expression.
 - `global.car_liter = engine_liter`, set from the car's or engine's displacement / 10.
 - **Garage HP** (shop/stat code): `current_hp = stat_turbohp + hp_sum`, where `stat_turbohp = clamp(round((turbo_max_psi - 3) * 0.1360544217687075 * hp_sum * 0.55), 0, 4000)`. **[verified]** 3,595 matched exactly.
-- **Class:** `class = round(current_hp*0.26 + (REV_LIMIT-7000)*0.057 + car_s[15]*0.15 + current_grip*0.0095 + clamp(car_s[44],-1,4)*2)`. **[verified]** A max-parts Ghia gives 1150 before the ride-height term, against an in-game 1156.
+- **Class:** `class = round(current_hp*0.26 + (REV_LIMIT-7000)*0.057 + car_s[15]*0.15 + current_grip*0.0095 + clamp(car_s[44],-1,4)*2)`. **[verified]** A max-parts Ghia gives 1150 before the ride-height term, against an in-game 1156. **`car_s[44]` is the suspension part's maximum drop** (VX Slams 5, VX Bags 5.5, stock springs 0; equipping a part also sets the slider `car_s[6]` to it). Moving the slider changes `car_s[6]` only, which feeds the aero ceiling below, not the class. **[verified in the emulator]**
 - **Class letter** (`draw_bar_options`, badge sprite `sp_class_badge`): `frame = (class − 1) × 0.01`, so each letter covers 100 points: A 1–100, B 101–200, C 201–300, D 301–400, F 401–500, S 501–600, R 601–700, R1 701–800, R2 801–900, X 901+. Leaderboards use the same order (`a`…`x` with `-quarter`, `-half` and `-mile`). **[decoded]**
 
 ---

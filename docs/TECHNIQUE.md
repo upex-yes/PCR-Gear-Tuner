@@ -104,7 +104,10 @@ On the launch frame the car gets the kick and nothing else: **[code, runs]**
 
 ## 5. Building the car
 
-- **Lower the car to −4.5 in.** Lowering adds class (up to +8) and raises the aero ceiling (top speed). **Any lower and the car scrapes and slows down.** The world-record car's class 1158 and 266 mph garage speed are both matched exactly at −4.5 in. **[code, runs, community]**
+- **Fit VX Slams or VX Bags and lower the car to about −4.5 in.** Two separate effects: **[code, runs, community]**
+  - **Class:** +8 comes from the suspension *part*. The class uses how far the part can drop the car (5 in for Slams, 5.5 for Bags), capped at 4 in, so either gives the full +8 and stock springs give 0. **Moving the ride-height slider doesn't change class at all** (checked in the game).
+  - **Top speed:** the slider raises the aero ceiling as you lower the car, up to 4 in. **Lower than −4.5 in, the car scrapes and slows down.**
+  - The world-record car's class 1158 and 266 mph garage speed are both matched this way.
 - **Weight under about 2,140 lbs gains nothing more.** The weight factor, `clamp(3000 / weight × 0.5 + 0.5, 0.5, 1.2)`, reaches its 1.2× cap at 2,143 lbs. **[code]**
 - **Tires don't change launch grip.** Races use the car's base grip; tire grip only raises the garage stat and the class. **[code]**
 - **The engine's listed weight is never added.** Swapping in a big engine costs nothing in weight. **[code]**
@@ -190,7 +193,7 @@ In our logged Pro rounds with a zeroed 6th, the opponent shifted into the dead g
 
 Tips and setups from the official PCR Discord tuning forum. The tunes themselves are one-click presets in the app's **Community** tab (the ones with posted times are also under **Proven tunes**), credited to their authors: Cruiser, Sadderslit, mowonkey, Leto, Jort Utility Vehicle, TheLostKingStig, lopniTag, mr._.jr0822, fomahaultcoredemshau and others.
 
-- **The max-parts list** (forum pinned): Reddy T60D (Diamond) turbo, PR X Black intercooler, Hilborn Scoop, VX Concept X pistons, Short Pipe (Hood) exhaust, Demon 250 Shot, SF Type R +VX FLUX ECU, Advan Dragster tires, VX Slams suspension at −4.5 in. Every max-parts tune in the app matches the class in its author's screenshot to within a couple of points; the difference is ride height, which varies between players. The 20 lb **Diamond turbo takes the Hilborn Scoop**, which confirms the game's intake rule (heavy intakes need a turbo-slot part of 55 lbs or less).
+- **The max-parts list** (forum pinned): Reddy T60D (Diamond) turbo, PR X Black intercooler, Hilborn Scoop, VX Concept X pistons, Short Pipe (Hood) exhaust, Demon 250 Shot, SF Type R +VX FLUX ECU, Advan Dragster tires, VX Slams suspension at −4.5 in. Every max-parts tune in the app matches the class in its author's screenshot to within a couple of points; the difference is the suspension part, which varies between players. The 20 lb **Diamond turbo takes the Hilborn Scoop**, which confirms the game's intake rule (heavy intakes need a turbo-slot part of 55 lbs or less).
 - **When to swap engines** (forum flowchart): for a ¼ mile, FWD and RWD cars take the **LT5**. For ½ and 1 mile, and for AWD cars, the **F1X**. Don't swap the Hellcat Charger, C7 Corvette, HSV/Chevy SS, Ford GT or LFA (¼ mile), or the R8, RS6, RS7 and R35 (AWD).
 - **Launch control at peak torque + 300 rpm** (mowonkey). The app's launch-control number is usually close to that.
 - **Neutral launch:** stage in neutral and shift into 1st on the green. Several of the best tunes say "launch in neutral".
