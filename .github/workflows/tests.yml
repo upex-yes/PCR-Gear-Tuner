@@ -1,0 +1,43 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Physics (scripted runs from the real game)
+        run: node tests/physics.test.mjs
+
+      - name: Presets match the model
+        run: node tests/presets.test.mjs
+
+      - name: Pages (headless Chrome snapshot vs baseline)
+        env:
+          SLOW: "2"
+        run: |
+          node tests/serve.js . 8765 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
+          node tests/snapshot.mjs snapshot.json
+          node tests/compare.mjs tests/baseline.json snapshot.json --ignore-canvas
+
+      - name: Keep the snapshot for inspection
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapshot
+          path: snapshot.json
+          if-no-files-found: ignore

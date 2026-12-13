@@ -93,7 +93,7 @@ The **kick doesn't depend on the gear**. A high-power car can be doing 60+ mph o
 Distance per frame is `xspeed × current_car_xpos × clamp(no_traction, 0, 1)`. Speed and RPM build normally while the wheels slip, but the car covers less ground.
 
 * `current_car_xpos` eases toward `wheel_spin` at `traction_update_speed = 1 − clamp(RPM/3500, 0, 1) + 0.05`.
-* `no_traction` recovers by +0.02 per frame.
+* `no_traction` recovers by +0.07 per frame on AWD cars or when 1st gear's effective ratio is under 2.5, otherwise +0.02 (measured on 48 builds).
 * **2nd gear and up (non-AWD):** `wheel_spin` +0.05. While `current_car_xpos < 1`, it gains +0.01 and the car loses `run_brake/4` (0.125) of speed.
 * **Every gear, if AWD or 1st's effective ratio is under 2.5:** `wheel_spin` +0.01 and `no_traction` +0.0007. While `current_car_xpos < 1`, it gains +0.005 and the car loses another 0.125 of speed.
 * **1st gear above 4,000 RPM** (except AWD with 1st ≥ 2.5): `wheel_spin` +`0.01 / (1 − RPM/10800)`.

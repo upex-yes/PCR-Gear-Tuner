@@ -431,7 +431,9 @@ In tournaments (`global.tournament_mode == 1`) the opponent is **built from your
 
 Consequence: you're racing a near-copy of your own car that shifts instantly and is timed from its own launch. A tune that's only fast because of your own launch and shifting can lose, and a tune with a near-zero 6th gear (clamped to 0.25 for the opponent) leaves the opponent stuck in a dead top gear (the "glitch tune").
 
-## 16. Measured in the real game (v4.1) **[verified per frame]**
+## 16. Measured in the real game (v4.1, extended in v4.3) **[verified per frame]**
+
+**v4.3:** 48 preset builds (235 to 5,700 hp, 1,230 to 5,249 lbs, FWD/RWD/AWD, NA/turbo/supercharger, engine swaps and VTEC, clutch and neutral launches) were written straight into a garage slot and raced by script. With the rules below the model replays them at **RMS 0.022 s, every build within 0.05 s** (`tests/fixtures/scripted-runs.json`).
 
 The game was run in an Android emulator with Frida reading `ob_car`'s variables every frame. Nine preset builds were driven by a script (identical inputs every run, repeatable to 0.003 s). Everything below was checked against those logs.
 
@@ -441,7 +443,10 @@ The game was run in an Android emulator with Frida reading `ob_car`'s variables 
 - **Engine:** the HP/TQ/drive formula matches the game's `hp` within ±0.5% on every car when fed the **previous frame's** RPM and boost.
 - **Launch (clutch drop):** that frame is the kick alone: `xspeed = hp × round(clamp(RPM / 200, 0.5, 40))`, with `hp` including pre-green nitrous and RPM from the last staged frame. Warm tires (≥180) give a factor of 1.0; cold (86) about 0.58. `current_car_xpos` lerps toward `wheel_spin` at 0.3 on that frame. Starting `wheel_spin` / `no_traction` use HP+TQ with nitrous. `current_gas_rpm` resets to 0, then lerps 0.2 toward 500. `boost_set × 0.6`.
 - **Neutral launch (AWD):** N is game gear 6. Shift into 1st on the green frame; the kick lands the next frame (about 1.04 × the formula, not scaled by tire heat); `boost_set × 0.24`.
-- **Grip recovery:** `no_traction` +0.07 per frame after a hard launch (HP+TQ ≳ 2,300; threshold between 1,209 and 3,400), else +0.02.
+- **Grip recovery:** `no_traction` +0.07 per frame on **AWD cars, or when 1st gear's effective ratio is under 2.5**, else +0.02 (the game's "every gear" traction block). Measured on 48 builds (v4.3): the split for 2WD is exact at 2.5 (2.428 → 0.07, 2.500 → 0.02), and launch power doesn't decide it.
+- **Starting grip on a neutral launch:** `no_traction` starts equal to `wheel_spin` (the ×0.5 formula), not the ×2 formula a clutch drop uses. On strong cars both hit the 0.3 floor; on weak ones the difference is large (974 hp Eclipse: 0.55, not 0.30). **[v4.3]**
+- **1st-gear wheelspin scrub:** a flat 0.05 per frame while `current_car_xpos` < 1, plus the −0.125 of the traction block above (AWD or 1st under 2.5). It is **not** scaled by `no_traction`: the grip-scaled version made low-power and tall-1st-gear cars up to 0.46 s too slow. **[v4.3]**
+- **3rd gear and up:** `wheel_spin = 1` and `traction_update_speed = 0.6` (game `[732]`–`[735]`), so `current_car_xpos` snaps to full within a few frames. **[v4.3]**
 - **Shift frame:** no drive; RPM still on the old gear; `xspeed −= gear / 30 + 0.05` (`run_dec`). The new gear takes over at the end of the frame. A shift with RPM over the limiter loses the next frame too.
 - **Boost:** `boost_set × 0.1` on a shift, then about +1.4 to +1.7 psi per frame. The "extra spool in 1st" block in the decompile is game gear 0 (not 1st).
 - **Nitrous before the green:** the 30-frame boot and the lerp-0.1 ramp run while staged, and the tank drains from the first frame of flow.

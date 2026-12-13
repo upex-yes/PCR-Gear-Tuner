@@ -1,5 +1,25 @@
 # PCR Gear Tuner – Changelog
 
+## [v4.3.0] – December 13, 2026
+*A race model checked on 48 builds, automated tests and a tidier codebase*
+
+### Changed
+- **The app's code is split into modules** (`js/`), one per page plus shared core and routing, instead of one 1,266-line file. No change in behaviour: checked against a full recording of the app before the split.
+
+### Improved
+- **More accurate race model, checked on 48 builds in the real game.** Every ¼-mile preset was raced by script in the emulator, written straight into a garage slot (no menus), and the model now replays all 48 within 0.05 s (RMS 0.022 s). The 9 builds used for 4.1 couldn't show these:
+  - Low-power and tall-1st-gear cars were up to 0.46 s too slow: the 1st-gear wheelspin scrub isn't scaled by grip.
+  - Light, high-revving swap builds (R–R2 class) were up to 0.15 s too optimistic: grip recovers fast only on AWD cars or with a 1st gear under 2.5, not on every hard launch.
+  - Weak neutral launches start with more grip than the model gave them. Leto's $152K Eclipse was predicted at 9.45 s; the game runs 9.05, as Leto reported.
+  - From 3rd gear on, traction snaps to full: AWD cars with short 1st gears (M5, F-Type, Stagea) were about 0.14 s too slow.
+- **Presets regenerated** with the new model.
+
+### Fixed
+- **Race replay clock** no longer jumps back at the finish (for example 8.927 → 8.900 s). The replay stopped on the last whole frame before the line; it now runs to the line, so the clock stays on your time.
+
+### New
+- **Automated tests on every pull request** (GitHub Actions): the race model is replayed against 48 scripted runs from the real game, every preset is checked against the model, and headless Chrome clicks through every page and compares what it shows with a recorded baseline.
+
 ## [v4.2.0] – December 10, 2026
 *Tournament odds, rate my run, head to head, and share cards*
 

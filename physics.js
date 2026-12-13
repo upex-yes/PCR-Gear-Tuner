@@ -160,7 +160,6 @@
     // Only hard launches spin: scale the hold/ramp by launch output (HP + TQ). Both filmed cars
     // (about 4,800 and 5,300) are at full strength; the taper below 4,500 is an assumption.
     const spin = clamp((le.HP + le.TQ - 1500) / 3000, 0, 1);
-    const hardLaunch = le.HP + le.TQ > (opts.hardLaunchAt ?? 2300);
     // Less grip, longer to hook up: scale by the decoded launch grip term, relative to the
     // filmed cars (grip 1,200-1,250). An assumption for low-grip cars, neutral for the filmed ones.
     const gripScale = (0.5 + clamp(1250 / 3000, 0, 0.5)) / gripTerm;
@@ -189,7 +188,8 @@
       if (lbog > 0 && opts.launchBog) { gearO = gear[0]; gear[0] = gearO - lbog; curBog = gear[0]; bogS = gear[0]; slip = 2; }
       // starting grip / wheelspin use the launch output with the pre-green nitrous included
       ws = clamp(gripTerm * clamp(1 - ((lk.HP + lk.TQ) * 0.5 - 80) * 0.0007, 0.3, 1) * heat + rpmTerm, 0, 1);
-      nt = clamp(gripTerm * clamp(1 - ((lk.HP + lk.TQ) * 2 - 80) * 0.0007, 0.3, 1) * heat + rpmTerm, 0, 1);
+      // a neutral drop starts grip at the wheel_spin value (logged in 9 neutral launches, 298 to 5,000 HP+TQ); a clutch drop uses the ×2 formula
+      nt = opts.neutral ? ws : clamp(gripTerm * clamp(1 - ((lk.HP + lk.TQ) * 2 - 80) * 0.0007, 0.3, 1) * heat + rpmTerm, 0, 1);
     }
     const gasRate = clamp(car.power * 0.0007, 0.2, 0.8);
     const shifts = [];
@@ -232,6 +232,8 @@
       if (V5 && pendingShift) { runAcc = 0; noDrive = true; } // v5: the shift frame has no drive
       // ---- traction recovery (wheel_spin / no_traction), in the game's block order
       tus = 1 - clamp((rpm / 7000) * 2, 0, 1) + 0.05;
+      // 3rd gear and up: wheel_spin = 1 and traction_update_speed = 0.6, so current_car_xpos snaps to full (game [732]-[735]; logged on the AWD M5/F-Type/Stagea)
+      if (V5 && g >= 2 && !opts.no3rdSnap) { tus = 0.6; ws = 1; }
       if (g > 0 && !car.awd) {                 // 2nd gear and up
         ws = clamp(ws + 0.05, 0, 1);
         if (tract < 1) { tract += 0.01; if (opts.noScrub !== true && opts.noScrub !== 'tract' && opts.noScrub !== 'upper+tract') v = Math.max(0, v - 0.125); }
@@ -246,14 +248,21 @@
         if (nt < 0.2 && tract > 0.5) tract -= 0.005;
       }
       if (v > 90) ws = 1;
-      if (nt < 1) nt = clamp(nt + (V5 ? (hardLaunch ? 0.07 : 0.02) : 0.02), 0, 1); // v5: +0.07/frame after a hard launch (HP+TQ > ~2,300), else +0.02 (9 emulator cars)
+      // grip recovers +0.07/frame on AWD or when 1st's effective ratio is under 2.5 (the game's 'every gear' traction block), else +0.02
+      // (logged on 48 builds: the split is exact at 2.5 for 2WD; every AWD launch recovers at 0.07)
+      if (nt < 1) nt = clamp(nt + (V5 ? (car.awd || firstEff < 2.5 ? 0.07 : 0.02) : 0.02), 0, 1);
 
       launchFrames++;
       if (!V5 && !opts.noHold && spin > 0 && launchFrames < hold + ramp) runAcc *= clamp((launchFrames - hold) / ramp, 0, 1);
       if (!(V5 && frame === 0 && !opts.neutral)) v += (runAcc + curPowerCx) * gear[g]; // v5: the clutch-drop frame is the kick alone
       // wheelspin scrubs speed (run_brake = 0.5): in 1st by surface grip, above 1st by traction
       if (v > 1 && opts.noScrub !== true && opts.noScrub !== 'spin' && !(V5 && frame === 0 && !opts.neutral)) { // (the opponent skips the wheelspin scrub: 'perfect traction')
-        if (g === 0) { if (nt < 1) v = Math.max(0, v - 0.5 * clamp(1 - nt * 0.9, 0.1, 0.9)); }
+        if (g === 0) {
+          // 1st gear: a flat 0.05/frame while current_car_xpos < 1, not scaled by grip (logged on 48 builds; the grip-scaled
+          // scrub made low-power and high-1st-gear cars up to 0.46 s too slow). The 4.0 model keeps the old rule.
+          if (V5) { if (tract < 1) v = Math.max(0, v - 0.05); }
+          else if (nt < 1) v = Math.max(0, v - 0.5 * clamp(1 - nt * 0.9, 0.1, 0.9));
+        }
         else if (tract < 1 && opts.noScrub !== 'upper' && opts.noScrub !== 'upper+tract') v = Math.max(0, v - 0.5 * clamp(1 - tract * 0.9, 0.1, 0.9));
       }
       // Real runs get full distance for their speed (integrating video speed traces lands exactly
@@ -282,7 +291,7 @@
       peakV = Math.max(peakV, v);
       for (let m = reach.length; m <= Math.floor(v * 2); m++) reach[m] = frame / FPS;
 
-      if (trace) trace.push({ t: frame / FPS, mph: v * 2, v, rpm: Math.min(rpm, car.redline), rpmRaw: rpm, gear: g + 1, x, tract, nt, ws, boost, nosHp, runAcc });
+      if (trace) trace.push({ t: frame / FPS, mph: v * 2, v, rpm: Math.min(rpm, car.redline), rpmRaw: rpm, gear: g + 1, x, tract, nt, ws, boost, nosHp, runAcc, pcx: curPowerCx });
 
       // finish line: game interpolates the last frame
       if (x + v >= track.units && finishT === null) {
