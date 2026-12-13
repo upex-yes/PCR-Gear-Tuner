@@ -840,6 +840,88 @@
   }
  },
  {
+  "id": "c-nismo-leto",
+  "cat": "record",
+  "title": "GT-R R35 Nismo · Leto's universal AWD tune",
+  "sub": "6.154 s real · PCR Discord",
+  "note": "AWD, neutral launch with nitrous. Leto's universal AWD tune: also works for the 1JZ, 2JZ, RB26, VR38, F1X and the stock-engine Audi R8 with the final drive adjusted. Time is Leto's PB in the stock-engine Nismo.",
+  "verified": true,
+  "real": {
+   "et": 6.154,
+   "trap": null,
+   "approx": false,
+   "src": "Leto's run"
+  },
+  "credit": {
+   "name": "Leto",
+   "src": "PCR Discord tuning forum"
+  },
+  "carId": 95,
+  "carName": "Nissan GTR R35 Nismo",
+  "parts": {
+   "turbo": [
+    27,
+    "Reddy T60D (Diamond)"
+   ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "intake": [
+    12,
+    "HILBORN SCOOP"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.53,
+    2.72,
+    2.15,
+    1.76,
+    1.49,
+    1.29
+   ],
+   "fd": 2.58
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.215326047110237,
+   "trap": 208.55794445604843,
+   "top": 208.55794445604843,
+   "finishedGear": 6,
+   "cls": 1074,
+   "letter": "X",
+   "garageHp": 3191,
+   "weight": 3983,
+   "cost": 17360666,
+   "launchRpm": 9000
+  }
+ },
+ {
   "id": "c-supra",
   "cat": "record",
   "title": "Toyota Supra A80 · stock engine",
@@ -1001,6 +1083,88 @@
    "weight": 3628,
    "cost": 17360666,
    "launchRpm": 9150
+  }
+ },
+ {
+  "id": "c-m5-neutral",
+  "cat": "record",
+  "title": "BMW M5 F90 · neutral-launch tune",
+  "sub": "6.244 s real · PCR Discord",
+  "note": "AWD, launch in neutral. A 6-gear alternative to Sadderslit's 5-gear M5 tune.",
+  "verified": true,
+  "real": {
+   "et": 6.244,
+   "trap": 209,
+   "approx": false,
+   "src": "mr._.jr0822's run"
+  },
+  "credit": {
+   "name": "mr._.jr0822",
+   "src": "PCR Discord tuning forum"
+  },
+  "carId": 121,
+  "carName": "BMW M5 F90",
+  "parts": {
+   "turbo": [
+    27,
+    "Reddy T60D (Diamond)"
+   ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "intake": [
+    12,
+    "HILBORN SCOOP"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    1.76,
+    1.38,
+    1.14,
+    0.98,
+    0.86,
+    0.77
+   ],
+   "fd": 4.2
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.2964252051012615,
+   "trap": 211.56946163711143,
+   "top": 212.0520926230269,
+   "finishedGear": 6,
+   "cls": 1062,
+   "letter": "X",
+   "garageHp": 3191,
+   "weight": 3703,
+   "cost": 17360666,
+   "launchRpm": 9600
   }
  },
  {
@@ -1672,6 +1836,92 @@
   }
  },
  {
+  "id": "c-a110-f1x-mile",
+  "cat": "record",
+  "title": "Alpine A110 (original) · F1X · 1 mile",
+  "sub": "17.787 s real · PCR Discord",
+  "note": "Jort Utility Vehicle's full-mile F1X tune. Max parts with a PR X Silver intercooler reproduces the screenshot's class 1018 (a VX open intake instead gives the same class and time).",
+  "verified": true,
+  "real": {
+   "et": 17.787,
+   "trap": null,
+   "approx": false,
+   "src": "Jort Utility Vehicle's run"
+  },
+  "credit": {
+   "name": "Jort Utility Vehicle",
+   "src": "PCR Discord tuning forum"
+  },
+  "carId": 143,
+  "carName": "Renault Alpine A110",
+  "parts": {
+   "engine": [
+    10,
+    "F1X"
+   ],
+   "turbo": [
+    27,
+    "Reddy T60D (Diamond)"
+   ],
+   "intercooler": [
+    11,
+    "PR X Silver"
+   ],
+   "intake": [
+    12,
+    "HILBORN SCOOP"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    2.1,
+    1.63,
+    1.33,
+    1.1,
+    0.96,
+    0.88
+   ],
+   "fd": 2.84
+  },
+  "track": "mile",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 17.84630554266996,
+   "trap": 270.5751265425383,
+   "top": 270.5751265425383,
+   "finishedGear": 6,
+   "cls": 1018,
+   "letter": "X",
+   "garageHp": 2987,
+   "weight": 1709,
+   "cost": 27840666,
+   "launchRpm": 9400
+  }
+ },
+ {
   "id": "c-22b-f1x",
   "cat": "record",
   "title": "Subaru 22B · F1X (AWD)",
@@ -1750,6 +2000,87 @@
    "weight": 2943,
    "cost": 29360666,
    "launchRpm": null
+  }
+ },
+ {
+  "id": "c-a110-f1x-half",
+  "cat": "record",
+  "title": "Alpine A110 (original) · F1X · ½ mile",
+  "sub": "½ mile · PCR Discord",
+  "note": "Jort Utility Vehicle's half-mile F1X tune. Max parts with a PR X Silver intercooler reproduces the screenshot's class 1018 (a VX open intake instead gives the same class and time). No time posted.",
+  "verified": false,
+  "real": null,
+  "credit": {
+   "name": "Jort Utility Vehicle",
+   "src": "PCR Discord tuning forum"
+  },
+  "carId": 143,
+  "carName": "Renault Alpine A110",
+  "parts": {
+   "engine": [
+    10,
+    "F1X"
+   ],
+   "turbo": [
+    27,
+    "Reddy T60D (Diamond)"
+   ],
+   "intercooler": [
+    11,
+    "PR X Silver"
+   ],
+   "intake": [
+    12,
+    "HILBORN SCOOP"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    1.6,
+    1.3,
+    1.11,
+    0.93,
+    0.79,
+    0.68
+   ],
+   "fd": 4
+  },
+  "track": "half",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 10.210611465848851,
+   "trap": 249.63163737206736,
+   "top": 249.63163737206736,
+   "finishedGear": 6,
+   "cls": 1018,
+   "letter": "X",
+   "garageHp": 2987,
+   "weight": 1709,
+   "cost": 27840666,
+   "launchRpm": 9450
   }
  },
  {
@@ -4571,10 +4902,10 @@
    "et": 7,
    "trap": null,
    "approx": true,
-   "src": "posted run"
+   "src": "Leto's run"
   },
   "credit": {
-   "name": null,
+   "name": "Leto",
    "src": "PCR Discord tuning forum"
   },
   "carId": 121,
@@ -4798,6 +5129,208 @@
    "garageHp": 2658,
    "weight": 3752,
    "cost": 19520666,
+   "launchRpm": null
+  }
+ },
+ {
+  "id": "c-tourn-eclipse-light",
+  "cat": "tournament",
+  "title": "Light Cup · Mitsubishi Eclipse 2G",
+  "sub": "Budget Light Cup tune · from Cruiser's $20K tournament video",
+  "note": "lopniTag's tune, used in Cruiser's video on winning tournaments for under $20,000. The parts from the video aren't listed, so this preset is a stock Eclipse: fit the cheap parts from the video and the tune still applies.",
+  "verified": false,
+  "real": null,
+  "credit": {
+   "name": "lopniTag",
+   "src": "PCR Discord tuning forum"
+  },
+  "carId": 87,
+  "carName": "Mitsubishi Eclipse 2G",
+  "parts": {},
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.79,
+    2.82,
+    2.21,
+    1.85,
+    1.56,
+    1.33
+   ],
+   "fd": 3.35
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 12.099438467522363,
+   "trap": 115.22593353012343,
+   "top": 115.22593353012343,
+   "finishedGear": 6,
+   "cls": 135,
+   "letter": "B",
+   "garageHp": 210,
+   "weight": 3075,
+   "cost": 0,
+   "launchRpm": null
+  }
+ },
+ {
+  "id": "c-elise-2jz-top",
+  "cat": "top",
+  "title": "Lotus Elise · 2JZ · 400 mph",
+  "sub": "Top speed in Cruise · PCR Discord",
+  "note": "TheLostKingStig's 400 mph 2JZ tune. Reach 400 mph in Cruise by drafting behind another car. Max parts without an intake (class 889, as in the screenshot).",
+  "verified": false,
+  "real": null,
+  "credit": {
+   "name": "TheLostKingStig",
+   "src": "PCR Discord tuning forum"
+  },
+  "carId": 91,
+  "carName": "Lotus Elise",
+  "parts": {
+   "engine": [
+    2,
+    "2JZ"
+   ],
+   "turbo": [
+    27,
+    "Reddy T60D (Diamond)"
+   ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.5,
+    2.66,
+    1.98,
+    1.52,
+    1.27,
+    0.92
+   ],
+   "fd": 1.87
+  },
+  "track": "top",
+  "drafting": 0.8,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": null,
+   "trap": 400.3179058368183,
+   "top": 400.3182780509111,
+   "finishedGear": 6,
+   "cls": 889,
+   "letter": "R2",
+   "garageHp": 2417,
+   "weight": 2162,
+   "cost": 19110666,
+   "launchRpm": null
+  }
+ },
+ {
+  "id": "c-elise-spoon-top",
+  "cat": "top",
+  "title": "Lotus Elise · Spoon · 400 mph",
+  "sub": "Top speed in Cruise · PCR Discord",
+  "note": "TheLostKingStig's Spoon tune for 400 mph in Cruise (draft behind another car). Only the ratios were posted: the parts here are assumed to match his 2JZ Elise (max parts without an intake).",
+  "verified": false,
+  "real": null,
+  "credit": {
+   "name": "TheLostKingStig",
+   "src": "PCR Discord tuning forum"
+  },
+  "carId": 91,
+  "carName": "Lotus Elise",
+  "parts": {
+   "engine": [
+    15,
+    "Spoon"
+   ],
+   "turbo": [
+    27,
+    "Reddy T60D (Diamond)"
+   ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.7,
+    2.8,
+    2.12,
+    1.58,
+    1.2,
+    0.87
+   ],
+   "fd": 2
+  },
+  "track": "top",
+  "drafting": 0.8,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": null,
+   "trap": 400.31349356127856,
+   "top": 400.3136257513542,
+   "finishedGear": 6,
+   "cls": 814,
+   "letter": "R2",
+   "garageHp": 2044,
+   "weight": 2162,
+   "cost": 17710666,
    "launchRpm": null
   }
  },

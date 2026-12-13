@@ -537,7 +537,7 @@
     "approx": true
    },
    "cls": 801,
-   "credit": null,
+   "credit": "Leto",
    "title": "Pro League · BMW M5 F90",
    "sub": "$772K budget tournament build",
    "note": "Runs a consistent 7.0 s with a neutral launch. Semi Slicks and Vortex Reds complete the build."
@@ -606,6 +606,203 @@
    "title": "Pro League starter kit · Nissan Stagea",
    "sub": "Pro tournaments (R2/X)",
    "note": "Wipple at 24 psi, Drag Slicks, no 2-step. The gearing lands near peak torque on most engines. Proven over 120 hours of play."
+  },
+  {
+   "id": "c-nismo-leto",
+   "cat": "record",
+   "car": 95,
+   "engine": null,
+   "parts": "max",
+   "g": [
+    3.53,
+    2.72,
+    2.15,
+    1.76,
+    1.49,
+    1.29,
+    2.58
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 6.154,
+    "trap": null
+   },
+   "cls": 1074,
+   "credit": "Leto",
+   "title": "GT-R R35 Nismo · Leto's universal AWD tune",
+   "note": "AWD, neutral launch with nitrous. Leto's universal AWD tune: also works for the 1JZ, 2JZ, RB26, VR38, F1X and the stock-engine Audi R8 with the final drive adjusted. Time is Leto's PB in the stock-engine Nismo."
+  },
+  {
+   "id": "c-m5-neutral",
+   "cat": "record",
+   "car": 121,
+   "engine": null,
+   "parts": "max",
+   "g": [
+    1.76,
+    1.38,
+    1.14,
+    0.98,
+    0.86,
+    0.77,
+    4.2
+   ],
+   "track": "quarter",
+   "real": {
+    "et": 6.244,
+    "trap": 209
+   },
+   "cls": 1060,
+   "credit": "mr._.jr0822",
+   "title": "BMW M5 F90 · neutral-launch tune",
+   "note": "AWD, launch in neutral. A 6-gear alternative to Sadderslit's 5-gear M5 tune."
+  },
+  {
+   "id": "c-elise-2jz-top",
+   "cat": "top",
+   "car": 91,
+   "engine": "2JZ",
+   "parts": {
+    "turbo": 27,
+    "intercooler": 13,
+    "pistons": 8,
+    "exhaust": 48,
+    "nos": 7,
+    "ecu": 8
+   },
+   "g": [
+    3.5,
+    2.66,
+    1.98,
+    1.52,
+    1.27,
+    0.92,
+    1.87
+   ],
+   "track": "top",
+   "drafting": 0.8,
+   "real": null,
+   "cls": 889,
+   "credit": "TheLostKingStig",
+   "title": "Lotus Elise · 2JZ · 400 mph",
+   "sub": "Top speed in Cruise · PCR Discord",
+   "note": "TheLostKingStig's 400 mph 2JZ tune. Reach 400 mph in Cruise by drafting behind another car. Max parts without an intake (class 889, as in the screenshot)."
+  },
+  {
+   "id": "c-a110-f1x-half",
+   "cat": "record",
+   "car": 143,
+   "engine": "F1X",
+   "parts": {
+    "turbo": 27,
+    "intercooler": 11,
+    "intake": 12,
+    "pistons": 8,
+    "exhaust": 48,
+    "nos": 7,
+    "ecu": 8
+   },
+   "g": [
+    1.6,
+    1.3,
+    1.11,
+    0.93,
+    0.79,
+    0.68,
+    4.0
+   ],
+   "track": "half",
+   "real": null,
+   "cls": 1018,
+   "credit": "Jort Utility Vehicle",
+   "title": "Alpine A110 (original) · F1X · ½ mile",
+   "sub": "½ mile · PCR Discord",
+   "note": "Jort Utility Vehicle's half-mile F1X tune. Max parts with a PR X Silver intercooler reproduces the screenshot's class 1018 (a VX open intake instead gives the same class and time). No time posted."
+  },
+  {
+   "id": "c-a110-f1x-mile",
+   "cat": "record",
+   "car": 143,
+   "engine": "F1X",
+   "parts": {
+    "turbo": 27,
+    "intercooler": 11,
+    "intake": 12,
+    "pistons": 8,
+    "exhaust": 48,
+    "nos": 7,
+    "ecu": 8
+   },
+   "g": [
+    2.1,
+    1.63,
+    1.33,
+    1.1,
+    0.96,
+    0.88,
+    2.84
+   ],
+   "track": "mile",
+   "real": {
+    "et": 17.787,
+    "trap": null
+   },
+   "cls": 1018,
+   "credit": "Jort Utility Vehicle",
+   "title": "Alpine A110 (original) · F1X · 1 mile",
+   "note": "Jort Utility Vehicle's full-mile F1X tune. Max parts with a PR X Silver intercooler reproduces the screenshot's class 1018 (a VX open intake instead gives the same class and time)."
+  },
+  {
+   "id": "c-elise-spoon-top",
+   "cat": "top",
+   "car": 91,
+   "engine": "Spoon",
+   "parts": {
+    "turbo": 27,
+    "intercooler": 13,
+    "pistons": 8,
+    "exhaust": 48,
+    "nos": 7,
+    "ecu": 8
+   },
+   "g": [
+    3.7,
+    2.8,
+    2.12,
+    1.58,
+    1.2,
+    0.87,
+    2.0
+   ],
+   "track": "top",
+   "drafting": 0.8,
+   "real": null,
+   "credit": "TheLostKingStig",
+   "title": "Lotus Elise · Spoon · 400 mph",
+   "sub": "Top speed in Cruise · PCR Discord",
+   "note": "TheLostKingStig's Spoon tune for 400 mph in Cruise (draft behind another car). Only the ratios were posted: the parts here are assumed to match his 2JZ Elise (max parts without an intake)."
+  },
+  {
+   "id": "c-tourn-eclipse-light",
+   "cat": "tournament",
+   "car": 87,
+   "engine": null,
+   "parts": {},
+   "g": [
+    3.79,
+    2.82,
+    2.21,
+    1.85,
+    1.56,
+    1.33,
+    3.35
+   ],
+   "track": "quarter",
+   "real": null,
+   "credit": "lopniTag",
+   "title": "Light Cup · Mitsubishi Eclipse 2G",
+   "sub": "Budget Light Cup tune · from Cruiser's $20K tournament video",
+   "note": "lopniTag's tune, used in Cruiser's video on winning tournaments for under $20,000. The parts from the video aren't listed, so this preset is a stock Eclipse: fit the cheap parts from the video and the tune still applies."
   }
  ]
 }

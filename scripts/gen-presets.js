@@ -76,7 +76,7 @@ function communityPush(t) {
   const real = t.real ? { et: t.real.et, trap: t.real.trap, approx: !!t.real.approx, src: t.credit ? `${t.credit}'s run` : 'posted run' } : null;
   const sub = t.sub || (t.real ? `${t.real.approx ? '~' : ''}${t.real.et.toFixed(3)} s real · PCR Discord` : 'PCR Discord tuning forum');
   push({ id: t.id, cat: t.cat, title: t.title, sub, note: t.note, verified: !!t.real, real, credit: { name: t.credit, src: 'PCR Discord tuning forum' } },
-    t.car, b, { ratios: t.g.slice(0, 6), fd: t.g[6] }, t.track, { boost: t.boost });
+    t.car, b, { ratios: t.g.slice(0, 6), fd: t.g[6] }, t.track, { boost: t.boost, drafting: t.drafting });
 }
 community.tunes.filter((t) => t.cat === 'record').sort((a, b) => (a.real ? a.real.et : 99) - (b.real ? b.real.et : 99)).forEach(communityPush);
 
@@ -142,6 +142,7 @@ tournamentPick('tourn-r1', 'R1 tournament car', 'Top of R1', { targetLetter: 'R1
 tournamentPick('tourn-r', 'R class tournament car', 'Top of R', { targetLetter: 'R' });
 tournamentPick('tourn-s', 'S class tournament car', 'Top of S', { targetLetter: 'S' });
 community.tunes.filter((t) => t.cat === 'tournament').forEach(communityPush);
+community.tunes.filter((t) => t.cat === 'top').forEach(communityPush);
 
 // ---------------------------------------------------------------- top speed
 {

@@ -210,7 +210,7 @@ function renderPresets() {
   paintPcat(); paintPtrack();
   $('ptrack').style.display = S.pcat === 'class' ? '' : 'none';
   const list = S.pcat === 'community'
-    ? PRESETS.filter((p) => p.credit).sort((a, b) => (a.track === b.track ? 0 : a.track === 'quarter' ? -1 : 1) || ((a.real ? a.real.et : a.result.et) - (b.real ? b.real.et : b.result.et)))
+    ? PRESETS.filter((p) => p.credit).sort((a, b) => { const tr = (p) => ['quarter', 'half', 'mile', 'top'].indexOf(p.track), et = (p) => (p.real ? p.real.et : p.result.et) ?? -(p.result.top || 0); return tr(a) - tr(b) || et(a) - et(b); })
     : PRESETS.filter((p) => p.cat === S.pcat && (S.pcat !== 'class' || p.track === S.ptrack));
   $('pnote').textContent = PNOTES[S.pcat] || '';
   if (!PRESETS.length) { $('pgrid').innerHTML = '<div class="empty">Presets are still being generated. Reload in a moment.</div>'; return; }
