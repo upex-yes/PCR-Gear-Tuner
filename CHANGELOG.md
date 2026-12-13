@@ -1,6 +1,6 @@
 # PCR Gear Tuner – Changelog
 
-## [v4.3.2] – unreleased
+## [v4.3.2] – December 13, 2026
 
 ### Fixed
 - **The tuner no longer tells you to set launch control when your ECU can't.** With a garage build whose ECU has no launch control (or no ECU at all), the launch card said "Set launch control to …". It now says the ECU doesn't have it, tells you to launch off the rev limiter, and shows what a +2STEP or FLUX ECU would gain. In manual mode (ECU unknown) it reads "With launch control, set it to …".
