@@ -4117,6 +4117,450 @@
   }
  },
  {
+  "id": "tourn-x",
+  "cat": "tournament",
+  "title": "X class tournament car",
+  "sub": "Max power",
+  "note": "Picked for tournament win odds, not just time: about 100% to win a whole Pro tournament (King 100%, Light 100%) with good driving (±0.03 s). A normal 6th wins more often here than the glitch tune.",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 93,
+  "carName": "VW Karmann Ghia",
+  "parts": {
+   "engine": [
+    14,
+    "LT5"
+   ],
+   "turbo": [
+    28,
+    "Reddy T60AD (Ruby)"
+   ],
+   "intercooler": [
+    11,
+    "PR X Silver"
+   ],
+   "intake": [
+    12,
+    "HILBORN SCOOP"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.39,
+    2.62,
+    2.14,
+    1.81,
+    1.75,
+    0.9
+   ],
+   "fd": 1.62
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 5.8933730934078445,
+   "trap": 215.11509562446906,
+   "top": 215.11509562446906,
+   "finishedGear": 5,
+   "cls": 1156,
+   "letter": "X",
+   "garageHp": 3710,
+   "weight": 1953,
+   "cost": 11840666,
+   "launchRpm": 8700
+  }
+ },
+ {
+  "id": "tourn-x-low",
+  "cat": "tournament",
+  "title": "Low X class tournament car",
+  "sub": "Just over the X line · glitch 6th",
+  "note": "Picked for tournament win odds, not just time: about 80% to win a whole Pro tournament (King 89%, Light 92%) with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 140,
+  "carName": "Peugeot 205 GTI",
+  "parts": {
+   "engine": [
+    7,
+    "VR38"
+   ],
+   "turbo": [
+    28,
+    "Reddy T60AD (Ruby)"
+   ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "intake": [
+    3,
+    "Honeycomb"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    2.89,
+    2.02,
+    1.54,
+    1.25,
+    1.05,
+    0
+   ],
+   "fd": 3.08
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.064168284756951,
+   "trap": 216.74824439905336,
+   "top": 216.74824439905336,
+   "finishedGear": 5,
+   "cls": 952,
+   "letter": "X",
+   "garageHp": 2729,
+   "weight": 2064,
+   "cost": 11377166,
+   "launchRpm": 9400
+  }
+ },
+ {
+  "id": "tourn-r2",
+  "cat": "tournament",
+  "title": "R2 tournament car",
+  "sub": "Top of R2 · glitch 6th",
+  "note": "Picked for tournament win odds, not just time: about 87% to win a whole Pro tournament (King 93%, Light 97%) with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 93,
+  "carName": "VW Karmann Ghia",
+  "parts": {
+   "engine": [
+    2,
+    "2JZ"
+   ],
+   "turbo": [
+    28,
+    "Reddy T60AD (Ruby)"
+   ],
+   "intercooler": [
+    11,
+    "PR X Silver"
+   ],
+   "intake": [
+    8,
+    "SUMIT DBL BARREL"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    32,
+    "BlastPipes V5 (Side)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.91,
+    2.85,
+    2.16,
+    1.78,
+    1.49,
+    0
+   ],
+   "fd": 2.26
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.097375457548058,
+   "trap": 214.6376673015217,
+   "top": 214.96470204330572,
+   "finishedGear": 5,
+   "cls": 900,
+   "letter": "R2",
+   "garageHp": 2461,
+   "weight": 1965,
+   "cost": 7652666,
+   "launchRpm": 9600
+  }
+ },
+ {
+  "id": "tourn-r1",
+  "cat": "tournament",
+  "title": "R1 tournament car",
+  "sub": "Top of R1 · glitch 6th",
+  "note": "Picked for tournament win odds, not just time: about 86% to win a whole Pro tournament (King 92%, Light 94%) with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 134,
+  "carName": "Subaru R-2",
+  "parts": {
+   "engine": [
+    15,
+    "Spoon"
+   ],
+   "turbo": [
+    28,
+    "Reddy T60AD (Ruby)"
+   ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    16,
+    "MAXPower Racing Duals"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    2.77,
+    2.11,
+    1.56,
+    1.23,
+    1.04,
+    0
+   ],
+   "fd": 3.31
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.311831953388449,
+   "trap": 214.68693315418406,
+   "top": 214.68693315418406,
+   "finishedGear": 5,
+   "cls": 799,
+   "letter": "R1",
+   "garageHp": 2010,
+   "weight": 1293,
+   "cost": 7470666,
+   "launchRpm": 10500
+  }
+ },
+ {
+  "id": "tourn-r",
+  "cat": "tournament",
+  "title": "R class tournament car",
+  "sub": "Top of R · glitch 6th",
+  "note": "Picked for tournament win odds, not just time: about 77% to win a whole Pro tournament (King 85%, Light 90%) with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 100,
+  "carName": "Toyota Corolla AE85 Levin",
+  "parts": {
+   "engine": [
+    15,
+    "Spoon"
+   ],
+   "turbo": [
+    25,
+    "XR BLOWER (24K Gold)"
+   ],
+   "intercooler": [
+    5,
+    "VX Gold"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.95,
+    2.82,
+    2.08,
+    1.64,
+    1.36,
+    0
+   ],
+   "fd": 2.73
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.644833198085215,
+   "trap": 203.3757044961309,
+   "top": 203.5456838388539,
+   "finishedGear": 5,
+   "cls": 697,
+   "letter": "R",
+   "garageHp": 1593,
+   "weight": 2188,
+   "cost": 8440666,
+   "launchRpm": 10700
+  }
+ },
+ {
+  "id": "tourn-s",
+  "cat": "tournament",
+  "title": "S class tournament car",
+  "sub": "Top of S · glitch 6th",
+  "note": "Picked for tournament win odds, not just time: about 80% to win a whole Pro tournament (King 89%, Light 93%) with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 63,
+  "carName": "Volkswagen Golf Mk1",
+  "parts": {
+   "engine": [
+    15,
+    "Spoon"
+   ],
+   "turbo": [
+    28,
+    "Reddy T60AD (Ruby)"
+   ],
+   "pistons": [
+    3,
+    "VX Forge+"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.98,
+    2.74,
+    2.07,
+    1.65,
+    1.36,
+    0
+   ],
+   "fd": 2.87
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 7.165019884667129,
+   "trap": 193.33333192143144,
+   "top": 193.74241883247308,
+   "finishedGear": 5,
+   "cls": 600,
+   "letter": "S",
+   "garageHp": 1222,
+   "weight": 2056,
+   "cost": 3727666,
+   "launchRpm": 10550
+  }
+ },
+ {
   "id": "c-tourn-m5",
   "cat": "tournament",
   "title": "Pro League · BMW M5 F90",
@@ -4354,158 +4798,6 @@
    "garageHp": 2658,
    "weight": 3752,
    "cost": 19520666,
-   "launchRpm": null
-  }
- },
- {
-  "id": "tourn-quarter-x",
-  "cat": "tournament",
-  "title": "Tournament killer · ¼ mile",
-  "sub": "Max power, glitch-tuned 6th",
-  "note": "Opponents copy your tune but get their 6th gear raised to 0.25 and shift into it. You finish in 5th. Read from the code, not yet tested in a real tournament.",
-  "verified": false,
-  "real": null,
-  "credit": null,
-  "carId": 93,
-  "carName": "VW Karmann Ghia",
-  "parts": {
-   "engine": [
-    14,
-    "LT5"
-   ],
-   "turbo": [
-    28,
-    "Reddy T60AD (Ruby)"
-   ],
-   "intercooler": [
-    13,
-    "PR X Black"
-   ],
-   "intake": [
-    7,
-    "VX OPEN INTAKE"
-   ],
-   "pistons": [
-    8,
-    "VX Concept X"
-   ],
-   "exhaust": [
-    48,
-    "Short Pipe (Hood)"
-   ],
-   "nos": [
-    7,
-    "Demon 250 Shot"
-   ],
-   "ecu": [
-    8,
-    "SF Type R +VX FLUX"
-   ]
-  },
-  "boost": null,
-  "tune": {
-   "ratios": [
-    3.39,
-    2.62,
-    2.14,
-    1.81,
-    1.75,
-    0
-   ],
-   "fd": 1.59
-  },
-  "track": "quarter",
-  "drafting": 0,
-  "drive": {
-   "heat": 1,
-   "shiftGap": 0.2,
-   "nosAt": -1.7,
-   "launch": "auto"
-  },
-  "result": {
-   "et": 5.902655008942404,
-   "trap": 216.4795056539696,
-   "top": 216.4795056539696,
-   "finishedGear": 4,
-   "cls": 1156,
-   "letter": "X",
-   "garageHp": 3710,
-   "weight": 1933,
-   "cost": 13249666,
-   "launchRpm": 8550
-  }
- },
- {
-  "id": "tourn-quarter-3m",
-  "cat": "tournament",
-  "title": "Budget tournament car",
-  "sub": "$3M shop build, glitch-tuned 6th",
-  "note": "Opponents copy your tune but get their 6th gear raised to 0.25 and shift into it. You finish in 5th. Read from the code, not yet tested in a real tournament.",
-  "verified": false,
-  "real": null,
-  "credit": null,
-  "carId": 114,
-  "carName": "Dodge Charger 2011-",
-  "parts": {
-   "turbo": [
-    1,
-    "Reddy T58 (24K Gold)"
-   ],
-   "intercooler": [
-    2,
-    "VX R Type"
-   ],
-   "intake": [
-    3,
-    "Honeycomb"
-   ],
-   "pistons": [
-    5,
-    "VX Supreme"
-   ],
-   "exhaust": [
-    14,
-    "VX Titanium-S"
-   ],
-   "nos": [
-    3,
-    "N2O 200 Shot"
-   ],
-   "ecu": [
-    7,
-    "SF Type R: PRO"
-   ]
-  },
-  "boost": null,
-  "tune": {
-   "ratios": [
-    1.45,
-    1.15,
-    0.93,
-    0.78,
-    0.75,
-    0
-   ],
-   "fd": 4.18
-  },
-  "track": "quarter",
-  "drafting": 0,
-  "drive": {
-   "heat": 1,
-   "shiftGap": 0.2,
-   "nosAt": -1.7,
-   "launch": "auto"
-  },
-  "result": {
-   "et": 6.363632250275535,
-   "trap": 202.1671077413117,
-   "top": 202.1671077413117,
-   "finishedGear": 4,
-   "cls": 1013,
-   "letter": "X",
-   "garageHp": 3037,
-   "weight": 4818,
-   "cost": 2766500,
    "launchRpm": null
   }
  },

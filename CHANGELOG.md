@@ -9,6 +9,9 @@
 - **Rate my run** (Race page): enter your real time (and trap speed if you have it) to see how far you are from a clean run and the most likely reasons: launch, tires, nitrous timing or shifting. It also lists what each common mistake costs on your build.
 - **Head to head:** race any preset or saved build in the replay, not just your other setup, with a side-by-side table (time, trap, class, power, weight, shifts) and who wins by how much. Both run with your driving settings.
 - **Share card:** turns your build and tune into an image for Discord or Reddit: car, class, predicted time, gear ratios, final drive, launch settings, parts and the app's link. On a phone it opens the share sheet.
+- **Race a tournament opponent:** the replay's "Race against" list now has your league's final-round opponent next to the world record and Setup B. It launches two frames after the green but its clock starts then, so you'll sometimes see yourself cross first and still lose, like in the game.
+- **Tournament presets picked for win odds:** one build per class (S, R, R1, top of R2, low X and max X). For each class the model tried the best builds with their normal tune and with a glitch 6th and kept the best Pro-tournament odds: about 77–87% to win a whole Pro tournament below max power, and almost every one uses the glitch tune. The PCR Discord tournament setups are still there.
+- **"Take it with you" on the Tune page** too, and Tournament odds now sit above "How to drive it" on the Race page.
 
 ### Fixed
 - The model no longer shifts you into a zeroed 6th gear right before the line.

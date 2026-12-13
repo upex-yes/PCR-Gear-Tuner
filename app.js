@@ -201,7 +201,7 @@ $('heroCars').innerHTML = [93, 140].map((id) => `<img class="px" src="${sprite(i
 const PNOTES = {
   record: 'Real runs: the ¼-mile world record and the best tunes from the official PCR Discord tuning forum, with their posted times and full credit to their authors. Max-parts builds use the forum\'s pinned parts list, and each reproduces the class shown in its screenshot.',
   class: 'The quickest build in each class, from every car and part in the game. Predicted by the race model (about ±0.1 s).',
-  tournament: 'Budget tournament setups from the PCR Discord, plus glitch-tuned builds. The opponent is a copy of your car and tune with a random power roll each round and a 0.067 s head start on the clock; a zeroed 6th leaves it a dead top gear. Load one and check the Tournament odds card on the Race page.',
+  tournament: 'One build per class picked by the model for tournament win odds, not just time (most use a glitch 6th), plus tournament setups from the PCR Discord. The opponent is a copy of your car and tune with a random power roll each round and a 0.067 s head start on the clock; a zeroed 6th leaves it a dead top gear. Load one and check the Tournament odds card on the Race page, or race the opponent in the replay.',
   budget: 'Shop parts only, with the car\'s price included. Predicted by the race model.',
   top: 'Top-speed builds. With a full draft behind another car, the game\'s hard limit of 400 mph becomes the ceiling.',
 };
@@ -213,7 +213,7 @@ function renderPresets() {
   if (!PRESETS.length) { $('pgrid').innerHTML = '<div class="empty">Presets are still being generated. Reload in a moment.</div>'; return; }
   $('pgrid').innerHTML = list.map((p) => {
     const r = p.result;
-    const tag = p.verified ? '<span class="tag ok">Real run</span>' : p.credit ? '<span class="tag pred">Community</span>' : p.cat === 'tournament' ? '<span class="tag exp">Untested</span>' : '<span class="tag pred">Predicted</span>';
+    const tag = p.verified ? '<span class="tag ok">Real run</span>' : p.credit ? '<span class="tag pred">Community</span>' : '<span class="tag pred">Predicted</span>';
     const big = p.real ? `<b>${p.real.approx ? '~' + f1(p.real.et) : f3(p.real.et)}</b><span>s real${p.real.trap ? ' · ' + f0(spd(p.real.trap)) + ' ' + uLbl() : ''} · ${P.TRACKS[p.track].label}<br>model predicts ${f3(r.et)} s</span>`
       : p.track === 'top' ? `<b>${f1(spd(r.top))}</b><span>${uLbl()} top speed</span>` : `<b>${f3(r.et)}</b><span>s · ${f0(spd(r.trap))} ${uLbl()} · ${P.TRACKS[p.track].label}</span>`;
     const chips = [`${f0(r.garageHp)} hp`, `${f0(r.weight)} lbs`, `class ${r.cls}`, r.cost ? fmt$(r.cost) + ' parts' : ''].filter(Boolean).map((t) => `<span class="chip">${t}</span>`).join('');
@@ -759,6 +759,7 @@ function ghostOptions() {
   const opts = [];
   if (S.track === 'quarter' && RUNS.wrQuarter) opts.push(['wr', 'vs world record (5.796)']);
   opts.push(['b', `vs Setup ${S.slot === 'A' ? 'B' : 'A'}`]);
+  if (S.track === 'quarter') opts.push(['tourn', `vs tournament opponent (${S.tourn.league[0].toUpperCase() + S.tourn.league.slice(1)} final)`]);
   getSaved().forEach((b, i) => { if (b.mode === 'build' && b.build && b.build.car) opts.push([`saved:${i}`, `vs saved: ${b.name}`]); });
   PRESETS.filter((p) => p.track === S.track && p.carId).forEach((p) => opts.push([`preset:${p.id}`, `vs ${p.title}`]));
   opts.push(['none', 'Solo run']);
@@ -810,7 +811,7 @@ function renderRace() {
 /* ---------------- head to head */
 function renderH2H(v) {
   const card = $('h2hCard'), g = ghostKey();
-  if (!v.ok || g === 'none' || g === 'wr') { card.hidden = true; return; }
+  if (!v.ok || g === 'none' || g === 'wr' || g === 'tourn') { card.hidden = true; return; }
   let o;
   if (g === 'b') o = { label: 'Setup ' + (S.slot === 'A' ? 'B' : 'A'), res: v.cmp, spec: v.info && v.info.spec, cls: v.info && v.info.cls, garageHp: v.info && v.info.garageHp, name: v.info ? carName(v.info.car) : '' };
   else o = otherRun(g);
@@ -888,7 +889,7 @@ function renderRate(v) {
   body.innerHTML = `<div class="verdict ${cls}">${verdict}</div>${likely}<details style="margin-top:10px"><summary class="muted">What each mistake costs on this build</summary>${table}</details>`;
 }
 /* ---------------- tournament odds */
-const paintLeague = seg('tLeague', [['light', 'Light'], ['king', 'King'], ['pro', 'Pro']], () => S.tourn.league, (v) => { S.tourn.league = v; });
+const paintLeague = seg('tLeague', [['light', 'Light'], ['king', 'King'], ['pro', 'Pro']], () => S.tourn.league, (v) => { S.tourn.league = v; if (typeof replay !== 'undefined') replay.reset(); });
 $('tSkill').addEventListener('change', () => { S.tourn.skill = +$('tSkill').value; update(); });
 const pct = (x) => `${Math.round(x * 100)}%`;
 function renderTourn(v) {
@@ -948,6 +949,13 @@ const replay = (() => {
       while (frames[frames.length - 1].t < 5.796) { const l = frames[frames.length - 1]; frames.push({ t: l.t + 1 / 30, x: l.x + 217 / 2, mph: 217 }); }
       ghost = { label: 'World record', id: 140, frames, et: 5.796 };
     } else if (g === 'b') ghost = { label: 'Setup ' + (S.slot === 'A' ? 'B' : 'A'), id: me.id, frames: [{ t: 0, x: START, mph: 0 }].concat(v.cmp.trace.map((p) => ({ t: p.t, x: p.x, mph: p.mph }))), et: v.cmp.et };
+    else if (g === 'tourn') {
+      // the league's final-round opponent at a typical power roll; it launches 2 frames after the green and its clock starts then
+      const [lo, hi] = P.LEAGUES[S.tourn.league][2];
+      const r = P.simulateOpponent(v.c, v.tune, { ...v.opts, launchRpm: v.launchRpm }, { roll: (lo + hi) / 2, shiftDelay: 1, kick: 0.94, trace: true });
+      const D = 2 / 30;
+      ghost = { label: 'Tournament opponent', id: me.id, frames: [{ t: 0, x: START, mph: 0 }, { t: D, x: START, mph: 0 }].concat(r.trace.map((p) => ({ t: p.t + D, x: p.x, mph: p.mph }))), et: r.et };
+    }
     else if (g.startsWith('saved:') || g.startsWith('preset:')) { const o = otherRun(g); if (o) ghost = { label: o.label, id: o.carId, frames: [{ t: 0, x: START, mph: 0 }].concat(o.res.trace.map((p) => ({ t: p.t, x: p.x, mph: p.mph }))), et: o.res.et }; }
     const units = P.TRACKS[S.track].units;
     const end = Math.max(me.frames[me.frames.length - 1].t, ghost ? ghost.frames[ghost.frames.length - 1].t : 0);
@@ -1153,3 +1161,6 @@ boxes.forEach((b) => b.refresh());
 go(start || (S.build.car != null || S.mode === 'manual' ? S.view || 'garage' : 'presets'), { noScroll: true });
 if (!localStorage.getItem(SEEN)) { try { localStorage.setItem(SEEN, '1'); } catch (e) {} setTimeout(() => $('helpDlg').showModal(), 500); }
 })();
+
+// tune page copy of "Take it with you"
+[['shareBtnT', 'shareBtn'], ['saveBtnT', 'saveBtn2'], ['cardBtnT', 'cardBtn'], ['exportBtnT', 'exportBtn']].forEach(([a, b]) => { const el = $(a); if (el) el.addEventListener('click', () => $(b).click()); });
