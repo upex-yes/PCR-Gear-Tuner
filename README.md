@@ -54,7 +54,8 @@ If yours are off, please [open an issue](https://github.com/upex-yes/PCR-Gear-Tu
 
 | File | What it is |
 |---|---|
-| `index.html`, `app.js`, `app.css` | The app |
+| `index.html`, `app.css`, `js/` | The app: `js/main.js` is the entry point; one module per page plus `core.js` (state and the model glue) and `router.js` |
+| `tests/` | `snapshot.mjs` drives the app in headless Chrome and records what every page shows; compare against `baseline.json` |
 | `physics.js` | Game model and race simulator (also works in Node) |
 | `planner.js` | Build search over every car and part |
 | `data/pcr-db.json` | Every car and performance part, read from the game's code |
