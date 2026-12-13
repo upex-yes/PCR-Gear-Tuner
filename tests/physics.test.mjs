@@ -1,4 +1,5 @@
-// Physics regression test. Replays scripted runs from the real game (tests/fixtures/scripted-runs.json) through the
+// Physics regression test. Replays scripted runs from the real game (tests/fixtures/scripted-runs.json, plus
+// tests/fixtures/heat-runs.json: two builds at tire heats 161-224) through the
 // race model with their exact inputs, and checks two things for each:
 //   1. unchanged: the prediction matches tests/fixtures/physics-expected.json within PIN s (catches accidental changes)
 //   2. accurate:  the prediction is within ACCURACY s of the real game, and the RMS over all runs is under RMS_MAX s
@@ -8,7 +9,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const root = new URL('..', import.meta.url).pathname;
 const P = require(root + 'physics.js'), PL = require(root + 'planner.js'), db = require(root + 'data/pcr-db.json');
-const fx = JSON.parse(readFileSync(root + 'tests/fixtures/scripted-runs.json', 'utf8'));
+const fx = { runs: ['scripted-runs', 'heat-runs'].flatMap((f) => JSON.parse(readFileSync(root + `tests/fixtures/${f}.json`, 'utf8')).runs) };
 const EXPECTED = root + 'tests/fixtures/physics-expected.json';
 const PIN = 0.002, ACCURACY = 0.06, RMS_MAX = 0.03;
 const update = process.argv.includes('--update');
@@ -18,7 +19,7 @@ export function replay(run) {
   for (const [s, [pid]] of Object.entries(run.parts)) b[s] = (db.parts[s] || []).find((x) => x.id === pid) || { id: pid };
   const spec = PL.buildSpec(car, b); if (run.boost != null && spec.turboPsiMax) spec.boostMax = Math.min(spec.turboPsiMax, run.boost + 3);
   const m = PL.makeModelCar(spec), x = run.inputs;
-  const o = { ...PL.raceOpts(spec, { track: 'quarter' }), startX: x.startX, launchRpm: x.launchRpm, tireHeat: x.neutral ? 1 : Math.min(1, x.heatAtGreen / 180), shiftFrames: x.shiftFrames };
+  const o = { ...PL.raceOpts(spec, { track: 'quarter' }), startX: x.startX, launchRpm: x.launchRpm, tireHeat: x.neutral ? 1 : x.heatAtGreen / 180, shiftFrames: x.shiftFrames };
   if (spec.nos) o.nosAt = x.nitrousFromGreen != null ? (x.nitrousFromGreen - 30) / 30 : null;
   if (x.neutral) o.neutral = true;
   return P.simulate(m, { ratios: x.effRatios, fd: 3.54 }, o).et; // effective ratios measured in the game; fdFactor(3.54) = 1

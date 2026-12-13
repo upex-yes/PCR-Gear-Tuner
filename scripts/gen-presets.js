@@ -37,6 +37,21 @@ function push(p, carId, b, tune, track, extra = {}) {
 }
 
 const best = (R) => PL.plan(db, R).results[0];
+
+// Keep the existing preset when the new search didn't beat it: the search has some randomness, and near-ties
+// shouldn't swap a build people already use for a slightly slower one. Same class/budget rules apply, since those
+// don't depend on the race model.
+const { partsFromPreset } = require('./preset-eval.js');
+const PREV = (() => { try { return new Map(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/presets.json'), 'utf8')).map((p) => [p.id, p])); } catch { return new Map(); } })();
+function keepBetter(id, track, cand, score) { // score(e) → higher is better
+  const prev = PREV.get(id); if (!prev || prev.track !== track) return cand;
+  const pb = partsFromPreset(prev.parts), pt = prev.tune, px = { boost: prev.boost ?? undefined, drafting: prev.drafting || 0 };
+  let ep; try { ep = evaluate(prev.carId, pb, pt, track, px); } catch { return cand; }
+  const ec = evaluate(cand.carId, cand.b, cand.tune, track, cand.extra || {});
+  if (score(ep, prev) >= score(ec) - 1e-9) { log('   keeping the existing', id, '(the new search did not beat it)'); return { carId: prev.carId, b: pb, tune: pt, extra: px, kept: true }; }
+  return cand;
+}
+const quicker = (e) => (e.res.et != null ? -e.res.et : -Infinity);
 const partObj = (slot, id) => db.parts[slot].find((p) => p.id === id);
 
 // ---------------------------------------------------------------- records & community
@@ -72,8 +87,10 @@ for (const track of ['quarter', 'half', 'mile']) {
   for (const L of PL.CLASS_LETTERS) {
     const r = best({ track, targetLetter: L });
     if (!r) { log('no build for', track, L); continue; }
-    push({ id: `class-${track}-${L}`, cat: 'class', title: `Class ${L} · ${P.TRACKS[track].label}`, sub: 'Quickest build that stays in the class',
-      note: '' }, r.car.id, r.parts, r.tune, track);
+    const id = `class-${track}-${L}`;
+    const k = keepBetter(id, track, { carId: r.car.id, b: r.parts, tune: r.tune }, (e) => (PL.classLetter(e.cls) === L ? quicker(e) : -Infinity));
+    push({ id, cat: 'class', title: `Class ${L} · ${P.TRACKS[track].label}`, sub: 'Quickest build that stays in the class',
+      note: '' }, k.carId, k.b, k.tune, track, k.extra);
   }
 }
 
@@ -81,8 +98,9 @@ for (const track of ['quarter', 'half', 'mile']) {
 for (const [budget, label] of [[250000, '$250K'], [1000000, '$1M'], [3000000, '$3M'], [10000000, '$10M']]) {
   const r = best({ track: 'quarter', budget, includeCarPrice: true, shopOnly: true });
   if (!r) continue;
+  const k = keepBetter(`budget-${budget}`, 'quarter', { carId: r.car.id, b: r.parts, tune: r.tune }, quicker); // parts and prices don't change with the model
   push({ id: `budget-${budget}`, cat: 'budget', title: `${label} build · ¼ mile`, sub: 'Shop parts only, car price included',
-    note: `Everything, car included, fits in ${label}.` }, r.car.id, r.parts, r.tune, 'quarter');
+    note: `Everything, car included, fits in ${label}.` }, k.carId, k.b, k.tune, 'quarter', k.extra);
 }
 
 // ---------------------------------------------------------------- tournament (picked for win odds)
@@ -119,10 +137,17 @@ function tournamentPick(id, title, sub, R) {
     }
   }
   if (!pick) return;
+  const prev = PREV.get(id);
+  if (prev) { // keep the existing tournament build if it still has at least the new pick's odds
+    const pb = partsFromPreset(prev.parts); const spec = evaluate(prev.carId, pb, prev.tune, 'quarter', { boost: prev.boost ?? undefined }).spec;
+    const league = LEAGUE_OF(PL.classLetter(PL.classRating(spec)));
+    if (league === pick.league) { const o = tournOdds(spec, prev.tune, league);
+      if (o.champion >= pick.o.champion - 1e-9) { log('   keeping the existing', id, '(the new search did not beat it)'); pick = { r: { car: { id: prev.carId }, parts: pb, spec }, tune: prev.tune, glitch: prev.tune.ratios[5] === 0, o, league, boost: prev.boost }; } }
+  }
   const pc = (x) => Math.round(x * 100) + '%';
   const note = `Picked for tournament win odds, not just time: about ${pc(pick.o.champion)} to win a whole ${LEAGUE_NAME[pick.league]} tournament with good driving (±0.03 s). `
     + (pick.glitch ? "Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th." : 'A normal 6th wins more often here than the glitch tune.');
-  push({ id, cat: 'tournament', title: `${title} · ${LEAGUE_NAME[pick.league]}`, sub: sub + (pick.glitch ? ' · glitch 6th' : ''), note }, pick.r.car.id, pick.r.parts, pick.tune, 'quarter');
+  push({ id, cat: 'tournament', title: `${title} · ${LEAGUE_NAME[pick.league]}`, sub: sub + (pick.glitch ? ' · glitch 6th' : ''), note }, pick.r.car.id, pick.r.parts, pick.tune, 'quarter', pick.boost != null ? { boost: pick.boost } : {});
   log('   tournament odds', id, LEAGUE_NAME[pick.league], pc(pick.o.champion), pick.glitch ? 'glitch' : 'normal');
 }
 tournamentPick('tourn-x', 'X class', 'Max power', { targetLetter: 'X' });
@@ -139,7 +164,9 @@ community.tunes.filter((t) => t.cat === 'top').forEach(communityPush);
 {
   const r = best({ track: 'top' });
   push({ id: 'top-speed', cat: 'top', title: 'Top speed', sub: 'Highest aero ceiling, no draft', note: 'Predicted top speed on an open road.' }, r.car.id, r.parts, r.tune, 'top');
-  const d = best({ track: 'top', drafting: 0.8 });
+  const d0 = best({ track: 'top', drafting: 0.8 });
+  const dk = keepBetter('top-speed-draft', 'top', { carId: d0.car.id, b: d0.parts, tune: d0.tune, extra: { drafting: 0.8 } }, (e) => e.res.topMph);
+  const d = { car: { id: dk.carId }, parts: dk.b, tune: dk.tune };
   push({ id: 'top-speed-draft', cat: 'top', title: '400 mph drafting car', sub: 'Street top speed behind another car',
     note: 'With a full draft, drag nearly disappears and the game\'s hard cap of 400 mph (internal speed 200) becomes the limit. Gear it so top gear reaches 400 before the rev limiter.' },
   d.car.id, d.parts, d.tune, 'top', { drafting: 0.8 });

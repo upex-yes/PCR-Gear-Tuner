@@ -1,5 +1,19 @@
 # PCR Gear Tuner – Changelog
 
+## [v4.3.3] – December 13, 2026
+*Burnout heat, and a closer look at the launch*
+
+### New
+- **Overcooked tires cost time, and the app now knows it.** Raced in the game at 161 to 224 tire heat: launch grip peaks when the TIRE HEAT bar is on its **green line (180)** at the green, and drops on either side, about 0.03 s per 10 heat. Burning into the red cost the Golf 0.12 s. The guide's burnout advice is rewritten around the green line ("let go around the orange"), the Burnout setting gains *A bit hot* and *Too hot*, and Rate my run can now flag *Burnout too long*.
+- **Tested in the game, in the tests:** the 13 burnout runs are a new test set (`tests/fixtures/heat-runs.json`).
+
+### Improved
+- **Launch physics, matched frame by frame to the game:** grip doesn't recover on the clutch-drop frame itself; the launch push builds and fades at the game's rate and isn't cut by a shift; and the 2.5 gear test for fast grip recovery sees the clutch drop's brief bog (the RX-7 was 0.07 s slow without it). All 61 scripted runs replay at RMS 0.017 s.
+- **Presets regenerated** with the corrected model. The generator now keeps an existing preset unless the new search actually beats it, so near-ties no longer swap a build people use for a slightly slower one (class A and X, and the R and S tournament builds, kept theirs).
+
+### Known
+- The tournament opponent is still a little too fast (0.004–0.088 s in three logged rounds), so win odds lean slightly pessimistic. Its physics checks out; its shift timing needs more logged rounds.
+
 ## [v4.3.2] – December 13, 2026
 
 ### Fixed

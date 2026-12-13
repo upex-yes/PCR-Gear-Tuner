@@ -12,11 +12,23 @@ Short on time? Read the [quick guide](TECHNIQUE-QUICK.md).
 
 ## 1. Before the green
 
-### Burnout (2WD): burn until the bar turns red
-- Burn out until the TIRE HEAT bar turns red (a heat of about 223), then let go. Heat keeps climbing for a moment, peaks around 234, then cools about 0.25 per frame. **[runs]**
-- By the green it's back to about **180–190**, the green zone. That's where the launch kick is at full strength. **[runs]**
-- Slightly cooler is slightly better: in three identical runs, 182 at the green beat 189 by 0.03 s. **[runs]**
-- Cold tires (heat 86) cut the clutch-drop kick to about 58%. **[runs]**
+### Burnout (2WD): land on the green line at the green
+- **The TIRE HEAT bar is a straight 0–275 scale, and its green line (with the small red marker above it) is exactly 180.** That's the best launch grip. The fill turns orange around 200 and red from about 240. **[runs, measured from screenshots]**
+- **Aim to have the fill on the green line when the lights drop.** Tires hotter than 180 launch with less grip, and so do colder ones: the grip factor is `1 − |heat − 180| / 180`. **[code, runs]**
+- **Burning into the red costs time.** Same car, same everything, only the burnout changed: **[runs, 2 builds]**
+
+  | Heat at the green | Golf Mk1 (1,222 hp) | Subaru R-2 (122 hp) |
+  |---|---|---|
+  | 161–164 (too cold) | | +0.062 s |
+  | 181–185 | 7.116 s | 9.817 s |
+  | 186–194 | +0.009 s | +0.015 s |
+  | 203–209 | +0.048 s | +0.078 s |
+  | 214 | +0.085 s | |
+  | 224 | +0.124 s | |
+
+  That's roughly **0.03 s per 10 heat away from 180** on these cars. Stronger cars lose less (the model says 0.01–0.02 s at 200–210).
+- **When to let go:** heat keeps climbing for a moment after you let off, then cools about 0.2–0.25 per frame (6–8 per second). The countdown takes at least 4.3 s after both cars stop, so let go around the orange, not the red. On the Golf, letting go at 200 landed at 184.5 at the green; letting go at 215 landed at 194. If the other car is still doing its burnout, you'll wait longer and cool more. **[runs]**
+- The launch kick itself doesn't drop above 180; only the grip does. Cold tires (heat 86) cut the kick to about 58%. **[runs]**
 
 ### AWD: no burnout, so neutral launch
 - **AWD cars can't do a burnout.** Gas in the box just launches the car, and holding the brake does nothing. **[runs]**

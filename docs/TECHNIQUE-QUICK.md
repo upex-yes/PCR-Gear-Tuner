@@ -3,7 +3,7 @@
 The short version. Details and sources are in the [complete guide](TECHNIQUE.md).
 
 ## Every drag race
-1. **2WD: burn out until the TIRE HEAT bar turns red, then let go.** It cools into the green zone (about 180–190) by the time the lights drop.
+1. **2WD: burn out, then let go so the TIRE HEAT bar sits on its green line (180) when the lights drop.** Let go around the orange: it cools about 7 a second while you stage. Burning into the red costs up to 0.1 s.
 2. **AWD: no burnout (it can't), so neutral launch.** Shift into N during the countdown, hold the throttle on the limiter, and shift into 1st on the green with the throttle still down. A neutral launch ignores tire heat.
 3. **2WD staging: clutch (C) in, throttle down** against launch control, and drop the clutch on the green.
 4. **Press nitrous about 1.7 s before the green** (about a second into the countdown). It's at full strength at launch, and the launch kick includes it.

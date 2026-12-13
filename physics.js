@@ -138,7 +138,11 @@
     // ---- Clutch-drop launch (ob_car Step, "launch" block)
     // Tire heat factor: ~1 after a burnout, ~0 on cold tires (AWD always counts as 1).
     // tire_heat runs 60..275; factor = heat/180 up to 180, then falls off. Cold tires (60) → 1/3.
-    const heat = car.awd ? 1 : clamp(opts.tireHeat ?? (opts.warmTires === false ? 1 / 3 : 1), 0, 1);
+    // tireHeat = tire_heat / 180 (values over 1 = hotter than 180). The kick uses min(1, heat/180); the starting grip
+    // peaks at 180 and falls off either side: 1 − |heat − 180| / 180 (logged on 34 clutch launches, 182 to 199 heat).
+    const heatRaw = car.awd ? 1 : clamp(opts.tireHeat ?? (opts.warmTires === false ? 1 / 3 : 1), 0, 2);
+    const heat = Math.min(1, heatRaw);
+    const gripHeat = opts.gripHeat === false ? heat : heatRaw <= 1 ? heatRaw : Math.max(0, 2 - heatRaw);
     const le = engineAt(car, launchRpm, boost);
     const gripTerm = 0.5 + clamp((car.grip / 1500) * 0.5, 0, 0.5);
     const rpmTerm = 1 - clamp(launchRpm / 4000, 0, 1);
@@ -166,6 +170,7 @@
     const hold = LAUNCH_HOLD * spin * gripScale, ramp = Math.max(1e-6, LAUNCH_RAMP * spin * gripScale);
     rpm = Math.round((v / 2) * gear[0] * 180 + IDLE_RPM + curGas);
     const firstEff = eff[0];
+    let launchBogAmt = 0; // how far the clutch drop bogs 1st (the 2.5 grip test sees the bogged ratio for 4 frames)
     const minGapFrames = Math.round((opts.minShiftGap ?? 0.3) * FPS); // human shift reaction
     let lastShift = 0, pendingShift = false, lastSpool = 0, aiAbove = 0, aiLow = 0, aiBlocked = -1;
     // Nitrous: 30-frame "boot" after pressing, then the shot eases in (lerp 0.1) for
@@ -184,12 +189,12 @@
       gasRpm = GAS_RPM; curGas = 0; // v5: dropping the clutch (or into gear from N) resets current_gas_rpm; it ramps back
       // v5: the drop also bogs 1st like a shift does: ratio lowered by clamp(1 - RPM×0.00015, 0, 0.3), recovering by halves
       const rpmAfter = Math.round((v / 2) * gear[0] * 180 + IDLE_RPM);
-      const lbog = clamp(1 - rpmAfter * 0.00015, 0, 0.3);
+      const lbog = clamp(1 - rpmAfter * 0.00015, 0, 0.3); launchBogAmt = opts.neutral ? 0 : lbog;
       if (lbog > 0 && opts.launchBog) { gearO = gear[0]; gear[0] = gearO - lbog; curBog = gear[0]; bogS = gear[0]; slip = 2; }
       // starting grip / wheelspin use the launch output with the pre-green nitrous included
-      ws = clamp(gripTerm * clamp(1 - ((lk.HP + lk.TQ) * 0.5 - 80) * 0.0007, 0.3, 1) * heat + rpmTerm, 0, 1);
+      ws = clamp(gripTerm * clamp(1 - ((lk.HP + lk.TQ) * 0.5 - 80) * 0.0007, 0.3, 1) * gripHeat + rpmTerm, 0, 1);
       // a neutral drop starts grip at the wheel_spin value (logged in 9 neutral launches, 298 to 5,000 HP+TQ); a clutch drop uses the ×2 formula
-      nt = opts.neutral ? ws : clamp(gripTerm * clamp(1 - ((lk.HP + lk.TQ) * 2 - 80) * 0.0007, 0.3, 1) * heat + rpmTerm, 0, 1);
+      nt = opts.neutral ? ws : clamp(gripTerm * clamp(1 - ((lk.HP + lk.TQ) * 2 - 80) * 0.0007, 0.3, 1) * gripHeat + rpmTerm, 0, 1);
     }
     const gasRate = clamp(car.power * 0.0007, 0.2, 0.8);
     const shifts = [];
@@ -203,7 +208,9 @@
     }
     while (frame < maxFrames) {
       // ---- Begin step: smoothed values
-      curPowerCx = approach(curPowerCx, powerCx, 0.5);
+      // launch push: eases at 0.3 from the frame after the kick, held 10 frames, then fades at 0.3; a shift doesn't cut it (logged)
+      if (!V5 || opts.oldPush) curPowerCx = approach(curPowerCx, powerCx, 0.5);
+      else if (frame !== (opts.neutral ? 1 : 0)) curPowerCx = approach(curPowerCx, powerCx, 0.3);
       curGas = approach(curGas, gasRpm, gasRate);
       const boostPrev = boost; // v5: the engine reads last frame's boost (verified per frame in the emulator)
       boost = approach(boost, boostSet, 0.8);
@@ -219,7 +226,7 @@
       // ---- Step: drive force from last frame's RPM
       const e = engineAt(car, rpm, V5 ? boostPrev : boost, nosHp);
       // launch push: counted in 1st, cleared after 10 frames or on reaching 2nd
-      if (powerCx > 0) { if (g === 0) powerCount++; if (powerCount > 10 || g >= 1) { powerCx = 0; powerCount = 0; } }
+      if (powerCx > 0) { if (g === 0 || (V5 && !opts.oldPush)) powerCount++; if (powerCount > 10 || ((!V5 || opts.oldPush) && g >= 1)) { powerCx = 0; powerCount = 0; } }
       // drafting (street top-speed runs): the car ahead adds up to +0.8 to the drag factor
       const wind = tract >= 1 ? clamp(1 - v / car.maxXspeed + drafting, 0, 1) : 1;
       v = clamp(v, -35, 200);
@@ -232,25 +239,32 @@
       if (V5 && pendingShift) { runAcc = 0; noDrive = true; } // v5: the shift frame has no drive
       // ---- traction recovery (wheel_spin / no_traction), in the game's block order
       tus = 1 - clamp((rpm / 7000) * 2, 0, 1) + 0.05;
+      // the kick frame shows the starting grip untouched: recovery starts the frame after (logged)
+      const kickFrame = V5 && opts.kickRecover !== true && frame === (opts.neutral ? 1 : 0);
+      const wsK = ws, ntK = nt, tractK = tract;
       // 3rd gear and up: wheel_spin = 1 and traction_update_speed = 0.6, so current_car_xpos snaps to full (game [732]-[735]; logged on the AWD M5/F-Type/Stagea)
       if (V5 && g >= 2 && !opts.no3rdSnap) { tus = 0.6; ws = 1; }
       if (g > 0 && !car.awd) {                 // 2nd gear and up
         ws = clamp(ws + 0.05, 0, 1);
         if (tract < 1) { tract += 0.01; if (opts.noScrub !== true && opts.noScrub !== 'tract' && opts.noScrub !== 'upper+tract') v = Math.max(0, v - 0.125); }
       }
-      if (car.awd || firstEff < 2.5) {         // every gear
+      // the game tests the live 1st ratio: the clutch drop bogs it by clamp(1 − RPM×0.00015, 0, 0.3) for frames 2–5, which can
+      // take a ratio just over 2.5 under it (logged: RX-7 2.501, Prius 2.546 recover at 0.07 for exactly those 4 frames)
+      const lowRatio = firstEff < 2.5 || (V5 && !opts.noBogGrip && g === 0 && frame >= 2 && frame <= 5 && firstEff - launchBogAmt < 2.5);
+      if (car.awd || lowRatio) {         // every gear
         ws = clamp(ws + 0.01, 0, 1);
         if (nt < 1) nt += 0.0007;
         if (tract < 1) { tract += 0.005; if (opts.noScrub !== true && opts.noScrub !== 'tract' && opts.noScrub !== 'upper+tract') v = Math.max(0, v - 0.125); }
       }
-      if (rpm > 4000 && g === 0 && (!car.awd || firstEff >= 2.5)) {
+      if (rpm > 4000 && g === 0 && (!car.awd || !lowRatio)) {
         ws = clamp(ws + 0.01 / (1 - clamp(rpm / 10800, 0.01, 1)), 0, 1);
         if (nt < 0.2 && tract > 0.5) tract -= 0.005;
       }
       if (v > 90) ws = 1;
       // grip recovers +0.07/frame on AWD or when 1st's effective ratio is under 2.5 (the game's 'every gear' traction block), else +0.02
       // (logged on 48 builds: the split is exact at 2.5 for 2WD; every AWD launch recovers at 0.07)
-      if (nt < 1) nt = clamp(nt + (V5 ? (car.awd || firstEff < 2.5 ? 0.07 : 0.02) : 0.02), 0, 1);
+      if (nt < 1) nt = clamp(nt + (V5 ? (car.awd || lowRatio ? 0.07 : 0.02) : 0.02), 0, 1);
+      if (kickFrame) { ws = wsK; nt = ntK; if (opts.kickTract !== true) tract = tractK; }
 
       launchFrames++;
       if (!V5 && !opts.noHold && spin > 0 && launchFrames < hold + ramp) runAcc *= clamp((launchFrames - hold) / ramp, 0, 1);
@@ -318,9 +332,10 @@
       } else if (opts.shiftFrames ? (g < n - 1 && opts.shiftFrames.includes(frame)) : (g < n - 1 && frame - lastShift >= minGapFrames && (opts.aiShift || eff[g + 1] >= 0.1))) { // never shift into a zeroed (glitch) gear yourself
         const target = shiftAt(g);
         let doShift;
-        if (opts.aiShift) { // tournament opponent: shift once RPM has been at REV_LIMIT − 500 for its rolled delay
+        if (opts.aiShift && !opts.shiftFrames) { // tournament opponent: shift once RPM has been at REV_LIMIT − 500 for its rolled delay
           aiAbove = rpm >= car.redline - 500 ? aiAbove + 1 : 0;
-          doShift = aiAbove >= (opts.aiShift.delay ?? 1) && g + 1 !== aiBlocked;
+          // the wait is rolled per shift: difficulty_offset_shift + irandom(4) (logged: 0–4 extra frames, mean 2.1)
+          doShift = aiAbove >= (opts.aiShift.delays ? opts.aiShift.delays[g] ?? opts.aiShift.delay ?? 1 : opts.aiShift.delay ?? 1) && g + 1 !== aiBlocked;
           if (doShift) aiAbove = 0;
         } else if (opts.shiftFrames) doShift = true; else if (target == null) {
           // shift as soon as the next gear pulls harder (or at the limiter)
@@ -544,7 +559,8 @@
   function simulateOpponent(car, tune, base = {}, o = {}) {
     const c = { ...car, power: car.power * (1 + (o.roll ?? 0)) };
     const r = simulate(c, { ratios: [0, 0, 0, 0, 0, 0], fd: tune.fd }, {
-      ...base, effOverride: opponentGears(tune), aiShift: { delay: o.shiftDelay ?? 1 }, neutral: false,
+      ...base, effOverride: opponentGears(tune), aiShift: { delay: o.shiftDelay ?? 1, delays: o.shiftDelays }, neutral: false,
+      shiftFrames: o.shiftFrames, // shiftFrames / shiftDelays: replay a logged round
       tireHeat: o.kick ?? 1, launchRpm: car.redline - 200, startX: 751.6, trace: !!o.trace, noScrub: o.noScrub ?? 'tract',
       nosAt: base.nosAt != null ? -3 : null, // it hits nitrous early: ~246 of a 250 shot at the green (logged)
     });
