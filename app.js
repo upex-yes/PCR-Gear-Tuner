@@ -194,12 +194,13 @@ function renderCarbar() {
 }
 
 /* ================================================================ PRESETS */
-const PCATS = [['record', 'Proven tunes'], ['class', 'Best per class'], ['tournament', 'Tournament'], ['budget', 'Budget'], ['top', 'Top speed']];
+const PCATS = [['record', 'Proven tunes'], ['community', 'Community'], ['class', 'Best per class'], ['tournament', 'Tournament'], ['budget', 'Budget'], ['top', 'Top speed']];
 const paintPcat = seg('pcat', PCATS, () => S.pcat, (v) => { S.pcat = v; });
 const paintPtrack = seg('ptrack', TRACK_ITEMS.slice(0, 3), () => S.ptrack, (v) => { S.ptrack = v; });
 $('heroCars').innerHTML = [93, 140].map((id) => `<img class="px" src="${sprite(id)}" alt="">`).join('');
 const PNOTES = {
   record: 'Real runs: the ¼-mile world record and the best tunes from the official PCR Discord tuning forum, with their posted times and full credit to their authors. Max-parts builds use the forum\'s pinned parts list, and each reproduces the class shown in its screenshot.',
+  community: 'Every build and tune shared by the community: the PCR Discord tuning forum and runs submitted through the app, credited to the people who made them. Got a run of your own? Load your build, enter your time in Rate my run on the Race page and press Submit this run.',
   class: 'The quickest build in each class, from every car and part in the game. Predicted by the race model (about ±0.1 s).',
   tournament: 'One build per class picked by the model for tournament win odds, not just time (most use a glitch 6th), plus tournament setups from the PCR Discord. The opponent is a copy of your car and tune with a random power roll each round and a 0.067 s head start on the clock; a zeroed 6th leaves it a dead top gear. Load one and check the Tournament odds card on the Race page, or race the opponent in the replay.',
   budget: 'Shop parts only, with the car\'s price included. Predicted by the race model.',
@@ -208,7 +209,9 @@ const PNOTES = {
 function renderPresets() {
   paintPcat(); paintPtrack();
   $('ptrack').style.display = S.pcat === 'class' ? '' : 'none';
-  const list = PRESETS.filter((p) => p.cat === S.pcat && (S.pcat !== 'class' || p.track === S.ptrack));
+  const list = S.pcat === 'community'
+    ? PRESETS.filter((p) => p.credit).sort((a, b) => (a.track === b.track ? 0 : a.track === 'quarter' ? -1 : 1) || ((a.real ? a.real.et : a.result.et) - (b.real ? b.real.et : b.result.et)))
+    : PRESETS.filter((p) => p.cat === S.pcat && (S.pcat !== 'class' || p.track === S.ptrack));
   $('pnote').textContent = PNOTES[S.pcat] || '';
   if (!PRESETS.length) { $('pgrid').innerHTML = '<div class="empty">Presets are still being generated. Reload in a moment.</div>'; return; }
   $('pgrid').innerHTML = list.map((p) => {
@@ -887,7 +890,21 @@ function renderRate(v) {
     likely = `<div class="sub2">Most likely</div>${scored.map((m) => `<div class="hint"><b>${m.name}</b> (about +${m.dEt.toFixed(3)} s${m.dTrap && Math.abs(m.dTrap) >= 0.05 ? `, trap ${m.dTrap > 0 ? '+' : '−'}${Math.abs(m.dTrap).toFixed(1)}` : ''}). ${m.fix}</div>`).join('')}
       ${trapDiff == null ? '<p class="note">Add your trap speed to tell launch problems (same trap, slower time) from shifting and nitrous problems (lower trap).</p>' : ''}`;
   }
-  body.innerHTML = `<div class="verdict ${cls}">${verdict}</div>${likely}<details style="margin-top:10px"><summary class="muted">What each mistake costs on this build</summary>${table}</details>`;
+  body.innerHTML = `<div class="verdict ${cls}">${verdict}</div>${likely}<details style="margin-top:10px"><summary class="muted">What each mistake costs on this build</summary>${table}</details>
+    <div class="row" style="margin-top:12px;align-items:center"><button class="btn sm" id="submitRun"><svg><use href="#i-share"/></svg>Submit this run</button><span class="note" style="margin:0">Opens a GitHub issue with this build, tune and time filled in. Add a video or screenshot and it helps make the model better.</span></div>`;
+  $('submitRun').addEventListener('click', () => submitRun(v, t, trap));
+}
+/** Open a pre-filled run submission (GitHub issue form, .github/ISSUE_TEMPLATE/submit-run.yml). */
+function submitRun(v, t, trap) {
+  if (S.mode === 'build' && !v.info) { toast('Pick a car first'); return; }
+  const car = S.mode === 'build' ? carName(v.info.car) : 'Custom car';
+  const q = new URLSearchParams({
+    template: 'submit-run.yml',
+    title: `[Run] ${car} · ${t.toFixed(3)} s · ${P.TRACKS[S.track].label}`,
+    time: t.toFixed(3), trap: trap > 0 ? `${trap} ${uLbl()}` : '', track: P.TRACKS[S.track].label, car,
+    setup: setupLines(v).join('\n') + `\n\nModel's clean run: ${f3(v.res.et)} s`, share: shareUrl(),
+  });
+  window.open('https://github.com/upex-yes/PCR-Gear-Tuner/issues/new?' + q.toString(), '_blank', 'noopener');
 }
 /* ---------------- tournament odds */
 const paintLeague = seg('tLeague', [['light', 'Light'], ['king', 'King'], ['pro', 'Pro']], () => S.tourn.league, (v) => { S.tourn.league = v; if (typeof replay !== 'undefined') replay.reset(); });
@@ -1039,11 +1056,14 @@ $('playBtn').addEventListener('click', () => replay.play());
 new ResizeObserver(() => replay.draw()).observe($('replay'));
 
 /* ================================================================ share / export */
+function shareUrl() {
+  const o = { v: 4, mode: S.mode, build: S.mode === 'build' ? S.build : undefined, manual: S.mode === 'manual' ? S.manual : undefined, tune: { ratios: slot().ratios, fd: slot().fd }, track: S.track, drive: S.drive, shiftMode: S.shiftMode, shiftRpm: S.shiftRpm };
+  return location.origin + location.pathname + '#s=' + b64(o);
+}
 async function share() {
   const v = compute();
   if (S.mode === 'build' && !v.info) { toast('Pick a car first'); return; }
-  const o = { v: 4, mode: S.mode, build: S.mode === 'build' ? S.build : undefined, manual: S.mode === 'manual' ? S.manual : undefined, tune: { ratios: slot().ratios, fd: slot().fd }, track: S.track, drive: S.drive, shiftMode: S.shiftMode, shiftRpm: S.shiftRpm };
-  const url = location.origin + location.pathname + '#s=' + b64(o);
+  const url = shareUrl();
   try { if (navigator.share && matchMedia('(pointer:coarse)').matches) { await navigator.share({ title: 'PCR build', url }); return; } await navigator.clipboard.writeText(url); toast('Link copied'); }
   catch (e) { prompt('Copy this link:', url); }
 }
@@ -1101,9 +1121,9 @@ $('cardBtn').addEventListener('click', async () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   toast('Card saved');
 });
-$('exportBtn').addEventListener('click', () => {
-  const v = compute(); if (!v.ok) { toast('Nothing to export yet'); return; }
-  const L = ['PCR Tuner — build & tune', new Date().toLocaleString(), ''];
+/** The build, tune and predicted run as plain text (Export .txt and run submissions). */
+function setupLines(v) {
+  const L = [];
   if (S.mode === 'build') {
     const { car, b, spec, cls, garageHp } = v.info;
     L.push(`Car: ${carName(car)} (#${car.id}, ${carSub(car)})`);
@@ -1115,6 +1135,11 @@ $('exportBtn').addEventListener('click', () => {
   L.push(`${P.TRACKS[S.track].label}: ${isTop() ? f1(spd(v.res.topMph)) + ' ' + uLbl() : f3(v.res.et) + ' s at ' + f1(spd(v.res.trap)) + ' ' + uLbl()}`);
   if (v.usingLC) L.push(`Launch control: ${f0(v.lc.rpm)} rpm`);
   v.res.shifts.forEach((s) => L.push(`Shift ${s.from}→${s.from + 1}: ${f0(spd(s.mph))} ${uLbl()}, ${f0(s.rpm)} rpm, ${f2(s.t)} s`));
+  return L;
+}
+$('exportBtn').addEventListener('click', () => {
+  const v = compute(); if (!v.ok) { toast('Nothing to export yet'); return; }
+  const L = ['PCR Tuner — build & tune', new Date().toLocaleString(), '', ...setupLines(v)];
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\n')], { type: 'text/plain' }));
   a.download = `PCR_${S.mode === 'build' && v.info ? 'car' + v.info.car.id : 'custom'}_${S.track}.txt`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });

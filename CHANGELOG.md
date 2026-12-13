@@ -11,6 +11,8 @@
 - **Share card:** turns your build and tune into an image for Discord or Reddit: car, class, predicted time, gear ratios, final drive, launch settings, parts and the app's link. On a phone it opens the share sheet.
 - **Race a tournament opponent:** the replay's "Race against" list now has your league's final-round opponent next to the world record and Setup B. It launches two frames after the green but its clock starts then, so you'll sometimes see yourself cross first and still lose, like in the game.
 - **Tournament presets picked for win odds:** one build per class (S, R, R1, top of R2, low X and max X). For each class the model tried the best builds with their normal tune and with a glitch 6th and kept the best Pro-tournament odds: about 77–87% to win a whole Pro tournament below max power, and almost every one uses the glitch tune. The PCR Discord tournament setups are still there.
+- **Submit your run:** after you enter a time in Rate my run, **Submit this run** opens a GitHub issue with your build, tune, launch settings, time and the model's prediction already filled in, plus a link that reopens the exact setup. Add a video or screenshot and it can become a community preset and a new check for the race model.
+- **Community tab** on the Presets page: every build and tune shared by the community (the PCR Discord tuning forum, the tournament setups and submitted runs) in one list, credited to the people who made them.
 - **"Take it with you" on the Tune page** too, and Tournament odds now sit above "How to drive it" on the Race page.
 
 ### Fixed
