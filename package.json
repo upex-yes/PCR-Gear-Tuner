@@ -6,6 +6,7 @@
     "test": "node tests/physics.test.mjs && node tests/presets.test.mjs",
     "test:pages": "node tests/snapshot.mjs /tmp/pcr-snapshot.json && node tests/compare.mjs tests/baseline.json /tmp/pcr-snapshot.json",
     "serve": "node tests/serve.js . 8765",
-    "presets": "node scripts/gen-presets.js"
+    "presets": "node scripts/gen-presets.js",
+    "bench:planner": "node tests/planner-bench.cjs"
   }
 }

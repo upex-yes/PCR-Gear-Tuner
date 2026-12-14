@@ -1,6 +1,6 @@
 /* PCR Tuner · garage.js: the Garage page: car and part search, stats, saved builds and "Find a better build". */
-import { $, DB, P, PL, S, SAVED, SLOTS, SLOT_LABEL, TRACK_ITEMS, carName, carSub, clamp, clsIcon, compute, defTune, esc, f0, f1, f2, f3, findCar, findPart, fmt$, isTop, save, shownPsi, slot, spd, sprite, statOf, toast, uLbl } from './core.js';
-import { go, registerPage, seg, update } from './router.js';
+import { LEAGUE_NAME, baseOpts, leagueOfLetter, $, DB, P, PL, S, SAVED, SLOTS, SLOT_LABEL, TRACK_ITEMS, carName, carSub, clamp, clsIcon, compute, defTune, esc, f0, f1, f2, f3, findCar, findPart, fmt$, isTop, save, shownPsi, slot, spd, sprite, statOf, toast, uLbl } from './core.js';
+import { registerPage, seg, update } from './router.js';
 import { loadBuild } from './presets.js';
 import { buildGears } from './tune.js';
 import { share } from './share.js';
@@ -199,6 +199,7 @@ $('saveOk').addEventListener('click', () => {
 /* ---------------- find a better build */
 const paintFTrack = seg('fTrack', TRACK_ITEMS, () => S.find.track, (v) => { S.find.track = v; });
 const paintFCar = seg('fCar', null, () => S.find.car, (v) => { S.find.car = v; });
+const paintFGoal = seg('fGoal', null, () => S.find.goal || 'time', (v) => { S.find.goal = v; });
 $('fClass').innerHTML = `<button data-v="">Any</button>` + PL.CLASS_LETTERS.map((L) => `<button data-v="${L}" aria-label="Class ${L}">${clsIcon(L, 'lg')}</button>`).join('');
 $('fClass').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { S.find.target = b.dataset.v; paintFind(); save(); } });
 const FIND_FIELDS = { fBudget: 'budget', fOwned: 'owned', fInduction: 'induction', fRegion: 'region', fDrive: 'drive', fMaxPart: 'maxPart' };
@@ -206,7 +207,7 @@ const FIND_CHECKS = { fShop: 'shop', fNoSwap: 'noSwap', fNoNos: 'noNos', fCarPri
 Object.entries(FIND_FIELDS).forEach(([id, k]) => $(id).addEventListener('change', () => { S.find[k] = $(id).value; save(); }));
 Object.entries(FIND_CHECKS).forEach(([id, k]) => $(id).addEventListener('change', () => { S.find[k] = $(id).checked; save(); }));
 function paintFind() {
-  paintFTrack(); paintFCar();
+  paintFTrack(); paintFCar(); paintFGoal(); $('fGoalRow').hidden = S.find.track !== 'quarter';
   $('fClass').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === (S.find.target || ''))));
   Object.entries(FIND_FIELDS).forEach(([id, k]) => { if (document.activeElement !== $(id)) $(id).value = S.find[k] ?? ''; });
   Object.entries(FIND_CHECKS).forEach(([id, k]) => { $(id).checked = !!S.find[k]; });
@@ -229,11 +230,30 @@ $('findBtn').addEventListener('click', () => {
   setTimeout(() => {
     try {
       const out = PL.plan(DB, R, (f, msg) => { $('prog').firstElementChild.style.width = Math.round(f * 100) + '%'; $('progText').textContent = msg; });
-      findResults = out.results; renderFind(F.track);
+      findResults = out.results;
+      if ((F.goal || 'time') === 'tourn' && F.track === 'quarter') rankForTournament(findResults);
+      renderFind(F.track);
     } catch (err) { $('findList').innerHTML = `<div class="empty">Something went wrong: ${esc(err.message)}</div>`; }
     btn.classList.remove('busy'); btn.lastChild.textContent = 'Find builds'; $('prog').style.display = 'none'; $('progText').textContent = '';
   }, 30);
 });
+/**
+ * Tournaments: give each build its best tournament tune (its own, or with a glitch 6th) and rank by the
+ * chance of winning its league (from its class), quickest first on a tie.
+ */
+function rankForTournament(results) {
+  for (const r of results) {
+    const c = PL.makeModelCar(r.spec), o = { ...baseOpts(c), track: 'quarter' };
+    let launchRpm = o.neutral ? c.redline - 200 : c.redline - 300;
+    if (!o.neutral && r.spec.launchControl) { const lc = P.bestLaunch(c, r.tune, o); if (lc && lc.gain > 0.001) launchRpm = lc.rpm - 300; }
+    const league = leagueOfLetter(PL.classLetter(r.classRating)) || S.tourn.league;
+    const t = P.tournamentTune(c, r.tune, { ...o, launchRpm }, { league, sigma: +S.tourn.skill, samples: 300 });
+    if (!t.best) continue;
+    r.tune = t.best.tune; r.res = P.simulate(c, r.tune, { ...o, launchRpm }); r.sc = r.res.et;
+    r.tourn = { league, odds: t.best.odds.champion, glitch: t.best.glitch };
+  }
+  results.sort((a, b) => (b.tourn ? b.tourn.odds : -1) - (a.tourn ? a.tourn.odds : -1) || a.sc - b.sc);
+}
 function renderFind(track) {
   if (!findResults.length) { $('findList').innerHTML = '<div class="empty">No build fits. Try a bigger budget or fewer filters.</div>'; return; }
   const top = track === 'top';
@@ -249,7 +269,7 @@ function renderFind(track) {
       return `<div><b>${s === 'turbo' ? 'Turbo / SC' : SLOT_LABEL[s]}</b><span class="${chg ? 'chg' : ''}">${has ? esc(p.name) : '—'}</span>${has && p.owned ? '<span class="own">owned</span>' : ''}</div>`;
     }).join('');
     return `<div class="build"><div class="im"><img class="px" src="${sprite(r.car.id)}" alt=""></div>
-      <div class="top"><span class="rk">#${i + 1}</span><span class="et">${main}</span>${clsIcon(PL.classLetter(r.classRating), 'sm')}<span class="muted" style="font-size:12px">class ${r.classRating}</span>${gain}</div>
+      <div class="top"><span class="rk">#${i + 1}</span><span class="et">${main}</span>${clsIcon(PL.classLetter(r.classRating), 'sm')}<span class="muted" style="font-size:12px">class ${r.classRating}</span>${gain}${r.tourn ? `<span class="chip good">${Math.round(r.tourn.odds * 100)}% to win the ${LEAGUE_NAME[r.tourn.league]}${r.tourn.glitch ? ' · glitch 6th' : ''}</span>` : ''}</div>
       <div class="car">${esc(carName(r.car))} · ${f0(PL.garageHp(r.spec))} hp · ${f0(r.spec.weight)} lbs · ${r.cost ? fmt$(r.cost) + ' to buy' : 'nothing to buy'}</div>
       <div class="plist">${plist}</div>
       <div class="row"><button class="btn primary sm" data-use="${i}">Use this build</button></div></div>`;
@@ -263,7 +283,7 @@ $('findList').addEventListener('click', (e) => {
   const parts = {}; for (const [s] of SLOTS) { const p = r.parts[s]; if (p && !p.none) parts[s] = { id: p.id, name: p.name }; }
   for (const [s, v] of Object.entries(parts)) { const k = PL.partKey(s, v); S.owned = S.owned.filter((x) => x !== k); }
   loadBuild({ carId: r.car.id, parts, tune: r.tune, track: S.find.track });
-  toast('Build loaded with its tune'); go('race', { play: true });
+  update(); toast('Build loaded with its tune'); window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 $('shareBuildBtn').addEventListener('click', share);
 

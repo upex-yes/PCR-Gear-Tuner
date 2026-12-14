@@ -164,7 +164,10 @@ community.tunes.filter((t) => t.cat === 'top').forEach(communityPush);
 
 // ---------------------------------------------------------------- top speed
 {
-  const r = best({ track: 'top' });
+  const topScore = (e) => Math.floor(e.res.topMph * 2) * 1000 - (e.res.timeTo(e.res.topMph - 2) ?? 999); // as the optimizer scores it
+  const r0 = best({ track: 'top' });
+  const rk = keepBetter('top-speed', 'top', { carId: r0.car.id, b: r0.parts, tune: r0.tune }, topScore);
+  const r = { car: { id: rk.carId }, parts: rk.b, tune: rk.tune };
   push({ id: 'top-speed', cat: 'top', title: 'Top speed', sub: 'Highest aero ceiling, no draft', note: 'Predicted top speed on an open road.' }, r.car.id, r.parts, r.tune, 'top');
   const d0 = best({ track: 'top', drafting: 0.8 });
   const dk = keepBetter('top-speed-draft', 'top', { carId: d0.car.id, b: d0.parts, tune: d0.tune, extra: { drafting: 0.8 } }, (e) => e.res.topMph);

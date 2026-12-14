@@ -1,5 +1,19 @@
 # PCR Gear Tuner – Changelog
 
+## [v4.3.7] – December 13, 2026
+
+### New
+- **Tournament or quickest time:** the Tune tab's *Best tune for track* and the Garage's *Find a better build* can now aim for tournaments (¼ mile). Tournament mode tries each tune with and without a glitch 6th and keeps the one that wins your whole league most often; the Garage ranks its builds by that chance and shows it on each.
+- **Launch method** in *How you drive*: clutch drop or neutral drop. It picks itself from the drivetrain (clutch for 2WD, neutral for AWD) and says which is best for the car and what the other one would cost. Rate my run, the driving steps and shared builds follow it.
+
+- **Better build search:** gears and launch control are tuned together (the best gears depend on where the clutch drops), a smarter gear search, more builds fully tuned, and on a budget or class cap, part trades (an upgrade paid for by another slot). On the eight benchmark searches the results are 0.03–0.16 s quicker and match or beat a search four times as long. See [docs/PLANNER.md](docs/PLANNER.md); `npm run bench:planner` re-runs it.
+- **Best tune for track** uses the same gear search and tunes launch control with the gears.
+- *Use this build* loads the build in the Garage instead of jumping to the Race tab.
+- Presets regenerated with the new search.
+
+### Fixed
+- **AWD clutch drops** were modelled on warm tires. AWD can't do a burnout, so they launch cold: on the GT-R Nismo the model now has them 0.34 s slower than a neutral drop (in the game: 6.48 s against 6.195 s). The *Clutch launch on an AWD car* row in Rate my run works again.
+
 ## [v4.3.6] – December 13, 2026
 
 ### Fixed

@@ -1,5 +1,5 @@
 /* PCR Tuner · race.js: the Race page: result, race-against options, head to head, Rate my run, submitting a run, tournament odds, run sheet. */
-import { $, GEARS, P, PL, PRESETS, RUNS, S, baseOpts, carName, clamp, clsIcon, compute, esc, f0, f1, f2, f3, findCar, findPart, isTop, save, slot, spd, toast, tuneOf, uLbl } from './core.js';
+import { LEAGUE_NAME, LEAGUE_CLASSES, leagueOfLetter, tournLeague, $, GEARS, P, PL, PRESETS, RUNS, S, baseOpts, isNeutral, carName, clamp, clsIcon, compute, esc, f0, f1, f2, f3, findCar, findPart, isTop, save, slot, spd, toast, tuneOf, uLbl } from './core.js';
 import { go, registerPage, seg, update } from './router.js';
 import { getSaved } from './garage.js';
 import { bindLc, kpis, launchHtml, warnings } from './tune.js';
@@ -37,8 +37,8 @@ function otherRun(key) {
   const spec = PL.buildSpec(car, b); spec.rideHeight = +ride;
   if (spec.turboPsiMax && boost != null) spec.boostMax = clamp(+boost + 3, 3, spec.turboPsiMax);
   const c = PL.makeModelCar(spec), o = baseOpts(c);
-  let launchRpm = c.awd ? c.redline - 200 : c.redline - 300;
-  if (!c.awd && spec.launchControl && S.track !== 'top') { const lc = P.bestLaunch(c, tune, o); if (lc && lc.gain > 0.001) launchRpm = lc.rpm - 300; }
+  let launchRpm = o.neutral ? c.redline - 200 : c.redline - 300;
+  if (!o.neutral && spec.launchControl && S.track !== 'top') { const lc = P.bestLaunch(c, tune, o); if (lc && lc.gain > 0.001) launchRpm = lc.rpm - 300; }
   const res = P.simulate(c, tune, { ...o, launchRpm, trace: true });
   const v = { label, carId, res, spec, cls: PL.classRating(spec), garageHp: PL.garageHp(spec), name: carName(car) };
   otherCache = { key: ck, v }; return v;
@@ -99,8 +99,9 @@ function mistakes(v) {
     if (Number.isFinite(dEt)) list.push({ name, fix, dEt, dTrap });
   };
   add('Late off the line (3 frames)', 'Launch on the green: every frame late costs 0.033 s and the trap stays the same.', null, 3);
-  if (c.awd) add('Clutch launch on an AWD car', 'AWD can\'t warm its tires, so use the neutral launch: into N during the countdown, into 1st on the green.', { neutral: false, tireHeat: 86 / 180 });
+  if (c.awd) { if (v.opts.neutral) add('Clutch launch on an AWD car', 'AWD can\'t warm its tires, so use the neutral launch: into N during the countdown, into 1st on the green.', { neutral: false, tireHeat: 86 / 180 }); }
   else {
+    if (!v.opts.neutral) add('Neutral drop instead of a clutch drop', 'On a 2WD car, burn out and drop the clutch on the green: it launches a little harder than a neutral drop.', { neutral: true });
     add('Cold tires (no burnout)', 'Do a burnout: aim to have the TIRE HEAT bar on its green line when the lights drop.', { tireHeat: 86 / 180 });
     add('Short burnout', 'Burn a little longer: the bar should still be on its green line (180) at the green.', { tireHeat: 0.8 });
     add('Burnout too long (tires too hot)', 'Let go earlier: tires hotter than the green line (180) launch with less grip. Let go around the orange; they cool about 7 a second while you stage.', { tireHeat: 230 / 180 });
@@ -159,12 +160,6 @@ function submitRun(v, t, trap) {
   window.open('https://github.com/upex-yes/PCR-Gear-Tuner/issues/new?' + q.toString(), '_blank', 'noopener');
 }
 /* ---------------- tournament odds */
-// tournament leagues by class: Light Cup A-D, Semi-Pro Kings F-R1, Pro League R2 and X
-const LEAGUE_NAME = { light: 'Light Cup', king: 'Semi-Pro Kings', pro: 'Pro League' };
-const LEAGUE_CLASSES = { light: 'A–D', king: 'F, S, R and R1', pro: 'R2 and X' };
-const leagueOfLetter = (L) => (['A', 'B', 'C', 'D'].includes(L) ? 'light' : ['F', 'S', 'R', 'R1'].includes(L) ? 'king' : ['R2', 'X'].includes(L) ? 'pro' : null);
-/** The league this car is allowed into (from its class), or the picked one when the class isn't known. */
-const tournLeague = (v) => (v && v.info && v.info.cls != null && leagueOfLetter(PL.classLetter(v.info.cls))) || S.tourn.league;
 const paintLeague = seg('tLeague', [['light', 'Light Cup'], ['king', 'Semi-Pro Kings'], ['pro', 'Pro League']], () => S.tourn.league, (v) => { S.tourn.league = v; if (typeof replay !== 'undefined') replay.reset(); });
 $('tSkill').addEventListener('change', () => { S.tourn.skill = +$('tSkill').value; update(); });
 const pct = (x) => `${Math.round(x * 100)}%`;
@@ -197,14 +192,15 @@ function renderTourn(v) {
 /** Step-by-step instructions for driving this exact run. */
 function runSheet(v) {
   const { c, res } = v, steps = [];
-  if (c.awd) steps.push(['Burnout', 'None: AWD cars can\'t do a burnout, so warm tires don\'t matter. Use the neutral launch below.']);
+  const neutral = !!v.opts.neutral;
+  if (c.awd) steps.push(['Burnout', neutral ? 'None: AWD cars can\'t do a burnout, so warm tires don\'t matter. Use the neutral launch below.' : 'None: AWD cars can\'t do a burnout, so this clutch drop launches on cold tires. A neutral drop is quicker (Launch method in the Tune tab).']);
   else steps.push(['Burnout', +S.drive.heat >= 1 ? 'Burn out, then let go so the TIRE HEAT bar is sitting on its <b>green line</b> (180) when the lights drop. It cools about 7 a second while you stage, so let go around the orange; holding it into the red costs time.' : 'Do a burnout first: warm tires launch much harder.']);
   if (!isTop()) {
-    if (c.awd) steps.push(['Stage', `During the countdown, shift down into <b>N</b> and hold the throttle on the limiter (about <b>${f0(v.launchRpm)} rpm</b>).`]);
+    if (neutral) steps.push(['Stage', `During the countdown, shift down into <b>N</b> and hold the throttle on the limiter (about <b>${f0(v.launchRpm)} rpm</b>).`]);
     else steps.push(['Stage', v.usingLC ? `Set launch control to <b>${f0(v.lc.rpm)} rpm</b>. Hold the clutch in and the throttle down while the countdown runs.` : `Hold the clutch in and the throttle pinned (about <b>${f0(v.launchRpm)} rpm</b>) while the countdown runs.`]);
   }
   if (c.nos > 0 && S.drive.nosAt > -90) steps.push(['Nitrous', S.drive.nosAt < 0 ? `Press nitrous about <b>${-S.drive.nosAt} s before the green</b> (roughly a second into the countdown). It takes 1 s to kick in and is at full strength when the lights drop.` : S.drive.nosAt === 0 ? 'Press nitrous at launch.' : `Press nitrous ${S.drive.nosAt} s into the run.`]);
-  steps.push(['Launch', c.awd ? 'Shift into 1st on the green and keep the throttle down. The timer starts at the green, not when you move.' : 'Drop the clutch on the green. The timer starts at the green, not when you move.']);
+  steps.push(['Launch', neutral ? 'Shift into 1st on the green and keep the throttle down. The timer starts at the green, not when you move.' : 'Drop the clutch on the green. The timer starts at the green, not when you move.']);
   res.shifts.forEach((s) => steps.push([`${GEARS[s.from - 1]} → ${GEARS[s.from]}`, `at <b>${f0(spd(s.mph))} ${uLbl()}</b> · ${f0(s.rpm)} rpm · ${f2(s.t)} s`]));
   steps.push(['Finish', isTop() ? `Hold it flat: ${f1(spd(res.topMph))} ${uLbl()} in ${GEARS[res.finishedGear - 1]}.` : `Cross the line in ${GEARS[res.finishedGear - 1]} at ${f1(spd(res.trap))} ${uLbl()}.`]);
   return `<h2>How to drive it</h2><table style="margin-top:0"><tbody>${steps.map(([k, t]) => `<tr><td style="white-space:nowrap;color:var(--muted);width:1%"><b>${k}</b></td><td style="text-align:left">${t}</td></tr>`).join('')}</tbody></table>

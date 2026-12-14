@@ -168,6 +168,11 @@
   function fullEval(spec, R) {
     const car = makeModelCar(spec);
     const o = raceOpts(spec, R);
+    if (R.joint !== false) {
+      // gears and launch control together: the best gears depend on where the clutch drops
+      const j = P.optimizeWithLaunch(car, { ...o, restarts: R.restarts ?? 8 }, { launchControl: !!spec.launchControl });
+      return { sc: score(j.result, o.track), res: j.result, tune: j.tune, opts: j.opts, launch: j.launch };
+    }
     const opt = P.optimize(car, { ...o, restarts: R.restarts ?? 8 });
     let res = opt.result, opts = o, launch = null;
     // builds with a launch-control ECU: find the best setting and race with it
@@ -230,6 +235,18 @@
       evalCache.set(k, r);
       return r;
     };
+
+    // the same estimate ignoring budget, class and weight limits: how good an unaffordable upgrade would be
+    const rawCache = new Map();
+    const quickRaw = (car, b) => {
+      const k = keyOf(car, b);
+      if (rawCache.has(k)) return rawCache.get(k);
+      const spec = buildSpec(car, b);
+      const r = intakeFits(b) ? { ...quickEval(spec, R), spec } : null;
+      rawCache.set(k, r);
+      return r;
+    };
+    const limited = R.budget != null || R.maxClass != null || R.maxWeight != null;
 
     // stand-in for slots not chosen yet: the strongest part, or the cheapest when on a budget
     const strongest = (slot) => cand[slot].reduce((a, p) => (PERF[slot](p)[0] > PERF[slot](a)[0] ? p : a), cand[slot][0]);
@@ -307,7 +324,22 @@
           const t = { ...cur, [s2]: p }; const r = quick(car, t);
           if (r && r.sc < best.sc - 1e-9) { cur = t; best = r; changed = true; }
         }
-        // pairs of swaps between the two priciest slots help when the budget is tight
+        // trade: an upgrade that doesn't fit the budget or class on its own, paid for by a change in another slot
+        if (!changed && limited && R.trade !== false) {
+          for (const sa of ordered) {
+            if (changed) break;
+            const ups = cand[sa].filter((p) => p !== cur[sa]).map((p) => ({ p, r: quickRaw(car, { ...cur, [sa]: p }) }))
+              .filter((x) => x.r && x.r.sc < best.sc - 1e-9).sort((x, y) => x.r.sc - y.r.sc).slice(0, R.tradeAlts ?? 4);
+            for (const { p: pa } of ups) for (const sb of ordered) {
+              if (sb === sa) continue;
+              for (const pb of cand[sb]) {
+                if (pb === cur[sb]) continue;
+                const t = { ...cur, [sa]: pa, [sb]: pb }; const r = quick(car, t);
+                if (r && r.sc < best.sc - 1e-9) { cur = t; best = r; changed = true; }
+              }
+            }
+          }
+        }
         if (!changed) break;
       }
       return { car, b: cur, sc: best.sc };
@@ -327,9 +359,9 @@
     for (const p of pool) {
       const key = keyOf(p.car, p.b); if (seen.has(key)) continue; seen.add(key);
       const n = perCar.get(p.car.id) || 0;
-      if (n >= (R.perCar ?? 2)) continue;
+      if (n >= (R.perCar ?? 4)) continue;
       perCar.set(p.car.id, n + 1); finalists.push(p);
-      if (finalists.length >= (R.finalists ?? 12)) break;
+      if (finalists.length >= (R.finalists ?? 16)) break;
     }
 
     // 3) full auto-tuned simulation of the finalists
@@ -341,6 +373,14 @@
     });
     // with a target class, builds that land near it come first
     const near = (r) => (R.minClassSoft == null || r.classRating >= R.minClassSoft ? 0 : 1);
+    results.sort((x, y) => near(x) - near(y) || x.sc - y.sc);
+    // the top few get a deeper gear search (it rarely moves more than a few ms, but those are the ones you'll race)
+    const deep = R.refine ?? 5;
+    for (let i = 0; i < Math.min(deep, results.length); i++) {
+      const r = results[i], again = fullEval(r.spec, { ...R, restarts: R.refineRestarts ?? 24 });
+      if (again.sc < r.sc - 1e-9) results[i] = { ...r, ...again };
+      if (progress) progress(1, 'Polishing the best tunes');
+    }
     results.sort((x, y) => near(x) - near(y) || x.sc - y.sc);
     return { results: results.slice(0, R.top ?? 10), evaluated: evalCache.size, candidates: Object.fromEntries(SLOTS.map((s) => [s, cand[s].length])) };
   }

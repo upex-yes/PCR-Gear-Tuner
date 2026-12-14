@@ -42,7 +42,7 @@ async function makeCard() {
   txt('TUNE', 640, y, font(800, 15), '#8b97ad');
   t.ratios.forEach((r, i) => { const cx = 640 + i * 88; txt(GEARS[i], cx, y + 30, font(600, 15), '#8b97ad'); txt(r ? r.toFixed(2) : '0', cx, y + 60, font(800, 28)); });
   txt(`Final drive ${(+t.fd).toFixed(2)}`, 640, y + 98, font(700, 20));
-  const lc = v.usingLC ? `Launch control ${f0(v.lc.rpm)} rpm` : v.c.awd ? 'Neutral launch (AWD)' : `Launch ~${f0(v.launchRpm)} rpm`;
+  const lc = v.usingLC ? `Launch control ${f0(v.lc.rpm)} rpm` : v.opts.neutral ? `Neutral launch${v.c.awd ? ' (AWD)' : ''}` : `Launch ~${f0(v.launchRpm)} rpm`;
   const nos = v.c.nos > 0 && S.drive.nosAt > -90 ? ` · nitrous ${S.drive.nosAt < 0 ? -S.drive.nosAt + ' s before the green' : 'at launch'}` : '';
   txt(lc + nos, 640, y + 128, font(500, 17), '#b8c2d6');
   // parts
