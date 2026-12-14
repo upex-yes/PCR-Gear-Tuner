@@ -1,6 +1,6 @@
 # PCR Gear Tuner – Changelog
 
-## [v4.3.7] – unreleased
+## [v4.3.7] – December 13, 2026
 
 ### New
 - **Tournament or quickest time:** the Tune tab's *Best tune for track* and the Garage's *Find a better build* can now aim for tournaments (¼ mile). Tournament mode tries each tune with and without a glitch 6th and keeps the one that wins your whole league most often; the Garage ranks its builds by that chance and shows it on each.
