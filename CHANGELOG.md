@@ -1,6 +1,6 @@
 # PCR Gear Tuner – Changelog
 
-## [v4.3.6] – unreleased
+## [v4.3.6] – December 13, 2026
 
 ### Fixed
 - **Phones:** the Presets page's category tabs (Proven tunes … Top speed) were wider than a phone screen and stretched the whole page sideways. They now scroll sideways in their own bar, and the selected tab is scrolled into view.
