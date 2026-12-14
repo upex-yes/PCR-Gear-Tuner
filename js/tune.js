@@ -1,5 +1,5 @@
 /* PCR Tuner · tune.js: the Tune page: gear rows, auto spacing, best tune/final drive, target speed, driving settings, gear table. */
-import { $, GEARS, P, PL, S, TRACK_ITEMS, clamp, compute, f0, f1, f2, f3, fromSpd, isTop, other, slot, spd, toast, tuneOf, uLbl } from './core.js';
+import { LEAGUE_NAME, tournLeague, $, GEARS, P, PL, S, TRACK_ITEMS, clamp, compute, f0, f1, f2, f3, fromSpd, isTop, other, slot, spd, toast, tuneOf, uLbl } from './core.js';
 import { go, registerPage, seg, update } from './router.js';
 import { chart } from './charts.js';
 
@@ -8,8 +8,9 @@ const paintTrack = seg('trackSeg', TRACK_ITEMS, () => S.track, (v) => { S.track 
 const paintSlot = seg('slotSeg', null, () => S.slot, (v) => { S.slot = v; buildGears(); });
 const paintRatio = seg('ratioSeg', null, () => slot().mode, (v) => { slot().mode = v; if (v === 'ladder') applyLadder(); buildGears(); });
 const paintShift = seg('shiftSeg', null, () => S.shiftMode, (v) => { S.shiftMode = v; });
+const paintGoal = seg('goalSeg', null, () => S.tuneGoal || 'time', (v) => { S.tuneGoal = v; });
 $('draftIn').addEventListener('change', () => { S.drive.drafting = $('draftIn').checked; update(); });
-[['d_heat', 'heat'], ['d_shift', 'shiftGap'], ['d_nos', 'nosAt'], ['d_launch', 'launch']].forEach(([id, k]) => $(id).addEventListener('change', () => { S.drive[k] = k === 'launch' ? $(id).value : parseFloat($(id).value); update(); }));
+[['d_heat', 'heat'], ['d_shift', 'shiftGap'], ['d_nos', 'nosAt'], ['d_launch', 'launch'], ['d_ltype', 'launchType']].forEach(([id, k]) => $(id).addEventListener('change', () => { S.drive[k] = k === 'launch' || k === 'launchType' ? $(id).value : parseFloat($(id).value); update(); }));
 $('d_launchRpm').addEventListener('input', () => { const v = parseFloat($('d_launchRpm').value); if (Number.isFinite(v)) { S.drive.launchRpm = v; update(); } });
 $('shiftRpm').addEventListener('input', () => { const v = parseFloat($('shiftRpm').value); if (Number.isFinite(v)) { S.shiftRpm = v; update(); } });
 $('ladderShift').addEventListener('input', () => { const v = parseFloat($('ladderShift').value); if (Number.isFinite(v)) { slot().ladderShift = v; applyLadder(); refreshGears(); update(); } });
@@ -70,9 +71,15 @@ $('optBtn').addEventListener('click', () => {
   const btn = $('optBtn'); btn.classList.add('busy'); btn.lastChild.textContent = 'Searching…';
   setTimeout(() => {
     const o = P.optimize(v.c, { ...v.opts, restarts: 8 });
-    setTune(o.tune);
+    let note = '';
+    if (S.tuneGoal === 'tourn' && S.track === 'quarter') {
+      // tournaments: the quickest tune or its glitch-6th version, whichever wins the whole league more often
+      const lg = tournLeague(v), t = P.tournamentTune(v.c, o.tune, v.opts, { league: lg, sigma: +S.tourn.skill, samples: 300 });
+      setTune(t.best.tune);
+      note = `${Math.round(t.best.odds.champion * 100)}% to win the ${LEAGUE_NAME[lg]}${t.best.glitch ? ' with a glitch 6th' : ''} · `;
+    } else setTune(o.tune);
     btn.classList.remove('busy'); btn.lastChild.textContent = 'Best tune for track';
-    const r = compute().res; toast(isTop() ? `Top speed ${f1(spd(r.topMph))} ${uLbl()}` : `${f3(r.et)} s at ${f1(spd(r.trap))} ${uLbl()}`);
+    const r = compute().res; toast(isTop() ? `Top speed ${f1(spd(r.topMph))} ${uLbl()}` : `${note}${f3(r.et)} s at ${f1(spd(r.trap))} ${uLbl()}`);
   }, 30);
 });
 $('fitBtn').addEventListener('click', () => {
@@ -135,10 +142,22 @@ function warnings(v) {
   if (isTop() && S.drive.drafting && res.topMph >= 399.5) w.push('You hit the game\'s hard cap of 400 mph. More gearing won\'t go faster.');
   return w.length ? `<div class="warn" style="display:block">${w.join('<br>')}</div>` : '';
 }
+/** What the Launch method setting means for this car, with the model's time difference. */
+function launchTypeHint() {
+  const v = compute(); if (!v.ok || isTop() || !v.alt || v.res.et == null || v.alt.et == null) return '';
+  const awd = !!v.c.awd, neutral = !!v.opts.neutral, d = v.alt.et - v.res.et;
+  const name = (n) => (n ? 'neutral drop' : 'clutch drop');
+  const why = awd ? 'AWD can\'t do a burnout, so a clutch drop launches on cold tires.' : 'A clutch drop after a burnout gets the full kick on warm tires.';
+  const cmp = Math.abs(d) < 0.0005 ? `A ${name(!neutral)} would be the same.` : `A ${name(!neutral)} would be <b>${f3(Math.abs(d))} s ${d > 0 ? 'slower' : 'quicker'}</b> here.`;
+  return `Best for ${awd ? 'AWD' : '2WD'}: <b>${awd ? 'neutral drop' : 'clutch drop'}</b>. ${why} ${cmp}`;
+}
 function renderTune() {
-  paintTrack(); paintSlot(); paintRatio(); paintShift();
+  paintTrack(); paintSlot(); paintRatio(); paintShift(); paintGoal();
+  $('goalRow').hidden = S.track !== 'quarter';
+  $('goalHint').textContent = (S.tuneGoal || 'time') === 'tourn' ? 'Picks the tune that wins your whole league most often, trying a glitch 6th too (tournaments are ¼ mile only).' : 'Picks the quickest time.';
   $('draftRow').hidden = S.track !== 'top'; $('draftIn').checked = !!S.drive.drafting;
   setSel('d_heat', S.drive.heat); setSel('d_shift', S.drive.shiftGap); setSel('d_nos', S.drive.nosAt); $('d_launch').value = S.drive.launch;
+  $('d_ltype').value = S.drive.launchType || 'auto'; $('ltypeHint').innerHTML = launchTypeHint();
   $('launchRpmField').hidden = S.drive.launch !== 'custom'; if (document.activeElement !== $('d_launchRpm')) $('d_launchRpm').value = S.drive.launchRpm;
   $('shiftRpmField').hidden = S.shiftMode !== 'fixed'; if (document.activeElement !== $('shiftRpm')) $('shiftRpm').value = S.shiftRpm;
   $('ladderBox').style.display = slot().mode === 'ladder' ? '' : 'none';

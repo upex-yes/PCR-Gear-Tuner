@@ -33,7 +33,8 @@ Short on time? Read the [quick guide](TECHNIQUE-QUICK.md).
 ### AWD: no burnout, so neutral launch
 - **AWD cars can't do a burnout.** Gas in the box just launches the car, and holding the brake does nothing. **[runs]**
 - So AWD drivers **neutral launch**: shift down into N during the countdown, hold the throttle on the limiter, then shift into 1st on the green *keeping the throttle down*. That launch **ignores tire heat**. **[runs]**
-- On the Nismo, a cold clutch launch ran 6.48 s and a neutral launch ran 6.195 s. **[runs]**
+- On the Nismo, a cold clutch launch ran 6.48 s and a neutral launch ran 6.195 s. **[runs]** The game's code sets the tire heat factor to 1 for `"AWD"`, but its drivetrain strings are lower case (`"awd"`), so that line likely never fires: an AWD clutch drop gets the cold-tire kick. The model follows the runs (6.50 s against 6.16 s).
+- On a 2WD car a clutch drop after a good burnout beats a neutral drop, by about 0.01–0.04 s in the model. The tuner's *Launch method* setting picks for you by drivetrain.
 
 ### The countdown
 - The staging countdown starts when **both** cars have finished their burnouts and stopped. The green comes **129 frames (4.3 s)** later, every time. **[runs]**

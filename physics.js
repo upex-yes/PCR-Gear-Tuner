@@ -140,7 +140,10 @@
     // tire_heat runs 60..275; factor = heat/180 up to 180, then falls off. Cold tires (60) → 1/3.
     // tireHeat = tire_heat / 180 (values over 1 = hotter than 180). The kick uses min(1, heat/180); the starting grip
     // peaks at 180 and falls off either side: 1 − |heat − 180| / 180 (logged on 34 clutch launches, 182 to 199 heat).
-    const heatRaw = car.awd ? 1 : clamp(opts.tireHeat ?? (opts.warmTires === false ? 1 / 3 : 1), 0, 2);
+    // The game's AWD override compares "AWD" while its drivetrain strings are "awd", so it likely never fires: an AWD
+    // clutch drop launches on the tires it has (no burnout: about 86 heat; Nismo in the game: cold clutch 6.48 s,
+    // neutral 6.195 s). A neutral drop's kick ignores tire heat, so AWD neutral launches keep 1.
+    const heatRaw = car.awd && opts.neutral !== false ? 1 : clamp(opts.tireHeat ?? (car.awd ? 86 / 180 : opts.warmTires === false ? 1 / 3 : 1), 0, 2);
     const heat = Math.min(1, heatRaw);
     const gripHeat = opts.gripHeat === false ? heat : heatRaw <= 1 ? heatRaw : Math.max(0, 2 - heatRaw);
     const le = engineAt(car, launchRpm, boost);
@@ -624,12 +627,30 @@
     });
     return { league, rounds, champion: rounds.reduce((p, r) => p * r.win, 1) };
   }
+  /**
+   * The best tune for a tournament: the given tune, or the same with a glitch 6th (zeroed; final drive refitted),
+   * whichever wins the whole league more often. Returns { best, variants } with { tune, glitch, et, odds } each.
+   */
+  function tournamentTune(car, tune, base, { league = 'pro', sigma = 0.03, samples = 300, seed = 7 } = {}) {
+    const variants = [{ tune, glitch: !(tune.ratios[5] > 0.05) }];
+    if (tune.ratios[5] > 0.05) {
+      const g = { ratios: [...tune.ratios.slice(0, 5), 0], fd: tune.fd };
+      variants.push({ tune: { ratios: g.ratios, fd: fitFinalDrive(car, g, base).fd }, glitch: true });
+    }
+    let best = null;
+    for (const vt of variants) {
+      const et = simulate(car, vt.tune, base).et; if (et == null) continue;
+      vt.et = et; vt.odds = tournamentOdds(car, vt.tune, base, et, { league, sigma, samples, seed });
+      if (!best || vt.odds.champion > best.odds.champion + 1e-9) best = vt;
+    }
+    return { best, variants };
+  }
 
   const api = {
     FPS, UNITS_PER_MILE, START_X, TRACKS, GEAR_MIN, RATIO_LIMITS, FD_LIMITS, IDLE_RPM, GAS_RPM, DEFAULT_TUNE,
     clamp, round2, fdFactor, effectiveRatio, rpmAt, mphAt, engineAt, dyno, makeCar,
     simulate, geometric, ladder, fdForSpeed, tuneFromEffective, optimize, fitFinalDrive, bestLaunch,
-    LEAGUES, LEAGUE_AI, OPP_CARS, ROUNDS, opponentGears, simulateOpponent, rollOpponent, tournamentOdds,
+    LEAGUES, LEAGUE_AI, OPP_CARS, ROUNDS, opponentGears, simulateOpponent, rollOpponent, tournamentOdds, tournamentTune,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PCR = api;
