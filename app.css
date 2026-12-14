@@ -113,7 +113,9 @@ details.adv[open] summary::before{content:"▾ "}
 .hero .row{margin-top:16px}
 @media(max-width:760px){.hero .cars{display:none}.hero h1{font-size:24px}}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
-.filters .seg{flex:none}
+.filters .seg{flex:none;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.filters .seg::-webkit-scrollbar{display:none}
+.filters .seg button{flex:none}
 .pgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
 .pcard{background:linear-gradient(180deg,var(--card),#0e1420);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s,box-shadow .15s}
 .pcard:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 14px 30px #0008}

@@ -34,7 +34,11 @@ function render() {
 function seg(id, items, get, set) {
   const el = $(id);
   if (items) el.innerHTML = items.map(([v, t]) => `<button data-v="${v}">${t}</button>`).join('');
-  const paint = () => el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === String(get()))));
+  const paint = () => {
+    el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === String(get()))));
+    // a bar that scrolls sideways (narrow screens): keep the selected button in view
+    if (el.scrollWidth > el.clientWidth) { const on = el.querySelector('button[aria-pressed=true]'); if (on) el.scrollLeft = Math.max(0, on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2); }
+  };
   el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { set(b.dataset.v); paint(); update(); } });
   paint();
   return paint;
