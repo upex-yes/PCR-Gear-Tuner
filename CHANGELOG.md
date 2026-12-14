@@ -1,6 +1,6 @@
 # PCR Gear Tuner – Changelog
 
-## [v4.3.5] – unreleased
+## [v4.3.5] – December 13, 2026
 *Shift before the limiter, launch at the power peak, and the world record checked*
 
 ### Fixed
