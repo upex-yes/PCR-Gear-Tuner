@@ -236,7 +236,7 @@
       let runAcc = (0.1 + e.drive) * wind * w2p;
       let noDrive = false;
       if (rpm >= car.redline) { runAcc = 0; noDrive = true; if (g === n - 1) limiterFramesTop++; } // limiter: no drive
-      if (V5 && pendingShift) { runAcc = 0; noDrive = true; } // v5: the shift frame has no drive
+      if (V5 && pendingShift && (opts.shiftCutAlways || rpm >= car.redline)) { runAcc = 0; noDrive = true; } // the shift frame loses its drive only when the RPM is at the limiter (673 logged shifts: 421/421 at the limiter, 0/252 below)
       // ---- traction recovery (wheel_spin / no_traction), in the game's block order
       tus = 1 - clamp((rpm / 7000) * 2, 0, 1) + 0.05;
       // the kick frame shows the starting grip untouched: recovery starts the frame after (logged)
@@ -305,6 +305,7 @@
       if (slip === 2) { bogS = gearO; gear[g] = curBog; if (Math.abs(gear[g] - gearO) < 1e-9) slip = 0; }
 
       // ---- End of step: RPM from road speed
+      const rpmPrevEnd = rpm; // (for anticipating the limiter when shifting)
       rpm = Math.round((v / 2) * gear[g] * 180 + IDLE_RPM + curGas);
       peakV = Math.max(peakV, v);
       for (let m = reach.length; m <= Math.floor(v * 2); m++) reach[m] = frame / FPS;
@@ -347,9 +348,11 @@
           const nextRpm = Math.round((v / 2) * eff[g + 1] * 180 + IDLE_RPM);
           const now = (0.1 + e.drive) * gear[g];
           const nxt = (0.1 + engineAt(car, nextRpm, boost * 0.1).drive) * eff[g + 1];
-          doShift = rpm >= car.redline - 25 || nxt >= now;
+          // a shift whose frame starts at the limiter loses that frame's drive, so shift the frame before the RPM would get there
+          const hitsLimiter = V5 && !opts.shiftCutAlways ? rpm + Math.max(0, rpm - rpmPrevEnd) >= car.redline : rpm >= car.redline - 25;
+          doShift = hitsLimiter || nxt >= now;
         } else {
-          doShift = rpm >= Math.min(target, car.redline);
+          doShift = rpm >= Math.min(target, car.redline) || (V5 && !opts.shiftCutAlways && target >= car.redline - 25 && rpm + Math.max(0, rpm - rpmPrevEnd) >= car.redline);
         }
         if (doShift && V5 && !opts.aiShift) { // (the opponent's shifts are instant: it keeps drive through the shift)
           shifts.push({ from: g + 1, t: frame / FPS, rpm: Math.min(rpm, car.redline), mph: v * 2 });
@@ -534,13 +537,14 @@
     const top = Math.floor(car.redline / 100) * 100;
     for (let L = 5500; L <= top; L += 100) { const et = scoreAt(L); if (et < best.et - 1e-6) best = { rpm: L, et }; }
     if (best.rpm == null) return null;
-    for (let L = best.rpm - 80; L <= Math.min(top, best.rpm + 80); L += 20) { const et = scoreAt(L); if (et < best.et - 1e-6) best = { rpm: L, et }; }
+    // (the game's launch control setting moves in 100 RPM steps, so there's no finer search)
     // the best spot is a broad plateau: keep the setting you already use if it's within 2 ms of the best
-    if (opts.preferRpm != null && opts.preferRpm >= 5500 && opts.preferRpm <= car.redline) {
-      const et = scoreAt(opts.preferRpm); if (et <= best.et + 0.002) best = { rpm: opts.preferRpm, et };
+    const pref = opts.preferRpm != null ? Math.round(opts.preferRpm / 100) * 100 : null;
+    if (pref != null && pref >= 5500 && pref <= car.redline) {
+      const et = scoreAt(pref); if (et <= best.et + 0.002) best = { rpm: pref, et };
     }
     const limiterEt = run(car.redline - 300);
-    return { rpm: Math.round(best.rpm / 50) * 50, et: best.et, limiterEt, gain: limiterEt - best.et };
+    return { rpm: best.rpm, et: best.et, limiterEt, gain: limiterEt - best.et };
   }
 
   /* ------------------------------------------------------------- tournaments */

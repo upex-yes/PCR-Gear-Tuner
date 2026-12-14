@@ -1,5 +1,17 @@
 # PCR Gear Tuner – Changelog
 
+## [v4.3.5] – unreleased
+*Shift before the limiter, launch at the power peak, and the world record checked*
+
+### Fixed
+- **A shift only costs a frame if it touches the limiter.** Across 673 logged shifts, every shift from at or over the limiter lost that frame's drive (421 of 421) and none from below it did (0 of 252). The model had cut drive on every shift, so it told you to shift at the limiter. "Best" shifting now shifts the frame before the limiter; the guide, the driving steps and Rate my run (new: *Shifting at the limiter*) say to shift **just before the limiter, never at it**. On the record build that's 0.018 s in the game.
+- **Launch control recommendations are now multiples of 100 RPM**, the only values the game lets you set (it used to suggest values like 8,550).
+
+### New
+- **Launch control: aim the clutch drop at the engine's power peak.** Above about 7,900 RPM the kick only grows with power, so engines that peak below their redline want a lower setting. On the record build, 8,700 beat 9,300 by 0.031 s in the game. The guide now explains launch control's three-step RPM bounce (you drop 0–400 RPM below the setting) and to re-check the setting after changing gearing.
+- **The ¼-mile world record, checked frame by frame from its video:** the timer, the speedometer and the distance covered are all consistent with the game's physics. Its build runs 5.878 s in our scripted runs with a taller 1st (about 1.7), launch control near the power peak and shifts before the limiter (the old preset ran 6.090). The speedometer shows speed × the wheelspin factor, and the rev counter needle is smoothed (it moves 25% of the way each frame), so don't read launch or shift RPM off a video's needle.
+- **Presets regenerated** with the corrected shifting.
+
 ## [v4.3.4] – December 13, 2026
 *Tournament opponents, the way the game makes them*
 

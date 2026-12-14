@@ -66,8 +66,10 @@ On the launch frame the car gets the kick and nothing else: **[code, runs]**
 
 ### Launch control: what to set it to
 - **Only the +2STEP and FLUX ECUs have launch control.** **[code]**
-- With launch control, RPM climbs 400 per frame and drops 600 whenever it reaches the setting, so you actually release a few hundred RPM below the number you set. **[code]**
-- The tuner shows the best setting for your build and tune. **[model]**
+- **Aim the clutch drop at your engine's power peak, not the redline.** The kick is the engine's output at the drop × `round(RPM / 200)`, and that multiplier stops growing at about 7,900 RPM, so above that only power matters. The LT5 peaks around 8,200 RPM: on the record build, launch control at 8,700 beat 9,300 by **0.031 s** in the game (kick 36.5 against 35.2). **[code, runs]**
+- **The setting moves in 100 RPM steps** (8,550 isn't possible), and the tuner only recommends multiples of 100. **[game]**
+- **Launch control cycles through three RPMs 200 apart** (for example 8,600 → 8,400 → 8,200 → 8,600…), so you drop somewhere 0–400 RPM below your setting depending on timing. That's why the tuner's number sits about 300 above the RPM it aims for. **[runs]**
+- The tuner shows the best setting for your build and tune. **Re-check it after changing your gearing**: on the record build a taller 1st moved the best setting from 9,300 to about 8,600. **[model]**
 
 ### What happens after the kick
 - **Wheelspin costs ground, not just speed.** Each frame the car moves `speed × current_car_xpos × no_traction`. Right after the kick both are well under 1, so the car covers only part of its speed. **[code, runs]**
@@ -107,16 +109,15 @@ Since traction snaps to full from 3rd gear on, could you skip the wheelspin by l
 - **Clutch shift:** boost × 0.4 on press, then × 0.6 on release (24% kept). You're also in neutral, with no drive, for as long as the clutch is held. **[code]**
 - **No clutch is the standard technique**, and the model assumes it.
 
-### Every shift costs a frame
-- **The shift frame has no drive at all,** and the car coasts: speed drops by `gear / 30 + 0.05`. The RPM that frame is still on the old gear. **[code, runs]**
-- **If the RPM is over the limiter when you shift,** the next frame is lost too (no drive above the limiter). On the record build's 1→2 shift that's three coasting frames in a row. **[runs]**
+### A shift only costs you if it touches the limiter
+- **Shift before the RPM reaches the limiter and you lose nothing:** the car keeps its drive through the shift frame. **Let it touch the limiter and that frame has no drive at all,** and the car coasts: speed drops by `gear / 30 + 0.05`. Across 673 logged shifts the rule had no exceptions: 421 of 421 shifts from at or over the limiter lost the frame, 0 of 252 from below it did. **[runs]**
+- On the record build, shifting at 9,000 instead of at the 9,300 limiter was **0.018 s quicker** in the game. **[runs]**
 - **Shifting below about 6,700 RPM bogs the new gear:** its ratio drops by up to 0.3, then recovers by half each frame. **[code, runs]**
 
-### When to shift: at or just before the limiter
+### When to shift: just before the limiter, never at it
 - **There's no "perfect shift" bonus anywhere in the code.** The shift light only means you're within 200 RPM of the limiter. **[code]**
-- At the limiter there's no drive at all, so don't sit on it. **[code]**
-- On almost every build, shifting **at the limiter or the frame before** is quickest. **[model]**
-- In the tuner, "Best" shift mode does this for you.
+- **Shift on the frame before the RPM would reach the limiter.** Touching it costs a frame of drive (above), so "at the limiter" is a frame late. A couple of hundred RPM early costs almost nothing; a frame late costs speed on every shift. **[runs]**
+- In the tuner, "Best" shift mode does this for you: it shifts the frame before the limiter, or earlier if the next gear pulls harder. The gear table's **Shift @** column shows where. **[model]**
 
 ### Downshifts and limiter tricks
 - None help. There's no hidden reward for anything except keeping drive on as long as possible.

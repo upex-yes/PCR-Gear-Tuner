@@ -9,7 +9,7 @@ The short version. Details and sources are in the [complete guide](TECHNIQUE.md)
 4. **Press nitrous about 1.7 s before the green** (about a second into the countdown). It's at full strength at launch, and the launch kick includes it.
 5. **The countdown is always 4.3 s** after both cars have stopped from their burnouts. The timer starts at the green. A reaction under 0.034 is a random number.
 6. **With launch control, use the RPM the tuner shows.** Only the +2STEP and FLUX ECUs have it.
-7. **Shift with the paddles, at or just before the limiter.** Every shift costs a frame with no drive and drops boost to 10%. Shifting over the limiter costs a second frame; under about 6,700 RPM it bogs the next gear.
+7. **Shift with the paddles just before the limiter, never at it.** A shift that touches the limiter loses a frame of drive; one just before it loses nothing. Every shift still drops boost to 10%; under about 6,700 RPM it bogs the next gear.
 
 ## Tuning
 - **Use the tuner's "Best tune for track".** It searches 1st gear, gear spacing and final drive for your track.

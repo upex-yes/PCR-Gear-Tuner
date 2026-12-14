@@ -41,7 +41,7 @@ The simulator runs the race at the game's 30 frames per second with the game's o
 
 * **Measured inside the real game (4.1):** the game running in an emulator with every internal variable logged on every frame, driven by a script so each run is identical. On 9 preset builds (235 to 5,700 hp; FWD, RWD and AWD) the model predicts the scripted times with an RMS error of **0.049 s**, and within ±0.02 s when given the exact same inputs.
 * **19 community personal bests** from the PCR Discord, 11 cars from a 1,900 lb Ghia to a 5,200 lb Alphard: about **0.11 s** RMS, with the model a little slower than the players' best runs.
-* **World records** ([Speedrun.com](https://www.speedrun.com/pixel_car_racer)): the record ¼-mile build runs about 6.1 s with a standard launch, against the record's 5.796. The difference is driving technique the model doesn't assume.
+* **World records** ([Speedrun.com](https://www.speedrun.com/pixel_car_racer)): the record ¼-mile run was checked frame by frame from its video and is consistent with the game's physics. Our scripted runs of the build reach 5.878 s with its gearing (a taller 1st), launch control near the engine's power peak and shifts just before the limiter; the last 0.08 s is a small, steady speed edge in the recorded run.
 
 If yours are off, please [open an issue](https://github.com/upex-yes/PCR-Gear-Tuner/issues) with your build, tune and real time.
 
