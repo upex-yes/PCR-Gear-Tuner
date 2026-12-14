@@ -1,6 +1,6 @@
 /* PCR Tuner · garage.js: the Garage page: car and part search, stats, saved builds and "Find a better build". */
 import { LEAGUE_NAME, baseOpts, leagueOfLetter, $, DB, P, PL, S, SAVED, SLOTS, SLOT_LABEL, TRACK_ITEMS, carName, carSub, clamp, clsIcon, compute, defTune, esc, f0, f1, f2, f3, findCar, findPart, fmt$, isTop, save, shownPsi, slot, spd, sprite, statOf, toast, uLbl } from './core.js';
-import { go, registerPage, seg, update } from './router.js';
+import { registerPage, seg, update } from './router.js';
 import { loadBuild } from './presets.js';
 import { buildGears } from './tune.js';
 import { share } from './share.js';
@@ -283,7 +283,7 @@ $('findList').addEventListener('click', (e) => {
   const parts = {}; for (const [s] of SLOTS) { const p = r.parts[s]; if (p && !p.none) parts[s] = { id: p.id, name: p.name }; }
   for (const [s, v] of Object.entries(parts)) { const k = PL.partKey(s, v); S.owned = S.owned.filter((x) => x !== k); }
   loadBuild({ carId: r.car.id, parts, tune: r.tune, track: S.find.track });
-  toast('Build loaded with its tune'); go('race', { play: true });
+  update(); toast('Build loaded with its tune'); window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 $('shareBuildBtn').addEventListener('click', share);
 
