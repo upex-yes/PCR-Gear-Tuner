@@ -110,7 +110,8 @@ function mistakes(v) {
     add('Nitrous 1 s into the run', 'Press nitrous during the countdown, not after launch.', { nosAt: 1 });
   }
   add('Launching at low revs', v.usingLC ? `Set launch control to ${f0(v.lc.rpm)} rpm and hold the throttle down while staged.` : 'Hold the throttle pinned while staged.', { launchRpm: Math.max(3000, c.redline - 3500) });
-  add('Shifting early (1,000 rpm short)', 'Shift at the limiter (or the frame before).', { shift: c.redline - 1000 });
+  add('Shifting early (1,000 rpm short)', 'Shift just before the limiter (the Shift @ column in the gear table).', { shift: c.redline - 1000 });
+  add('Shifting at the limiter', 'Shift a frame earlier: a shift that touches the limiter loses that frame\'s drive.', { shiftCutAlways: true, shift: c.redline - 1 });
   add('Slow shifts', 'Shift as soon as you reach the limiter; sitting on it gives no drive.', { minShiftGap: 0.6 });
   return list;
 }
@@ -207,7 +208,7 @@ function runSheet(v) {
   res.shifts.forEach((s) => steps.push([`${GEARS[s.from - 1]} → ${GEARS[s.from]}`, `at <b>${f0(spd(s.mph))} ${uLbl()}</b> · ${f0(s.rpm)} rpm · ${f2(s.t)} s`]));
   steps.push(['Finish', isTop() ? `Hold it flat: ${f1(spd(res.topMph))} ${uLbl()} in ${GEARS[res.finishedGear - 1]}.` : `Cross the line in ${GEARS[res.finishedGear - 1]} at ${f1(spd(res.trap))} ${uLbl()}.`]);
   return `<h2>How to drive it</h2><table style="margin-top:0"><tbody>${steps.map(([k, t]) => `<tr><td style="white-space:nowrap;color:var(--muted);width:1%"><b>${k}</b></td><td style="text-align:left">${t}</td></tr>`).join('')}</tbody></table>
-    <p class="note">Shift at the limiter. Every shift costs a frame with no drive and drops boost to about 10%, so fewer, well-timed shifts win. The countdown starts once both cars have finished their burnouts (4.3 s). Full guide: <a href="docs/TECHNIQUE.md">technique</a>.</p>`;
+    <p class="note">Shift just before the limiter, never at it: a shift that touches the limiter loses a frame of drive. Every shift drops boost to about 10%, so fewer, well-timed shifts win. The countdown starts once both cars have finished their burnouts (4.3 s). Full guide: <a href="docs/TECHNIQUE.md">technique</a>.</p>`;
 }
 
 registerPage('race', renderRace);

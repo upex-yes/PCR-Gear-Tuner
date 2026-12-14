@@ -61,9 +61,11 @@ const partObj = (slot, id) => db.parts[slot].find((p) => p.id === id);
   const r = best({ carId: 140, track: 'quarter' });
   // pin the intake that gives the record car's exact garage HP (3,717) and weight (2,072)
   r.parts.intake = partObj('intake', 12); // HILBORN SCOOP
-  const tune = P.tuneFromEffective([2.19, 1.33, 1.10, 0.94, 0.80, 0.76], 3.55);
+  // gearing measured frame by frame from the record video (v4.3.5): 2nd-5th from the settled rev counter; 1st from its
+  // speed and RPM allowing for wheelspin, and confirmed in the game (5.878 s scripted, against 6.090 with the old 2.19 1st)
+  const tune = P.tuneFromEffective([1.70, 1.29, 1.08, 0.91, 0.80, 0.76], 3.55);
   push({ id: 'wr-quarter', cat: 'record', verified: true, real: { et: 5.796, trap: 217, src: 'Speedrun.com world record' }, title: '¼ mile world record', sub: '5.796 s on Speedrun.com',
-    note: 'Same garage HP, weight and class as the record car. Gearing read off the record video: shifts at 81, 134, 162 and 189 mph, finishing in 5th.' },
+    note: 'Same garage HP, weight and class as the record car. Gearing measured frame by frame from the record video (a tall 1st, about 1.7). Raced by script in the game with launch control at 8,700 and shifts just before the limiter: 5.878 s.' },
   140, r.parts, tune, 'quarter');
 
 }
