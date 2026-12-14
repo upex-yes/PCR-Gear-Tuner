@@ -70,7 +70,8 @@ $('optBtn').addEventListener('click', () => {
   const v = compute(); if (!v.ok) { toast('Set up a car first'); return; }
   const btn = $('optBtn'); btn.classList.add('busy'); btn.lastChild.textContent = 'Searching…';
   setTimeout(() => {
-    const o = P.optimize(v.c, { ...v.opts, restarts: 8 });
+    // with launch control on Best, tune the gears and the launch control setting together
+    const o = S.drive.launch === 'auto' && v.hasLC ? P.optimizeWithLaunch(v.c, { ...v.opts, restarts: 24 }) : P.optimize(v.c, { ...v.opts, restarts: 24 });
     let note = '';
     if (S.tuneGoal === 'tourn' && S.track === 'quarter') {
       // tournaments: the quickest tune or its glitch-6th version, whichever wins the whole league more often

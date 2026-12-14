@@ -2096,25 +2096,29 @@
   "carName": "Daihatsu Move Custom (kei)",
   "parts": {
    "turbo": [
-    18,
-    "Mammoth SC (24K Gold)"
+    12,
+    "VX T28"
+   ],
+   "intake": [
+    6,
+    "VX Intake"
    ],
    "nos": [
-    1,
-    "VX 50 Shot"
+    3,
+    "N2O 200 Shot"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    3.89,
-    2.42,
-    1.75,
-    1.36,
-    1.09,
-    0.9
+    3.72,
+    2.59,
+    1.86,
+    1.41,
+    1.1,
+    0.87
    ],
-   "fd": 4.57
+   "fd": 4.85
   },
   "track": "quarter",
   "drafting": 0,
@@ -2125,15 +2129,15 @@
    "launch": "auto"
   },
   "result": {
-   "et": 11.387943920085956,
-   "trap": 118.5489064464548,
-   "top": 118.78308294291085,
+   "et": 11.075329457466193,
+   "trap": 115.76651245530812,
+   "top": 115.76651245530812,
    "finishedGear": 6,
-   "cls": 100,
+   "cls": 99,
    "letter": "A",
-   "garageHp": 165,
-   "weight": 1863,
-   "cost": 1302000,
+   "garageHp": 74,
+   "weight": 1889,
+   "cost": 400700,
    "launchRpm": null
   }
  },
@@ -2165,14 +2169,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.61,
-    2.38,
-    1.67,
-    1.33,
-    1.06,
-    0.89
+    3.9,
+    3.3,
+    2.28,
+    1.6,
+    1.19,
+    0.92
    ],
-   "fd": 4.77
+   "fd": 4.68
   },
   "track": "quarter",
   "drafting": 0,
@@ -2183,9 +2187,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 9.684022071733546,
-   "trap": 142.67378934989293,
-   "top": 142.88846973506753,
+   "et": 9.589134651508626,
+   "trap": 140.64198338579874,
+   "top": 140.91792607848058,
    "finishedGear": 6,
    "cls": 200,
    "letter": "B",
@@ -2204,362 +2208,20 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 93,
-  "carName": "VW Karmann Ghia",
+  "carId": 147,
+  "carName": "Ford Escort (RWD Mk1/Mk2)",
   "parts": {
    "turbo": [
-    25,
-    "XR BLOWER (24K Gold)"
-   ],
-   "nos": [
-    7,
-    "Demon 250 Shot"
-   ],
-   "ecu": [
-    7,
-    "SF Type R: PRO"
-   ]
-  },
-  "boost": null,
-  "tune": {
-   "ratios": [
-    3.97,
-    2.7,
-    1.92,
-    1.5,
-    1.18,
-    0.93
-   ],
-   "fd": 4.77
-  },
-  "track": "quarter",
-  "drafting": 0,
-  "drive": {
-   "heat": 1,
-   "shiftGap": 0.2,
-   "nosAt": -1.7,
-   "launch": "auto"
-  },
-  "result": {
-   "et": 8.711581139356115,
-   "trap": 157.92326140097967,
-   "top": 158.12324595809173,
-   "finishedGear": 6,
-   "cls": 299,
-   "letter": "C",
-   "garageHp": 216,
-   "weight": 1853,
-   "cost": 6300666,
-   "launchRpm": null
-  }
- },
- {
-  "id": "class-quarter-D",
-  "cat": "class",
-  "title": "Class D · ¼ mile",
-  "sub": "Quickest build that stays in the class",
-  "note": "",
-  "verified": false,
-  "real": null,
-  "credit": null,
-  "carId": 134,
-  "carName": "Subaru R-2",
-  "parts": {
-   "turbo": [
-    28,
-    "Reddy T60AD (Ruby)"
-   ],
-   "pistons": [
-    6,
-    "VX Supreme+"
-   ],
-   "nos": [
-    7,
-    "Demon 250 Shot"
-   ],
-   "ecu": [
-    7,
-    "SF Type R: PRO"
-   ]
-  },
-  "boost": null,
-  "tune": {
-   "ratios": [
-    3.96,
-    2.59,
-    1.83,
-    1.37,
-    1.1,
-    0.9
-   ],
-   "fd": 4.99
-  },
-  "track": "quarter",
-  "drafting": 0,
-  "drive": {
-   "heat": 1,
-   "shiftGap": 0.2,
-   "nosAt": -1.7,
-   "launch": "auto"
-  },
-  "result": {
-   "et": 7.979709585260269,
-   "trap": 175.51872360411946,
-   "top": 175.6110613444886,
-   "finishedGear": 6,
-   "cls": 398,
-   "letter": "D",
-   "garageHp": 377,
-   "weight": 1200,
-   "cost": 3040666,
-   "launchRpm": null
-  }
- },
- {
-  "id": "class-quarter-F",
-  "cat": "class",
-  "title": "Class F · ¼ mile",
-  "sub": "Quickest build that stays in the class",
-  "note": "",
-  "verified": false,
-  "real": null,
-  "credit": null,
-  "carId": 134,
-  "carName": "Subaru R-2",
-  "parts": {
-   "turbo": [
-    28,
-    "Reddy T60AD (Ruby)"
-   ],
-   "intercooler": [
-    1,
-    "PR Gold"
+    8,
+    "VX T38"
    ],
    "intake": [
-    6,
-    "VX Intake"
-   ],
-   "pistons": [
-    8,
-    "VX Concept X"
-   ],
-   "nos": [
-    7,
-    "Demon 250 Shot"
-   ],
-   "ecu": [
-    7,
-    "SF Type R: PRO"
-   ]
-  },
-  "boost": null,
-  "tune": {
-   "ratios": [
-    3.34,
-    2.09,
-    1.6,
-    1.25,
-    1,
-    0.84
-   ],
-   "fd": 4.94
-  },
-  "track": "quarter",
-  "drafting": 0,
-  "drive": {
-   "heat": 1,
-   "shiftGap": 0.2,
-   "nosAt": -1.7,
-   "launch": "auto"
-  },
-  "result": {
-   "et": 7.379701694935379,
-   "trap": 189.78365167451648,
-   "top": 189.96173618155873,
-   "finishedGear": 6,
-   "cls": 499,
-   "letter": "F",
-   "garageHp": 767,
-   "weight": 1250,
-   "cost": 4500866,
-   "launchRpm": null
-  }
- },
- {
-  "id": "class-quarter-S",
-  "cat": "class",
-  "title": "Class S · ¼ mile",
-  "sub": "Quickest build that stays in the class",
-  "note": "",
-  "verified": false,
-  "real": null,
-  "credit": null,
-  "carId": 168,
-  "carName": "Autozam AZ-1",
-  "parts": {
-   "engine": [
-    15,
-    "Spoon"
-   ],
-   "turbo": [
-    25,
-    "XR BLOWER (24K Gold)"
+    3,
+    "Honeycomb"
    ],
    "pistons": [
     5,
     "VX Supreme"
-   ],
-   "nos": [
-    7,
-    "Demon 250 Shot"
-   ],
-   "ecu": [
-    7,
-    "SF Type R: PRO"
-   ]
-  },
-  "boost": null,
-  "tune": {
-   "ratios": [
-    3.41,
-    2.18,
-    1.59,
-    1.23,
-    1,
-    0.85
-   ],
-   "fd": 4.48
-  },
-  "track": "quarter",
-  "drafting": 0,
-  "drive": {
-   "heat": 1,
-   "shiftGap": 0.2,
-   "nosAt": -1.7,
-   "launch": "auto"
-  },
-  "result": {
-   "et": 6.981334882578064,
-   "trap": 198.51639590519872,
-   "top": 198.68806726670107,
-   "finishedGear": 6,
-   "cls": 600,
-   "letter": "S",
-   "garageHp": 1228,
-   "weight": 1670,
-   "cost": 6970666,
-   "launchRpm": null
-  }
- },
- {
-  "id": "class-quarter-R",
-  "cat": "class",
-  "title": "Class R · ¼ mile",
-  "sub": "Quickest build that stays in the class",
-  "note": "",
-  "verified": false,
-  "real": null,
-  "credit": null,
-  "carId": 91,
-  "carName": "Lotus Elise",
-  "parts": {
-   "engine": [
-    15,
-    "Spoon"
-   ],
-   "turbo": [
-    28,
-    "Reddy T60AD (Ruby)"
-   ],
-   "intercooler": [
-    2,
-    "VX R Type"
-   ],
-   "intake": [
-    1,
-    "PR Intake"
-   ],
-   "pistons": [
-    8,
-    "VX Concept X"
-   ],
-   "nos": [
-    7,
-    "Demon 250 Shot"
-   ],
-   "ecu": [
-    7,
-    "SF Type R: PRO"
-   ]
-  },
-  "boost": null,
-  "tune": {
-   "ratios": [
-    3.05,
-    2.06,
-    1.51,
-    1.23,
-    1.06,
-    0.95
-   ],
-   "fd": 3.84
-  },
-  "track": "quarter",
-  "drafting": 0,
-  "drive": {
-   "heat": 1,
-   "shiftGap": 0.2,
-   "nosAt": -1.7,
-   "launch": "auto"
-  },
-  "result": {
-   "et": 6.634594982270439,
-   "trap": 206.94240947133312,
-   "top": 207.2797803633519,
-   "finishedGear": 6,
-   "cls": 700,
-   "letter": "R",
-   "garageHp": 1602,
-   "weight": 2127,
-   "cost": 4487166,
-   "launchRpm": null
-  }
- },
- {
-  "id": "class-quarter-R1",
-  "cat": "class",
-  "title": "Class R1 · ¼ mile",
-  "sub": "Quickest build that stays in the class",
-  "note": "",
-  "verified": false,
-  "real": null,
-  "credit": null,
-  "carId": 168,
-  "carName": "Autozam AZ-1",
-  "parts": {
-   "engine": [
-    15,
-    "Spoon"
-   ],
-   "turbo": [
-    28,
-    "Reddy T60AD (Ruby)"
-   ],
-   "intercooler": [
-    13,
-    "PR X Black"
-   ],
-   "intake": [
-    6,
-    "VX Intake"
-   ],
-   "pistons": [
-    8,
-    "VX Concept X"
-   ],
-   "exhaust": [
-    14,
-    "VX Titanium-S"
    ],
    "nos": [
     7,
@@ -2573,14 +2235,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    1.85,
-    1.39,
-    1.07,
-    0.87,
-    0.73,
-    0.7
+    3.91,
+    2.5,
+    1.83,
+    1.37,
+    1.1,
+    0.88
    ],
-   "fd": 4.93
+   "fd": 4.77
   },
   "track": "quarter",
   "drafting": 0,
@@ -2591,22 +2253,22 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.2781303579171235,
-   "trap": 213.94961672045966,
-   "top": 213.94961672045966,
+   "et": 8.67683037116484,
+   "trap": 155.65108444066493,
+   "top": 155.83007786789497,
    "finishedGear": 6,
-   "cls": 799,
-   "letter": "R1",
-   "garageHp": 1993,
-   "weight": 1747,
-   "cost": 7315866,
-   "launchRpm": 10500
+   "cls": 300,
+   "letter": "C",
+   "garageHp": 354,
+   "weight": 1840,
+   "cost": 3190166,
+   "launchRpm": 9100
   }
  },
  {
-  "id": "class-quarter-R2",
+  "id": "class-quarter-D",
   "cat": "class",
-  "title": "Class R2 · ¼ mile",
+  "title": "Class D · ¼ mile",
   "sub": "Quickest build that stays in the class",
   "note": "",
   "verified": false,
@@ -2616,24 +2278,98 @@
   "carName": "Peugeot 205 GTI",
   "parts": {
    "engine": [
-    2,
-    "2JZ"
+    5,
+    "RB26"
    ],
    "turbo": [
-    28,
-    "Reddy T60AD (Ruby)"
-   ],
-   "intercooler": [
-    11,
-    "PR X Silver"
+    12,
+    "VX T28"
    ],
    "intake": [
-    8,
-    "SUMIT DBL BARREL"
+    3,
+    "Honeycomb"
    ],
    "pistons": [
-    8,
-    "VX Concept X"
+    5,
+    "VX Supreme"
+   ],
+   "exhaust": [
+    2,
+    "Flow R"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    7,
+    "SF Type R: PRO"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.99,
+    2.53,
+    1.81,
+    1.4,
+    1.13,
+    0.92
+   ],
+   "fd": 4.67
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 7.864583613834354,
+   "trap": 170.28126981313784,
+   "top": 170.64627130953016,
+   "finishedGear": 6,
+   "cls": 400,
+   "letter": "D",
+   "garageHp": 518,
+   "weight": 2120,
+   "cost": 3288066,
+   "launchRpm": null
+  }
+ },
+ {
+  "id": "class-quarter-F",
+  "cat": "class",
+  "title": "Class F · ¼ mile",
+  "sub": "Quickest build that stays in the class",
+  "note": "",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 140,
+  "carName": "Peugeot 205 GTI",
+  "parts": {
+   "engine": [
+    5,
+    "RB26"
+   ],
+   "turbo": [
+    9,
+    "VX T34"
+   ],
+   "intercooler": [
+    1,
+    "PR Gold"
+   ],
+   "intake": [
+    5,
+    "VX Honeycomb+"
+   ],
+   "pistons": [
+    4,
+    "VX TITAN"
    ],
    "exhaust": [
     32,
@@ -2651,14 +2387,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.75,
-    3.01,
-    2.28,
-    1.83,
-    1.52,
-    1.43
+    3.65,
+    2.54,
+    1.8,
+    1.38,
+    1.09,
+    0.87
    ],
-   "fd": 2.34
+   "fd": 4.6
   },
   "track": "quarter",
   "drafting": 0,
@@ -2669,16 +2405,328 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.105295144191684,
-   "trap": 215.97863605001183,
-   "top": 215.97863605001183,
+   "et": 7.275476832672767,
+   "trap": 182.81669532305537,
+   "top": 183.1673319427737,
+   "finishedGear": 6,
+   "cls": 500,
+   "letter": "F",
+   "garageHp": 904,
+   "weight": 2174,
+   "cost": 5531666,
+   "launchRpm": 10200
+  }
+ },
+ {
+  "id": "class-quarter-S",
+  "cat": "class",
+  "title": "Class S · ¼ mile",
+  "sub": "Quickest build that stays in the class",
+  "note": "",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 140,
+  "carName": "Peugeot 205 GTI",
+  "parts": {
+   "engine": [
+    15,
+    "Spoon"
+   ],
+   "turbo": [
+    7,
+    "VX T42"
+   ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "intake": [
+    6,
+    "VX Intake"
+   ],
+   "pistons": [
+    4,
+    "VX TITAN"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.77,
+    2.75,
+    1.91,
+    1.47,
+    1.17,
+    0.94
+   ],
+   "fd": 4.14
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.832020091381539,
+   "trap": 194.46046521268332,
+   "top": 194.46046521268332,
+   "finishedGear": 6,
+   "cls": 600,
+   "letter": "S",
+   "garageHp": 1222,
+   "weight": 2154,
+   "cost": 7460866,
+   "launchRpm": 10500
+  }
+ },
+ {
+  "id": "class-quarter-R",
+  "cat": "class",
+  "title": "Class R · ¼ mile",
+  "sub": "Quickest build that stays in the class",
+  "note": "",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 168,
+  "carName": "Autozam AZ-1",
+  "parts": {
+   "engine": [
+    15,
+    "Spoon"
+   ],
+   "turbo": [
+    5,
+    "Reddy T1D"
+   ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "intake": [
+    3,
+    "Honeycomb"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.78,
+    2.98,
+    2.18,
+    1.64,
+    1.29,
+    1.04
+   ],
+   "fd": 3.55
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.539723398189311,
+   "trap": 204.65744649138463,
+   "top": 204.91795201050033,
+   "finishedGear": 6,
+   "cls": 700,
+   "letter": "R",
+   "garageHp": 1610,
+   "weight": 1822,
+   "cost": 7807166,
+   "launchRpm": 10500
+  }
+ },
+ {
+  "id": "class-quarter-R1",
+  "cat": "class",
+  "title": "Class R1 · ¼ mile",
+  "sub": "Quickest build that stays in the class",
+  "note": "",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 46,
+  "carName": "Mazda RX-3 Savanna",
+  "parts": {
+   "engine": [
+    15,
+    "Spoon"
+   ],
+   "turbo": [
+    18,
+    "Mammoth SC (24K Gold)"
+   ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "intake": [
+    10,
+    "SUMIT SCOOP 1M"
+   ],
+   "pistons": [
+    4,
+    "VX TITAN"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    2.33,
+    1.74,
+    1.33,
+    1.09,
+    0.92,
+    0.78
+   ],
+   "fd": 3.89
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.247893364316194,
+   "trap": 213.82855581746293,
+   "top": 213.82855581746293,
+   "finishedGear": 6,
+   "cls": 800,
+   "letter": "R1",
+   "garageHp": 1994,
+   "weight": 2126,
+   "cost": 8890666,
+   "launchRpm": 10300
+  }
+ },
+ {
+  "id": "class-quarter-R2",
+  "cat": "class",
+  "title": "Class R2 · ¼ mile",
+  "sub": "Quickest build that stays in the class",
+  "note": "",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 22,
+  "carName": "SMART ForTwo",
+  "parts": {
+   "engine": [
+    2,
+    "2JZ"
+   ],
+   "turbo": [
+    28,
+    "Reddy T60AD (Ruby)"
+   ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "intake": [
+    2,
+    "VX Max Intake"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    2.44,
+    1.96,
+    1.54,
+    1.24,
+    1.04,
+    0.96
+   ],
+   "fd": 3.47
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.061242676220534,
+   "trap": 216.88468773253672,
+   "top": 216.88468773253672,
    "finishedGear": 6,
    "cls": 900,
    "letter": "R2",
-   "garageHp": 2461,
-   "weight": 2094,
-   "cost": 7652666,
-   "launchRpm": 9500
+   "garageHp": 2478,
+   "weight": 1645,
+   "cost": 9114666,
+   "launchRpm": 9700
   }
  },
  {
@@ -2702,8 +2750,8 @@
     "Reddy T60AD (Ruby)"
    ],
    "intercooler": [
-    13,
-    "PR X Black"
+    11,
+    "PR X Silver"
    ],
    "intake": [
     12,
@@ -2729,14 +2777,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    2.21,
-    1.72,
-    1.39,
-    1.18,
-    1.14,
-    0.73
+    1.31,
+    1.02,
+    0.8,
+    0.66,
+    0.56,
+    0.48
    ],
-   "fd": 2.49
+   "fd": 4.51
   },
   "track": "quarter",
   "drafting": 0,
@@ -2747,16 +2795,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 5.861187155370703,
-   "trap": 215.5682115000357,
-   "top": 215.5682115000357,
+   "et": 5.830660797425832,
+   "trap": 215.13748401135183,
+   "top": 215.13748401135183,
    "finishedGear": 5,
-   "cls": 1158,
+   "cls": 1156,
    "letter": "X",
-   "garageHp": 3717,
-   "weight": 1943,
-   "cost": 13360666,
-   "launchRpm": 8600
+   "garageHp": 3710,
+   "weight": 1953,
+   "cost": 11840666,
+   "launchRpm": 8700
   }
  },
  {
@@ -2783,14 +2831,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.42,
-    2.07,
-    1.43,
-    1.1,
-    0.87,
+    4,
+    2.41,
+    1.59,
+    1.16,
+    0.88,
     0.7
    ],
-   "fd": 4.83
+   "fd": 4.87
   },
   "track": "half",
   "drafting": 0,
@@ -2801,9 +2849,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 18.98185144863156,
-   "trap": 144.2709123079268,
-   "top": 144.43453672107233,
+   "et": 18.91716164372776,
+   "trap": 143.22507293351993,
+   "top": 143.2477497137049,
    "finishedGear": 6,
    "cls": 100,
    "letter": "A",
@@ -2841,14 +2889,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.65,
-    2.43,
-    1.68,
-    1.33,
-    1.07,
-    0.88
+    3.78,
+    2.46,
+    1.6,
+    1.19,
+    0.93,
+    0.75
    ],
-   "fd": 4.09
+   "fd": 4.83
   },
   "track": "half",
   "drafting": 0,
@@ -2859,9 +2907,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 16.27021379375487,
-   "trap": 162.74674400587602,
-   "top": 162.9539512987716,
+   "et": 16.18511295779952,
+   "trap": 161.9582924111543,
+   "top": 161.99540897206768,
    "finishedGear": 6,
    "cls": 200,
    "letter": "B",
@@ -2900,21 +2948,21 @@
     "Demon 250 Shot"
    ],
    "ecu": [
-    8,
-    "SF Type R +VX FLUX"
+    7,
+    "SF Type R: PRO"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    3.57,
-    2.38,
-    1.76,
+    3.68,
+    2.54,
+    1.75,
     1.32,
-    1.06,
-    0.88
+    1.04,
+    0.82
    ],
-   "fd": 4.17
+   "fd": 4.53
   },
   "track": "half",
   "drafting": 0,
@@ -2925,16 +2973,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 14.652169611194896,
-   "trap": 182.24579240100914,
-   "top": 182.38016982639618,
+   "et": 14.562634249051502,
+   "trap": 180.21693650843415,
+   "top": 180.23523364889084,
    "finishedGear": 6,
    "cls": 300,
    "letter": "C",
    "garageHp": 312,
    "weight": 1938,
-   "cost": 3102566,
-   "launchRpm": 9300
+   "cost": 2802566,
+   "launchRpm": null
   }
  },
  {
@@ -2962,21 +3010,21 @@
     "Demon 250 Shot"
    ],
    "ecu": [
-    7,
-    "SF Type R: PRO"
+    8,
+    "SF Type R +VX FLUX"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    3.26,
-    2.11,
-    1.49,
-    1.19,
-    0.94,
+    3.97,
+    2.41,
+    1.65,
+    1.24,
+    0.97,
     0.78
    ],
-   "fd": 4.99
+   "fd": 5
   },
   "track": "half",
   "drafting": 0,
@@ -2987,16 +3035,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 13.30776787971673,
-   "trap": 202.21237836899036,
-   "top": 202.41767502426893,
+   "et": 13.256993609521828,
+   "trap": 201.77882062328504,
+   "top": 202.01277475643082,
    "finishedGear": 6,
    "cls": 398,
    "letter": "D",
    "garageHp": 377,
    "weight": 1200,
-   "cost": 3040666,
-   "launchRpm": null
+   "cost": 3340666,
+   "launchRpm": 10900
   }
  },
  {
@@ -3082,16 +3130,94 @@
   "carName": "Subaru R-2",
   "parts": {
    "turbo": [
-    28,
-    "Reddy T60AD (Ruby)"
+    2,
+    "Reddy T1X"
    ],
    "intercooler": [
-    13,
-    "PR X Black"
+    11,
+    "PR X Silver"
    ],
    "intake": [
-    6,
-    "VX Intake"
+    7,
+    "VX OPEN INTAKE"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    7,
+    "SF Type R: PRO"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.88,
+    2.42,
+    1.7,
+    1.31,
+    1.06,
+    0.87
+   ],
+   "fd": 3.93
+  },
+  "track": "half",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 11.505770135841596,
+   "trap": 230.15321885110794,
+   "top": 230.31759068209385,
+   "finishedGear": 6,
+   "cls": 595,
+   "letter": "S",
+   "garageHp": 1136,
+   "weight": 1383,
+   "cost": 6029666,
+   "launchRpm": null
+  }
+ },
+ {
+  "id": "class-half-R",
+  "cat": "class",
+  "title": "Class R · ½ mile",
+  "sub": "Quickest build that stays in the class",
+  "note": "",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 143,
+  "carName": "Renault Alpine A110",
+  "parts": {
+   "engine": [
+    15,
+    "Spoon"
+   ],
+   "turbo": [
+    5,
+    "Reddy T1D"
+   ],
+   "intercooler": [
+    11,
+    "PR X Silver"
+   ],
+   "intake": [
+    3,
+    "Honeycomb"
    ],
    "pistons": [
     8,
@@ -3113,88 +3239,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.91,
-    3.23,
-    2.16,
-    1.52,
-    1.18,
-    0.94
-   ],
-   "fd": 3.63
-  },
-  "track": "half",
-  "drafting": 0,
-  "drive": {
-   "heat": 1,
-   "shiftGap": 0.2,
-   "nosAt": -1.7,
-   "launch": "auto"
-  },
-  "result": {
-   "et": 11.528734173721176,
-   "trap": 230.47060830885192,
-   "top": 230.72941189224463,
-   "finishedGear": 6,
-   "cls": 598,
-   "letter": "S",
-   "garageHp": 1147,
-   "weight": 1285,
-   "cost": 7110866,
-   "launchRpm": 10900
-  }
- },
- {
-  "id": "class-half-R",
-  "cat": "class",
-  "title": "Class R · ½ mile",
-  "sub": "Quickest build that stays in the class",
-  "note": "",
-  "verified": false,
-  "real": null,
-  "credit": null,
-  "carId": 91,
-  "carName": "Lotus Elise",
-  "parts": {
-   "engine": [
-    15,
-    "Spoon"
-   ],
-   "turbo": [
-    28,
-    "Reddy T60AD (Ruby)"
-   ],
-   "intercooler": [
-    2,
-    "VX R Type"
-   ],
-   "intake": [
+    2.55,
+    1.94,
+    1.48,
+    1.2,
     1,
-    "PR Intake"
+    0.85
    ],
-   "pistons": [
-    8,
-    "VX Concept X"
-   ],
-   "nos": [
-    7,
-    "Demon 250 Shot"
-   ],
-   "ecu": [
-    7,
-    "SF Type R: PRO"
-   ]
-  },
-  "boost": null,
-  "tune": {
-   "ratios": [
-    2.02,
-    1.43,
-    1.1,
-    0.88,
-    0.75,
-    0.66
-   ],
-   "fd": 4.75
+   "fd": 3.74
   },
   "track": "half",
   "drafting": 0,
@@ -3205,16 +3257,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 11.064897526065783,
-   "trap": 240.19081428524507,
-   "top": 240.19081428524507,
+   "et": 10.991560456306152,
+   "trap": 237.6163747632176,
+   "top": 237.6163747632176,
    "finishedGear": 6,
    "cls": 700,
    "letter": "R",
-   "garageHp": 1602,
-   "weight": 2127,
-   "cost": 4487166,
-   "launchRpm": null
+   "garageHp": 1605,
+   "weight": 1801,
+   "cost": 6287166,
+   "launchRpm": 10100
   }
  },
  {
@@ -3226,32 +3278,32 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 46,
-  "carName": "Mazda RX-3 Savanna",
+  "carId": 93,
+  "carName": "VW Karmann Ghia",
   "parts": {
    "engine": [
     15,
     "Spoon"
    ],
    "turbo": [
-    28,
-    "Reddy T60AD (Ruby)"
+    18,
+    "Mammoth SC (24K Gold)"
    ],
    "intercooler": [
     13,
     "PR X Black"
    ],
    "intake": [
-    6,
-    "VX Intake"
+    3,
+    "Honeycomb"
    ],
    "pistons": [
     8,
     "VX Concept X"
    ],
    "exhaust": [
-    14,
-    "VX Titanium-S"
+    48,
+    "Short Pipe (Hood)"
    ],
    "nos": [
     7,
@@ -3265,14 +3317,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    2.81,
-    2.09,
-    1.61,
-    1.29,
-    1.08,
-    0.94
+    2.04,
+    1.51,
+    1.17,
+    0.95,
+    0.8,
+    0.69
    ],
-   "fd": 3.23
+   "fd": 4.44
   },
   "track": "half",
   "drafting": 0,
@@ -3283,16 +3335,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 10.589742581052738,
-   "trap": 248.17353218790376,
-   "top": 248.17353218790376,
+   "et": 10.539505787190045,
+   "trap": 246.6577035245196,
+   "top": 246.81536549635058,
    "finishedGear": 6,
-   "cls": 800,
+   "cls": 799,
    "letter": "R1",
-   "garageHp": 1993,
-   "weight": 2110,
-   "cost": 7315866,
-   "launchRpm": 10300
+   "garageHp": 1984,
+   "weight": 1970,
+   "cost": 9027166,
+   "launchRpm": 10100
   }
  },
  {
@@ -3394,12 +3446,12 @@
     "Reddy T60AD (Ruby)"
    ],
    "intercooler": [
-    13,
-    "PR X Black"
+    11,
+    "PR X Silver"
    ],
    "intake": [
-    12,
-    "HILBORN SCOOP"
+    10,
+    "SUMIT SCOOP 1M"
    ],
    "pistons": [
     8,
@@ -3421,14 +3473,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    1.53,
-    1.16,
-    0.91,
-    0.75,
-    0.64,
-    0.6
+    2.21,
+    1.69,
+    1.31,
+    1.06,
+    0.9,
+    0.83
    ],
-   "fd": 4.61
+   "fd": 3.34
   },
   "track": "half",
   "drafting": 0,
@@ -3439,16 +3491,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 10.136522825633525,
-   "trap": 249.98445023255317,
-   "top": 249.98445023255317,
+   "et": 10.097954799868354,
+   "trap": 250.00523895879846,
+   "top": 250.00523895879846,
    "finishedGear": 6,
-   "cls": 1020,
+   "cls": 1017,
    "letter": "X",
-   "garageHp": 2994,
-   "weight": 2072,
-   "cost": 19360666,
-   "launchRpm": 9400
+   "garageHp": 2984,
+   "weight": 2080,
+   "cost": 17730666,
+   "launchRpm": 9300
   }
  },
  {
@@ -3475,14 +3527,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.82,
-    2.13,
-    1.41,
-    1.05,
-    0.88,
-    0.71
+    3.78,
+    2.28,
+    1.49,
+    1.1,
+    0.84,
+    0.65
    ],
-   "fd": 4.16
+   "fd": 4.53
   },
   "track": "mile",
   "drafting": 0,
@@ -3493,9 +3545,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 31.82690654232798,
-   "trap": 165.12305444161726,
-   "top": 165.2266310842374,
+   "et": 31.78510491565017,
+   "trap": 165.73355517515122,
+   "top": 165.7571874852361,
    "finishedGear": 6,
    "cls": 100,
    "letter": "A",
@@ -3533,14 +3585,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.99,
-    2.97,
-    2.11,
+    3.78,
+    2.46,
     1.56,
-    1.21,
-    0.96
+    1.14,
+    0.87,
+    0.68
    ],
-   "fd": 3.43
+   "fd": 4.84
   },
   "track": "mile",
   "drafting": 0,
@@ -3551,9 +3603,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 27.73446474797684,
-   "trap": 183.99256802515987,
-   "top": 183.99256802515987,
+   "et": 27.667207222274733,
+   "trap": 184.11952732030005,
+   "top": 184.23635394180607,
    "finishedGear": 6,
    "cls": 200,
    "letter": "B",
@@ -3572,41 +3624,37 @@
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 179,
-  "carName": "Daihatsu Move Custom (kei)",
+  "carId": 48,
+  "carName": "Classic Mini Cooper",
   "parts": {
    "turbo": [
     28,
     "Reddy T60AD (Ruby)"
    ],
-   "pistons": [
-    1,
-    "Pro Lights"
-   ],
-   "exhaust": [
-    2,
-    "Flow R"
+   "intake": [
+    5,
+    "VX Honeycomb+"
    ],
    "nos": [
     7,
     "Demon 250 Shot"
    ],
    "ecu": [
-    7,
-    "SF Type R: PRO"
+    5,
+    "VX Super"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    3.77,
-    2.4,
-    1.67,
-    1.25,
-    1,
-    0.78
+    3.97,
+    2.72,
+    1.81,
+    1.33,
+    1.03,
+    0.83
    ],
-   "fd": 4.16
+   "fd": 3.88
   },
   "track": "mile",
   "drafting": 0,
@@ -3617,15 +3665,15 @@
    "launch": "auto"
   },
   "result": {
-   "et": 24.903069853593582,
-   "trap": 206.14132927307784,
-   "top": 206.2179762639312,
+   "et": 24.82726239878032,
+   "trap": 207.6127851311539,
+   "top": 207.73791197734718,
    "finishedGear": 6,
    "cls": 300,
    "letter": "C",
-   "garageHp": 312,
-   "weight": 1938,
-   "cost": 2802566,
+   "garageHp": 322,
+   "weight": 1565,
+   "cost": 2215666,
    "launchRpm": null
   }
  },
@@ -3645,9 +3693,13 @@
     28,
     "Reddy T60AD (Ruby)"
    ],
+   "intake": [
+    10,
+    "SUMIT SCOOP 1M"
+   ],
    "pistons": [
-    6,
-    "VX Supreme+"
+    2,
+    "VX Forge"
    ],
    "nos": [
     7,
@@ -3661,14 +3713,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.33,
-    2.28,
-    1.69,
-    1.29,
-    1.02,
-    0.82
+    3.98,
+    2.31,
+    1.59,
+    1.14,
+    0.88,
+    0.7
    ],
-   "fd": 4.16
+   "fd": 4.87
   },
   "track": "mile",
   "drafting": 0,
@@ -3679,15 +3731,15 @@
    "launch": "auto"
   },
   "result": {
-   "et": 22.54465346433457,
-   "trap": 230.6331602134059,
-   "top": 230.78871378306886,
+   "et": 22.4174828513884,
+   "trap": 230.9989358979504,
+   "top": 231.02209296823114,
    "finishedGear": 6,
-   "cls": 398,
+   "cls": 399,
    "letter": "D",
-   "garageHp": 377,
-   "weight": 1200,
-   "cost": 3040666,
+   "garageHp": 384,
+   "weight": 1216,
+   "cost": 2945666,
    "launchRpm": null
   }
  },
@@ -3782,12 +3834,12 @@
     "PR X Black"
    ],
    "intake": [
-    6,
-    "VX Intake"
+    10,
+    "SUMIT SCOOP 1M"
    ],
    "pistons": [
-    8,
-    "VX Concept X"
+    5,
+    "VX Supreme"
    ],
    "exhaust": [
     48,
@@ -3805,14 +3857,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.37,
-    2.12,
-    1.45,
-    1.11,
-    0.88,
-    0.72
+    3.62,
+    2.58,
+    1.82,
+    1.4,
+    1.12,
+    0.92
    ],
-   "fd": 4.16
+   "fd": 3.26
   },
   "track": "mile",
   "drafting": 0,
@@ -3823,15 +3875,15 @@
    "launch": "auto"
   },
   "result": {
-   "et": 19.59263854335231,
-   "trap": 262.6145846406344,
-   "top": 262.80514007705244,
+   "et": 19.54715180855537,
+   "trap": 262.20446100164656,
+   "top": 262.2945322636151,
    "finishedGear": 6,
-   "cls": 598,
+   "cls": 600,
    "letter": "S",
-   "garageHp": 1147,
-   "weight": 1285,
-   "cost": 6810866,
+   "garageHp": 1154,
+   "weight": 1301,
+   "cost": 5960666,
    "launchRpm": null
   }
  },
@@ -4109,14 +4161,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.54,
-    2.68,
-    2.11,
-    1.73,
-    1.48,
-    1.34
+    2.34,
+    1.82,
+    1.44,
+    1.16,
+    0.97,
+    0.83
    ],
-   "fd": 1.92
+   "fd": 3.09
   },
   "track": "mile",
   "drafting": 0,
@@ -4127,9 +4179,9 @@
    "launch": "auto"
   },
   "result": {
-   "et": 17.764600820641807,
-   "trap": 270.6876914131605,
-   "top": 270.73408565854623,
+   "et": 17.712516483073777,
+   "trap": 271.00629270600797,
+   "top": 271.00629270600797,
    "finishedGear": 6,
    "cls": 1020,
    "letter": "X",
@@ -4152,45 +4204,45 @@
   "carName": "Toyota Supra A80",
   "parts": {
    "turbo": [
-    5,
-    "Reddy T1D"
+    6,
+    "VX T56"
    ],
    "intercooler": [
-    7,
-    "VX Type M"
+    8,
+    "VX Type M Black"
    ],
    "intake": [
-    1,
-    "PR Intake"
+    3,
+    "Honeycomb"
    ],
    "pistons": [
     2,
     "VX Forge"
    ],
    "exhaust": [
-    3,
-    "BlastPipes"
+    4,
+    "BlastPipes V2"
    ],
    "nos": [
     2,
     "N2O 150 Shot"
    ],
    "ecu": [
-    4,
-    "VX Race +2STEP"
+    3,
+    "VX Race"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    2.59,
-    2.02,
-    1.6,
-    1.32,
-    1.12,
-    1
+    3.73,
+    2.86,
+    2.24,
+    1.86,
+    1.58,
+    1.42
    ],
-   "fd": 3.77
+   "fd": 2.63
   },
   "track": "quarter",
   "drafting": 0,
@@ -4201,16 +4253,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 7.821611033245005,
-   "trap": 171.22786378175843,
-   "top": 171.22786378175843,
+   "et": 7.722019471816124,
+   "trap": 172.47403394045548,
+   "top": 172.47403394045548,
    "finishedGear": 6,
-   "cls": 550,
+   "cls": 561,
    "letter": "S",
-   "garageHp": 1394,
-   "weight": 3453,
-   "cost": 201700,
-   "launchRpm": 8800
+   "garageHp": 1439,
+   "weight": 3436,
+   "cost": 195500,
+   "launchRpm": null
   }
  },
  {
@@ -4238,33 +4290,33 @@
     "VX Max Intake"
    ],
    "pistons": [
-    5,
-    "VX Supreme"
+    3,
+    "VX Forge+"
    ],
    "exhaust": [
-    4,
-    "BlastPipes V2"
+    22,
+    "Flow DUAL CAT"
    ],
    "nos": [
     2,
     "N2O 150 Shot"
    ],
    "ecu": [
-    5,
-    "VX Super"
+    6,
+    "VX Super +2STEP"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    1.98,
-    1.59,
-    1.24,
-    1.02,
-    0.89,
-    0.86
+    2.43,
+    1.92,
+    1.54,
+    1.28,
+    1.11,
+    0.94
    ],
-   "fd": 3.83
+   "fd": 3.07
   },
   "track": "quarter",
   "drafting": 0,
@@ -4275,16 +4327,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.766234907654907,
-   "trap": 189.46710148357295,
-   "top": 189.46710148357295,
+   "et": 6.705515091532829,
+   "trap": 189.72394996208556,
+   "top": 189.72394996208556,
    "finishedGear": 6,
-   "cls": 910,
-   "letter": "X",
-   "garageHp": 2779,
-   "weight": 4778,
-   "cost": 775000,
-   "launchRpm": null
+   "cls": 898,
+   "letter": "R2",
+   "garageHp": 2733,
+   "weight": 4780,
+   "cost": 778000,
+   "launchRpm": 8700
   }
  },
  {
@@ -4374,24 +4426,24 @@
   "carName": "Dodge Charger 2011-",
   "parts": {
    "turbo": [
-    19,
-    "Reddy T60E (24K Gold)"
+    24,
+    "XR BLOWER (CHROME)"
    ],
    "intercooler": [
     11,
     "PR X Silver"
    ],
    "intake": [
-    5,
-    "VX Honeycomb+"
+    7,
+    "VX OPEN INTAKE"
    ],
    "pistons": [
-    6,
-    "VX Supreme+"
+    8,
+    "VX Concept X"
    ],
    "exhaust": [
-    14,
-    "VX Titanium-S"
+    48,
+    "Short Pipe (Hood)"
    ],
    "nos": [
     7,
@@ -4405,14 +4457,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    1.41,
-    1.14,
-    0.95,
-    0.85,
-    0.82,
-    0.21
+    1.64,
+    1.34,
+    1.11,
+    0.94,
+    0.8,
+    0.68
    ],
-   "fd": 3.86
+   "fd": 3.52
   },
   "track": "quarter",
   "drafting": 0,
@@ -4423,15 +4475,15 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.0699882201102895,
-   "trap": 208.64258730959523,
-   "top": 208.8021816757924,
+   "et": 5.966805924646993,
+   "trap": 209.05435130152296,
+   "top": 209.05435130152296,
    "finishedGear": 5,
-   "cls": 1114,
+   "cls": 1131,
    "letter": "X",
-   "garageHp": 3395,
-   "weight": 4833,
-   "cost": 9715666,
+   "garageHp": 3462,
+   "weight": 4752,
+   "cost": 8729666,
    "launchRpm": 9200
   }
  },
@@ -4517,17 +4569,17 @@
   "id": "tourn-x-low",
   "cat": "tournament",
   "title": "Low X class · Pro League",
-  "sub": "Just over the X line · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 97% to win a whole Pro League tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "sub": "Just over the X line",
+  "note": "Picked for tournament win odds, not just time: about 97% to win a whole Pro League tournament with good driving (±0.03 s). A normal 6th wins more often here than the glitch tune.",
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 168,
-  "carName": "Autozam AZ-1",
+  "carId": 140,
+  "carName": "Peugeot 205 GTI",
   "parts": {
    "engine": [
-    2,
-    "2JZ"
+    7,
+    "VR38"
    ],
    "turbo": [
     28,
@@ -4538,86 +4590,8 @@
     "PR X Black"
    ],
    "intake": [
-    7,
-    "VX OPEN INTAKE"
-   ],
-   "pistons": [
-    8,
-    "VX Concept X"
-   ],
-   "exhaust": [
-    48,
-    "Short Pipe (Hood)"
-   ],
-   "nos": [
-    7,
-    "Demon 250 Shot"
-   ],
-   "ecu": [
-    8,
-    "SF Type R +VX FLUX"
-   ]
-  },
-  "boost": null,
-  "tune": {
-   "ratios": [
-    2.49,
-    1.91,
-    1.44,
-    1.19,
-    1,
-    0
-   ],
-   "fd": 3.36
-  },
-  "track": "quarter",
-  "drafting": 0,
-  "drive": {
-   "heat": 1,
-   "shiftGap": 0.2,
-   "nosAt": -1.7,
-   "launch": "auto"
-  },
-  "result": {
-   "et": 6.041834994979019,
-   "trap": 215.4295162565778,
-   "top": 215.75608902653084,
-   "finishedGear": 5,
-   "cls": 918,
-   "letter": "X",
-   "garageHp": 2539,
-   "weight": 1720,
-   "cost": 9249666,
-   "launchRpm": 9900
-  }
- },
- {
-  "id": "tourn-r2",
-  "cat": "tournament",
-  "title": "R2 class · Pro League",
-  "sub": "Top of R2 · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 92% to win a whole Pro League tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
-  "verified": false,
-  "real": null,
-  "credit": null,
-  "carId": 140,
-  "carName": "Peugeot 205 GTI",
-  "parts": {
-   "engine": [
-    2,
-    "2JZ"
-   ],
-   "turbo": [
-    28,
-    "Reddy T60AD (Ruby)"
-   ],
-   "intercooler": [
-    11,
-    "PR X Silver"
-   ],
-   "intake": [
-    8,
-    "SUMIT DBL BARREL"
+    4,
+    "VX Honeycomb"
    ],
    "pistons": [
     8,
@@ -4639,14 +4613,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.75,
-    3.01,
-    2.28,
-    1.83,
-    1.52,
-    0
+    2.05,
+    1.54,
+    1.16,
+    0.91,
+    0.78,
+    0.66
    ],
-   "fd": 2.24
+   "fd": 4.15
   },
   "track": "quarter",
   "drafting": 0,
@@ -4657,24 +4631,102 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.123967781264929,
-   "trap": 212.2567808451362,
-   "top": 212.63403819697035,
-   "finishedGear": 5,
-   "cls": 900,
+   "et": 6.022785770089423,
+   "trap": 216.78816764861904,
+   "top": 216.78816764861904,
+   "finishedGear": 6,
+   "cls": 951,
+   "letter": "X",
+   "garageHp": 2726,
+   "weight": 2079,
+   "cost": 11451666,
+   "launchRpm": 9600
+  }
+ },
+ {
+  "id": "tourn-r2",
+  "cat": "tournament",
+  "title": "R2 class · Pro League",
+  "sub": "Top of R2",
+  "note": "Picked for tournament win odds, not just time: about 98% to win a whole Pro League tournament with good driving (±0.03 s). A normal 6th wins more often here than the glitch tune.",
+  "verified": false,
+  "real": null,
+  "credit": null,
+  "carId": 63,
+  "carName": "Volkswagen Golf Mk1",
+  "parts": {
+   "engine": [
+    2,
+    "2JZ"
+   ],
+   "turbo": [
+    28,
+    "Reddy T60AD (Ruby)"
+   ],
+   "intercooler": [
+    13,
+    "PR X Black"
+   ],
+   "intake": [
+    1,
+    "PR Intake"
+   ],
+   "pistons": [
+    8,
+    "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
+   ],
+   "nos": [
+    7,
+    "Demon 250 Shot"
+   ],
+   "ecu": [
+    8,
+    "SF Type R +VX FLUX"
+   ]
+  },
+  "boost": null,
+  "tune": {
+   "ratios": [
+    3.05,
+    2.42,
+    1.87,
+    1.5,
+    1.25,
+    1.06
+   ],
+   "fd": 2.73
+  },
+  "track": "quarter",
+  "drafting": 0,
+  "drive": {
+   "heat": 1,
+   "shiftGap": 0.2,
+   "nosAt": -1.7,
+   "launch": "auto"
+  },
+  "result": {
+   "et": 6.066289204646578,
+   "trap": 215.54261176413019,
+   "top": 215.54261176413019,
+   "finishedGear": 6,
+   "cls": 899,
    "letter": "R2",
-   "garageHp": 2461,
-   "weight": 2094,
-   "cost": 7652666,
-   "launchRpm": 10000
+   "garageHp": 2458,
+   "weight": 2141,
+   "cost": 9112166,
+   "launchRpm": 9700
   }
  },
  {
   "id": "tourn-r1",
   "cat": "tournament",
   "title": "R1 class · Semi-Pro Kings",
-  "sub": "Top of R1",
-  "note": "Picked for tournament win odds, not just time: about 100% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). A normal 6th wins more often here than the glitch tune.",
+  "sub": "Top of R1 · glitch 6th",
+  "note": "Picked for tournament win odds, not just time: about 100% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
   "verified": false,
   "real": null,
   "credit": null,
@@ -4690,12 +4742,12 @@
     "Reddy T60AD (Ruby)"
    ],
    "intercooler": [
-    11,
-    "PR X Silver"
+    3,
+    "VX Teal"
    ],
    "intake": [
-    6,
-    "VX Intake"
+    7,
+    "VX OPEN INTAKE"
    ],
    "pistons": [
     8,
@@ -4717,14 +4769,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    1.97,
-    1.45,
-    1.09,
-    0.89,
-    0.76,
-    0.21
+    2.57,
+    1.91,
+    1.5,
+    1.21,
+    1.01,
+    0
    ],
-   "fd": 4.62
+   "fd": 3.55
   },
   "track": "quarter",
   "drafting": 0,
@@ -4735,15 +4787,15 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.3029509333155005,
-   "trap": 215.52323303474856,
-   "top": 215.52323303474856,
+   "et": 6.2724755758343855,
+   "trap": 210.66865637748185,
+   "top": 211.02205006298288,
    "finishedGear": 5,
-   "cls": 797,
+   "cls": 798,
    "letter": "R1",
-   "garageHp": 1986,
-   "weight": 1757,
-   "cost": 5795866,
+   "garageHp": 1989,
+   "weight": 1740,
+   "cost": 5029666,
    "launchRpm": 10500
   }
  },
@@ -4751,54 +4803,58 @@
   "id": "tourn-r",
   "cat": "tournament",
   "title": "R class · Semi-Pro Kings",
-  "sub": "Top of R · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 99% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "sub": "Top of R",
+  "note": "Picked for tournament win odds, not just time: about 100% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). A normal 6th wins more often here than the glitch tune.",
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 91,
-  "carName": "Lotus Elise",
+  "carId": 168,
+  "carName": "Autozam AZ-1",
   "parts": {
    "engine": [
     15,
     "Spoon"
    ],
    "turbo": [
-    28,
-    "Reddy T60AD (Ruby)"
+    5,
+    "Reddy T1D"
    ],
    "intercooler": [
-    2,
-    "VX R Type"
+    13,
+    "PR X Black"
    ],
    "intake": [
-    1,
-    "PR Intake"
+    3,
+    "Honeycomb"
    ],
    "pistons": [
     8,
     "VX Concept X"
+   ],
+   "exhaust": [
+    48,
+    "Short Pipe (Hood)"
    ],
    "nos": [
     7,
     "Demon 250 Shot"
    ],
    "ecu": [
-    7,
-    "SF Type R: PRO"
+    8,
+    "SF Type R +VX FLUX"
    ]
   },
   "boost": null,
   "tune": {
    "ratios": [
-    3.05,
-    2.06,
-    1.51,
-    1.23,
-    1.06,
-    0
+    3.78,
+    2.98,
+    2.18,
+    1.64,
+    1.29,
+    1.04
    ],
-   "fd": 3.59
+   "fd": 3.55
   },
   "track": "quarter",
   "drafting": 0,
@@ -4809,29 +4865,29 @@
    "launch": "auto"
   },
   "result": {
-   "et": 6.683566031822438,
-   "trap": 198.6029196952402,
-   "top": 198.90120796237548,
-   "finishedGear": 5,
+   "et": 6.539723398189311,
+   "trap": 204.65744649138463,
+   "top": 204.91795201050033,
+   "finishedGear": 6,
    "cls": 700,
    "letter": "R",
-   "garageHp": 1602,
-   "weight": 2127,
-   "cost": 4487166,
-   "launchRpm": null
+   "garageHp": 1610,
+   "weight": 1822,
+   "cost": 7807166,
+   "launchRpm": 10500
   }
  },
  {
   "id": "tourn-s",
   "cat": "tournament",
   "title": "S class · Semi-Pro Kings",
-  "sub": "Top of S · glitch 6th",
-  "note": "Picked for tournament win odds, not just time: about 99% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). Glitch tune: 6th is zeroed, so the opponent's copy gets a dead 6th (raised to 0.25) and shifts into it. You finish in 5th.",
+  "sub": "Top of S",
+  "note": "Picked for tournament win odds, not just time: about 100% to win a whole Semi-Pro Kings tournament with good driving (±0.03 s). A normal 6th wins more often here than the glitch tune.",
   "verified": false,
   "real": null,
   "credit": null,
-  "carId": 32,
-  "carName": "Mazda MX-5 Miata NA",
+  "carId": 0,
+  "carName": "Honda Civic EG",
   "parts": {
    "engine": [
     15,
@@ -4857,14 +4913,14 @@
   "boost": null,
   "tune": {
    "ratios": [
-    3.23,
-    2.08,
-    1.55,
-    1.21,
-    0.99,
-    0
+    3.73,
+    2.84,
+    1.93,
+    1.43,
+    1.12,
+    0.9
    ],
-   "fd": 4.09
+   "fd": 4.3
   },
   "track": "quarter",
   "drafting": 0,
@@ -4875,16 +4931,16 @@
    "launch": "auto"
   },
   "result": {
-   "et": 7.048338900654727,
-   "trap": 186.69224446243112,
-   "top": 187.0120195089664,
-   "finishedGear": 5,
+   "et": 6.964322447137094,
+   "trap": 195.128050401801,
+   "top": 195.60087718291325,
+   "finishedGear": 6,
    "cls": 600,
    "letter": "S",
    "garageHp": 1222,
-   "weight": 2150,
+   "weight": 2144,
    "cost": 3727666,
-   "launchRpm": 10300
+   "launchRpm": 10700
   }
  },
  {

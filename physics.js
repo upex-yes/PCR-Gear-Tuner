@@ -470,37 +470,95 @@
       for (let i = 1; i < n; i++) effs.push(effs[i - 1] * k);
       return tuneFromEffective(effs, fd);
     };
-    // 1) coarse grid
-    for (let e1 = 0.75; e1 <= 6; e1 += 0.25) for (let k = 0.55; k <= 0.95; k += 0.04) consider(ladderTune(e1, k, 3.55));
-    // 2) polish
+    // 1) coarse grid of geometric ladders; keep the few best distinct ones as starting points
+    const grid = [];
+    for (let e1 = 0.75; e1 <= 6; e1 += 0.25) for (let k = 0.55; k <= 0.95; k += 0.04) { const t = ladderTune(e1, k, 3.55); const s = consider(t); if (s) grid.push({ t, sc: s.sc }); }
+    grid.sort((a, b) => a.sc - b.sc);
+    // 2) polish: one gear, the final drive (all gears), all gears scaled, or a gear and its neighbour together
     const polish = (start) => {
       let cur = start, cs = score(start).sc, step = 0.16;
       for (let it = 0; it < 300 && step >= 0.01; it++) {
         let improved = false;
+        const tryT = (t) => { if (!valid(t)) return; const s = score(t).sc; if (s < cs - 1e-9) { cur = t; cs = s; improved = true; } };
         for (let i = 0; i <= n; i++) for (const d of [1, -1]) {
           const t = { ratios: cur.ratios.slice(), fd: cur.fd };
           if (i < n) t.ratios[i] = r2(t.ratios[i] + d * step); else t.fd = r2(t.fd + d * step * 2);
-          if (!valid(t)) continue;
-          const s = score(t).sc;
-          if (s < cs - 1e-9) { cur = t; cs = s; improved = true; }
+          tryT(t);
         }
+        for (const d of [1, -1]) tryT({ ratios: cur.ratios.map((x) => r2(x * (1 + d * step / 4))), fd: cur.fd });
+        for (let i = 0; i < n - 1; i++) for (const d of [1, -1]) { const t = { ratios: cur.ratios.slice(), fd: cur.fd }; t.ratios[i] = r2(t.ratios[i] + d * step); t.ratios[i + 1] = r2(t.ratios[i + 1] + d * step); tryT(t); }
         if (!improved) step = r2(step / 2) || 0;
       }
       consider(cur);
+      return cur;
     };
-    polish(best.t);
-    // 3) random restarts (deterministic seed so the same car gives the same answer)
+    const starts = [];
+    for (const g of grid) { if (starts.length >= (opts.starts ?? 3)) break; if (!starts.some((s) => Math.abs(s.ratios[0] - g.t.ratios[0]) < 0.3)) starts.push(g.t); }
+    for (const s of starts) polish(s);
+    if (opts.start && valid(opts.start)) polish({ ratios: opts.start.ratios.slice(0, n), fd: opts.start.fd });
+    // 3) nudges around the best so far (deterministic seed so the same car gives the same answer)
     let seed = 12345;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const restarts = opts.restarts ?? 24;
     for (let k = 0; k < restarts; k++) {
-      const ratios = [];
-      let x = 0.8 + rnd() * 3;
-      for (let i = 0; i < n; i++) { ratios.push(r2(Math.min(x, 4))); x *= 0.6 + rnd() * 0.35; }
-      const t = { ratios, fd: r2(1 + rnd() * 4) };
+      if (k % 4 === 3) { // every fourth: a fresh random tune, to escape a poor basin
+        const ratios = []; let x = 0.8 + rnd() * 3;
+        for (let i = 0; i < n; i++) { ratios.push(r2(Math.min(x, 4))); x *= 0.6 + rnd() * 0.35; }
+        const t = { ratios, fd: r2(1 + rnd() * 4) }; if (valid(t)) polish(t); continue;
+      }
+      const amp = 0.04 + 0.12 * rnd();
+      const t = { ratios: best.t.ratios.map((x) => r2(clamp(x * (1 + amp * (2 * rnd() - 1)), 0.01, 4))), fd: r2(clamp(best.t.fd * (1 + amp * (2 * rnd() - 1)), 0.3, FD_LIMITS.max)) };
+      t.ratios.sort((a, b) => b - a);
       if (valid(t)) polish(t);
     }
+    if (opts.tidy !== false) { const td = tidyTune(car, best.t, { ...opts, track, shift }); return { tune: td.tune, result: td.result }; }
     return { tune: best.t, result: best.res };
+  }
+
+  /**
+   * Tidy a tune: top gears that don't change the result (never reached, or only in the last frames) get a plain 15%
+   * step from the gear before, so the tune doesn't show a stray ratio. Every gear is held to the untidied time
+   * (within 0.5 ms; exact for top speed), from the top gear down, stopping at the first gear that matters.
+   */
+  function tidyTune(car, tune, opts = {}) {
+    const n = tune.ratios.length, top = (opts.track || 'quarter') === 'top';
+    const goal = (r) => (top ? -Math.floor(r.topMph * 2) * 1000 + (r.timeTo(r.topMph - 2) ?? 999) : r.et ?? 1e9);
+    const r0 = simulate(car, tune, opts), ref = goal(r0), tol = top ? 1e-9 : 0.0005;
+    let best = { t: tune, res: r0 };
+    for (let i = n - 1; i >= 1; i--) {
+      const t = { ratios: best.t.ratios.slice(), fd: best.t.fd };
+      for (let j = i; j < n; j++) t.ratios[j] = round2(t.ratios[j - 1] * 0.85);
+      if (!(best.t.ratios[i] > 0)) break; // a zeroed gear is deliberate (the tournament glitch)
+      if (t.ratios.every((x, k) => x === best.t.ratios[k])) continue;
+      const res = simulate(car, t, opts);
+      if (goal(res) <= ref + tol) best = { t, res }; else break;
+    }
+    return { tune: best.t, result: best.res };
+  }
+
+  /**
+   * Gearing and launch control together. optimize() tunes the gears for one launch RPM, but a launch-control car
+   * then launches wherever bestLaunch() puts the setting, and the best gears depend on that drop. Alternate the two
+   * until the setting stops moving. Returns { tune, result, launch, opts } (opts carries the launch RPM raced).
+   */
+  function optimizeWithLaunch(car, opts = {}, { launchControl = true, rounds = 3 } = {}) {
+    const tidy = opts.tidy !== false;
+    let o = { ...opts, tidy: false }, opt = optimize(car, o);
+    const done = (r, launch, oo) => { const { tidy: _t, ...clean } = oo; const td = tidy ? tidyTune(car, r.tune, clean) : r; return { tune: td.tune, result: td.result, launch, opts: clean }; };
+    if (!launchControl || opts.neutral || (opts.track || 'quarter') === 'top') return done(opt, null, o);
+    let launch = null;
+    for (let k = 0; k < rounds; k++) {
+      const l = bestLaunch(car, opt.tune, opts);
+      if (!l || l.gain <= 0.001) break;
+      const sameAsBefore = launch && l.rpm === launch.rpm;
+      launch = l; o = { ...opts, tidy: false, launchRpm: l.rpm - 300 };
+      if (sameAsBefore) break;
+      const next = optimize(car, { ...o, start: opt.tune });
+      const cur = simulate(car, opt.tune, o);
+      opt = (next.result.et ?? 1e9) < (cur.et ?? 1e9) ? next : { tune: opt.tune, result: cur };
+    }
+    if (launch) opt = { tune: opt.tune, result: simulate(car, opt.tune, o) };
+    return done(opt, launch, o);
   }
 
   /**
@@ -648,7 +706,7 @@
 
   const api = {
     FPS, UNITS_PER_MILE, START_X, TRACKS, GEAR_MIN, RATIO_LIMITS, FD_LIMITS, IDLE_RPM, GAS_RPM, DEFAULT_TUNE,
-    clamp, round2, fdFactor, effectiveRatio, rpmAt, mphAt, engineAt, dyno, makeCar,
+    clamp, round2, fdFactor, effectiveRatio, rpmAt, mphAt, engineAt, dyno, makeCar, optimizeWithLaunch, tidyTune,
     simulate, geometric, ladder, fdForSpeed, tuneFromEffective, optimize, fitFinalDrive, bestLaunch,
     LEAGUES, LEAGUE_AI, OPP_CARS, ROUNDS, opponentGears, simulateOpponent, rollOpponent, tournamentOdds, tournamentTune,
   };
